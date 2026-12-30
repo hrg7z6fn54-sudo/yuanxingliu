@@ -1,0 +1,898 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>闪租芝麻租赁 · 租赁流程</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#e9eeed;--ui:-apple-system,BlinkMacSystemFont,system-ui,"PingFang SC","Microsoft YaHei",sans-serif;font-family:var(--ui);color:#172825}main{display:flex;gap:24px;justify-content:center;padding:0 20px 20px}article{width:min(100%,405px);position:relative;height:calc(100dvh - 92px);max-height:930px;isolation:isolate;overflow:hidden;border-radius:26px;box-shadow:0 7px 26px #132e2712,0 0 0 1px #173e3510;background:#f3f5f6}header{max-width:1303px;margin:auto;height:72px;display:flex;align-items:center;padding:0 20px;gap:13px}header b{font-size:20px;letter-spacing:1px}header span{color:#546762;font-size:14px}header button{margin-left:auto;font-size:14px}button,summary{cursor:pointer;color:inherit;font:inherit;background:none;border:none;padding:0;touch-action:manipulation}button:active{opacity:.65}svg{flex:none;vertical-align:middle}button:focus-visible,summary:focus-visible{outline:2px solid #118256}
+@media(max-width:1119px){article:not(:nth-child(2)){display:none}header{max-width:445px}header span{display:none}}
+@media(max-width:520px){header{display:none}main{padding:0}article{height:100dvh;width:100%;max-height:none;border-radius:0}}
+.manage{font-size:14px;color:#fff;text-decoration:none;background:#008555;border-radius:8px;padding:8px 13px;white-space:nowrap}@media(max-width:1119px){header{font-size:0;gap:6px;max-width:510px}header b{font-size:16px}header button{font-size:12px}.manage{font-size:13px;padding:6px 9px}}
+#prd{padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;background:#f3f6f4;color:#263d30;overflow:hidden}
+#prd[open]{display:flex;flex-direction:column}
+.docbar{background:white;display:flex;align-items:center;gap:22px;padding:0 18px;min-height:50px;border-bottom:1px solid #dae7de}
+.docbar a{margin-left:auto;color:#078947;text-decoration:none;white-space:nowrap;font-size:13px}
+.docbar button{font-size:23px;color:#687e70}
+.docview{overflow:auto;scrollbar-gutter:stable;flex:1}
+.docwrap{max-width:1100px;margin:auto;padding:32px 20px 80px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}
+.docmenu,.paper{background:white;border:1px solid #dce8df;border-radius:12px;padding:18px}
+.docmenu{position:sticky;top:16px;max-height:80vh;overflow:auto}
+.docmenu button{border:1px solid #d8e6dd;border-radius:5px;width:28px;height:35px;font-size:20px}
+.docmenu a{display:block;color:#395344;text-decoration:none;font-size:13px;padding:7px 4px;border-radius:5px}
+.docmenu a:hover,.docmenu a.active{background:#edf8f1;color:#008749}
+.doclinks{margin-top:10px}.folded{grid-template-columns:48px minmax(0,1fr)}.folded .docmenu{padding:9px}.folded .doclinks,.folded .docmenu b{display:none}
+.paper{padding:40px clamp(20px,5vw,48px);line-height:1.85}
+.paper>strong,.paper h2 span{color:#099d51}.paper h2{margin:34px 0 14px;border-bottom:1px solid #e0ebe3;padding-bottom:10px;font-size:20px;gap:12px;scroll-margin-top:20px}
+.paper h2:first-of-type{font-size:26px;margin:5px 0;border:0;padding:0;line-height:1.5}
+.paper p{margin:1px 0 14px}.paper .intro{background:#f1f7f3;border-radius:8px;padding:16px 18px;margin-top:14px}.scope{color:#627b6b;font-size:13px}
+body:has(#prd[open]){overflow:hidden}
+#prd{position:fixed;inset:0 0 0 auto;margin:0;width:min(var(--drawer, min(900px,74vw)),100vw);height:100dvh;container-type:inline-size;box-shadow:-10px 0 42px #102a2126}
+#prd::backdrop{background:rgb(20 35 30 / 32%);transition:background .2s}
+#prd.closing::backdrop{background:transparent}
+#prd.standalone{width:100vw}
+.grip{position:absolute;left:0;top:0;height:100%;width:12px;cursor:ew-resize;touch-action:none;z-index:2}
+.grip:after{content:"";position:absolute;left:4px;top:calc(50% - 24px);height:48px;width:4px;border-radius:6px;background:#c3d3ca}
+.grip:hover:after{background:#129656}
+.standalone .grip,.standalone .docbar a{display:none}
+.standalone .docbar button{margin-left:auto}
+.docbar button{width:32px;height:36px;flex:none}
+@container (max-width:790px){
+.docwrap{grid-template-columns:196px minmax(0,1fr);padding:18px 15px;gap:14px}
+.docwrap.folded{grid-template-columns:48px minmax(0,1fr)}
+.docmenu{padding:12px}.paper{padding:24px}
+}
+@container (max-width:665px){
+.docwrap,.docwrap.folded{display:block;padding:14px}.docmenu{position:static;margin-bottom:12px;padding:12px}.folded .docmenu b{display:block}.paper{padding:18px}.paper h2:first-of-type{font-size:21px}.docbar{gap:8px;padding:0 10px 0 16px}.docbar b{font-size:12px}.docbar a{font-size:12px}
+}
+
+#prd{font-size:14px;line-height:1.55}
+.docmenu .row,.paper h2{display:flex;align-items:center}
+.docmenu .row{justify-content:space-between}
+.docbar{min-height:50px}
+.docbar button,.docmenu button{line-height:1}
+.docview{overscroll-behavior:contain}
+#readDoc{margin-left:0;color:#007550;border:1px solid #b0d7c6;background:white;padding:7px 12px;border-radius:8px;white-space:nowrap}
+@media(max-width:1119px){header{max-width:620px}#readDoc{padding:6px 8px}}
+@media(max-width:610px){header b{display:none}}
+@media(max-width:740px){#prd:not(.standalone){width:96vw}.grip{display:none}.docview{scrollbar-gutter:auto}}
+
+.orderMap{--track:#9bceb2;margin:20px 0 8px;padding:0 0 0 25px;list-style:none;font-size:14px;line-height:1.65}
+.orderMap li{position:relative;border:1px solid #d6e8dc;border-radius:10px;padding:12px 15px;background:#fff}
+.orderMap li:before{content:'';position:absolute;left:-32px;top:17px;width:10px;height:10px;background:#109357;border:2px solid white;box-shadow:0 0 0 1px var(--track);border-radius:100%}
+.orderMap li:not(:last-child):after{content:'';position:absolute;left:-26px;top:33px;height:calc(100% + 33px);border-left:2px solid var(--track)}
+.orderMap li+li{margin-top:42px}
+.orderMap .edge{position:absolute;left:-31px;top:-34px;padding-left:28px;font-size:13px;color:#427258}
+.orderMap .edge:before{content:'';position:absolute;left:1px;top:5px;width:7px;height:7px;border:solid #56a278;border-width:0 2px 2px 0;transform:rotate(45deg);background:white;z-index:1}
+.orderMap h3{margin:0 0 4px;color:#087746;font-size:16px}
+.orderMap .branch{border-left:3px solid #e6bb77;padding:7px 10px;background:#fff8ee;color:#7a501b;border-radius:0 6px 6px 0;margin-top:10px;font-size:13px}
+.orderMap .cycle{border-color:#72bf98;background:#eff8f2;color:#245b41}
+.orderMap .variant{padding-top:8px;margin-top:8px;border-top:1px dashed #dce8df}
+.orderMap b{display:block;font-size:13px}
+.orderMap .finish{background:#eff8f2}
+@container(max-width:500px){.orderMap li{padding:10px}.orderMap{padding-left:19px}.orderMap li:before{left:-24px}.orderMap li:not(:last-child):after{left:-18px}.orderMap .edge{left:-23px;padding-left:19px;font-size:12px}}
+.manage.channel{background:#d9ebe4;color:#006944}header{max-width:1303px}@media(max-width:1119px){header{max-width:720px}article:nth-child(2){display:none}article:first-child{display:block}}@media(max-width:700px){header b{display:none}header{padding:0 6px}}
+</style>
+<header><b>闪租芝麻租赁</b><a class="manage channel" href="flash.html">闪租小程序 ↗</a><span>每屏可独立操作 · 右上角切换状态</span><a style="margin-left:auto;color:#007550;font-size:14px" id="mode"></a><button id="readDoc">需求文档</button><a class="manage" href="orders.html">订单管理 ↗</a><button style="margin-left:8px" onclick="resetDemo()">↻　重置演示</button></header>
+<main><article></article><article></article><article></article></main>
+<template id="base"><style>
+.bill{text-align:center;margin:18px 0 10px;padding:18px 8px;border-radius:15px;background:#f0faf5}.bill .green{font-size:14px;margin-bottom:14px}.bill strong{display:block;font:600 38px/1.35 var(--ui);margin-bottom:5px}.sheet p.sub{font-size:13px;color:#64736f}.tasks{padding:0 15px;overflow:hidden;border:1px solid #77ce9f}.task,.period{display:flex;align-items:center;justify-content:space-between}.tasks .task>div{flex:1}.tasks .todo{flex:none}.task{padding:13px 0;gap:6px}.task+.task{border-top:1px solid #e8efeb}.task b{font-size:16px}.task em{font:600 17px var(--ui);color:#d3432e}.task small{display:block;margin-top:3px}.todo{color:white;background:#008652;border-radius:22px;min-width:80px;height:40px;font-size:15px;font-weight:600}.todo.light{background:#fff;color:#00764b;border:1px solid #57b489}.mask.paybox{align-items:center;padding:14px}.paybox .sheet{text-align:center;border-radius:22px;padding:21px 17px 18px;max-height:100%}.paybox .sheet>.between{position:relative;justify-content:center}.paybox .sheet>.between button{position:absolute;right:0;color:#667772}.charge{margin:21px 0 18px}.charge strong{color:#ce3424;font:600 42px/1.25 var(--ui)}.charge small{font-size:23px;color:inherit;margin-right:4px}.plan{background:#f5f7f6;padding:10px 10px 0;border-radius:13px;font-size:14px;color:#50635c}.period{gap:4px;flex-wrap:wrap;background:#e4f5e9;border-radius:9px;padding:12px 8px;font-size:13px}.period b{font:600 14px var(--ui);color:#086641}.plan .between{padding:14px 6px}.paybox .sheet .primary{margin-top:19px;height:48px}.skip{display:block;color:#42615a;min-height:46px;width:100%}.paidnote{margin-top:15px;padding:10px;background:#e4f5e9;color:#006842;border-radius:10px}.paybox .sub{border-top:1px solid #edf1ef;padding-top:12px}
+.returnbar{display:flex;width:100%;align-items:center;text-align:left;gap:10px;border-radius:11px;margin-top:14px;padding:10px 12px;background:#eaf8f1;color:#096849}.returnbar span{flex:1}.returnbar small{display:block;color:inherit;font-size:14px}.returnbar.urgent{background:#fff1dc;color:#93500e}:host{--g:#008555;--m:#64736f;font-size:15px;line-height:1.5;color:#172825}*{box-sizing:border-box}button,summary{cursor:pointer;color:inherit;font:inherit;background:none;border:none;padding:0;touch-action:manipulation}button:active{opacity:.62}svg{flex:none;vertical-align:middle}button:focus-visible,summary:focus-visible{outline:2px solid #118256}
+nav,footer,.row,.flex,summary,.between,.pill{display:flex;align-items:center}nav,footer,.between,summary,.row{justify-content:space-between}nav{position:absolute;top:0;width:100%;height:52px;padding:0 16px;z-index:2;background:#def7ec}nav strong{position:absolute;left:50%;transform:translateX(-50%);font-weight:500;font-size:16px}nav button{width:36px;height:40px;text-align:left}.pill{background:#ffffffae;border:1px solid #183a311a;border-radius:30px;height:32px}.pill button{width:40px;text-align:center}.pill i{height:16px;border-left:1px solid #233c3530}
+.scroll{position:absolute;inset:52px 0 calc(74px + env(safe-area-inset-bottom));overflow:auto;scrollbar-width:none;overscroll-behavior:contain;padding:0 12px 24px;background:linear-gradient(#def7ec,#f3f5f6 245px) no-repeat;background-attachment:local}
+.hero{position:relative;min-height:120px;padding:14px 0 16px 10px}.hero>svg{position:absolute;right:1px;top:3px;width:30%;height:102px}.hero h1{font-size:21px;letter-spacing:0;margin:0 0 5px}.hero p{width:68%;font-size:13px;line-height:1.65;color:#395b51;margin:0}.clock{font:600 20px/1.2 var(--ui);color:#b64812;letter-spacing:.7px}
+section{padding:16px;background:white;border-radius:17px;margin-bottom:11px}h2,h3,p{margin:0}h2{font-size:17px}h3{font-size:16px}small,.sub{font-size:13px;color:var(--m)}.flex{gap:8px}.green,.green svg{color:var(--g)}.steps{display:flex;padding:2px 0 0;margin:0 -9px}.step{flex:1;text-align:center;font-size:13px;color:#60666c;position:relative}.step:before{content:'';position:absolute;height:2px;background:#e3eae7;width:calc(100% - 30px);left:calc(-50% + 15px);top:11px}.step:first-child:before{display:none}.step b{display:grid;place-items:center;width:23px;height:23px;border-radius:50%;background:#edf1f0;margin:0 auto 8px;font:600 13px var(--ui)}.step.done:before,.step.active:before{background:#5ac99e}.done,.active{color:var(--g)}.done b,.active b{background:#009561;color:white}.active{font-weight:600}.active b{box-shadow:0 0 0 4px #def7eb}
+.split{border-top:1px solid #edf0ef;padding-top:13px;margin-top:14px}.eta{color:#245e49;font-size:14px}.addr{align-items:start;font-size:14px}.addr p{color:#52615d;margin-top:5px;line-height:1.6}.addr b{font-size:16px;margin-right:9px}.product{align-items:center;gap:13px}.pic{display:grid;place-items:center;width:78px;height:84px;background:#f5f7f7;border-radius:12px;flex:none}.product h3{line-height:1.4}.product>div+div{flex:1;min-width:0}.attributes{display:grid;gap:2px;margin:4px 0 8px;color:#60666c;font-size:13px;font-weight:400;line-height:1.55;overflow-wrap:anywhere}.product h3{color:#232323;font-size:15px;font-weight:500}.daily{color:#60666c;font-size:13px}.daily b{color:#dc472e;font-weight:500;font-size:17px}.product .qty{font-size:14px;color:#333}.product .pic{height:100px}.money{font-family:var(--ui);font-weight:600}.date{font-size:17px;font-weight:600}.rental{display:flex;align-items:center;justify-content:space-between;text-align:center;margin:14px 0 11px}.rental b{display:block;font:600 19px/1.6 var(--ui)}.rental .mid{background:#e4f7ed;color:#00754d;font-weight:600;font-size:13px;padding:4px 12px;border-radius:26px}.dash{border-top:1px dashed #acbeb7;flex:1;margin:0 7px}.notice{padding:10px 12px;font-size:13px;color:#88510e;background:#fff7e8;border-radius:10px;line-height:1.6}.notice b{font-size:14px}.notice p{margin-top:4px}.notice summary{color:#864809}.row{padding:7px 0;gap:8px}.row span:first-child{color:#53635f}summary{list-style:none;min-height:32px}summary::-webkit-details-marker{display:none}summary>svg,summary>div>svg{color:#60666c}details[open]>summary svg:last-child{transform:rotate(180deg)}.link{display:flex;align-items:center;gap:3px;font-size:14px;color:#53635f}.wide{display:flex;align-items:center;width:100%;min-height:46px;gap:9px;text-align:left}.wide span{margin-left:auto;color:#64736f;font-size:14px}.wide+.wide{border-top:1px solid #eff2f1}.price{font:600 21px var(--ui)}.red{color:#c94a26}.muted{color:var(--m);font-size:14px}footer{position:absolute;inset:auto 0 0;background:white;padding:12px 16px calc(14px + env(safe-area-inset-bottom));gap:9px;border-top:1px solid #e8edeb}.btn{border:1px solid #d9dfdd;border-radius:30px;min-height:45px;font-size:15px;padding:0 14px;font-weight:550}.primary{background:#008652;color:white;border-color:transparent;flex:1;font-size:16px}.contact{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:12px;margin-right:4px}.mask{position:absolute;inset:0;background:#10241f65;z-index:10;display:flex;align-items:end}.sheet{background:white;width:100%;max-height:90%;overflow:auto;border-radius:22px 22px 0 0;padding:20px 20px calc(24px + env(safe-area-inset-bottom))}.sheet h2{font-size:19px}.sheet p{color:#465852;font-size:15px;line-height:1.75;margin:14px 0}.sheet .btn{width:100%;margin-top:12px}.sheet input:not([type=checkbox]):not([type=radio]),select{width:100%;border:1px solid #d8e1dd;border-radius:10px;background:white;color:#243730;padding:12px;font-size:16px}.sheet label{display:flex;gap:7px;align-items:start;margin-top:12px}input{accent-color:#008652}.sheet input[type=checkbox]{width:19px;height:19px;flex:none}.toast{position:absolute;top:46%;left:50%;transform:translateX(-50%);width:max-content;max-width:85%;padding:11px 18px;border-radius:12px;background:#22322fed;color:white;z-index:12;font-size:14px}.tier{color:var(--g);font-size:13px;background:#e8f8ee;padding:3px 8px;border-radius:5px}
+@media(max-width:370px){section{padding:13px}.hero h1{font-size:19px}.hero{padding-left:4px}.hero p{font-size:13px}.step{font-size:12px}.pic{width:63px}.btn{padding:0 10px;font-size:14px}.product h3{font-size:15px}.price{font-size:18px}}
+.tip{display:flex;align-items:center;gap:7px;margin:0 -15px;padding:7px 14px;background:#ebf9f0;font-size:13px;color:#176143}
+.steps .step b{background:transparent;box-shadow:none;color:#717d79;width:30px;height:30px;margin-bottom:4px}
+.steps .done b{color:var(--g)}
+.steps .active b{background:var(--g);color:white;box-shadow:0 0 0 3px #e0f7eb}
+.steps .step:before{top:14px;width:calc(100% - 38px);left:calc(-50% + 19px);border-radius:5px}
+.steps .done:before{background:#54c59a}
+.recipient{flex:1;min-width:0;overflow-wrap:anywhere}.edit{color:var(--g);font-size:14px;font-weight:600;white-space:nowrap;min-height:30px}.locked{color:#707779}
+.sheet .book{text-align:left;padding:14px 0;border-bottom:1px solid #eef2ef;overflow-wrap:anywhere}.sheet .book p{margin:4px 0;font-size:14px}.sheet .chosen{background:#effaf5;padding:13px;border-radius:12px;margin-top:16px;color:#125940}.book button{margin-left:18px}
+.sheet .field{display:block;font-size:14px;text-align:left}.field input{display:block;width:100%;border:1px solid #d8e3de;border-radius:10px;padding:10px;font-size:16px;margin-top:5px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:13px;gap:3px 0}.cal button{height:46px;border-radius:10px;font-size:15px}.cal small{display:block;font-size:10px;color:inherit}.cal button:disabled{color:#aab4b1}.cal .picked{background:var(--g);color:white}.cal .route{background:#eaf9f0;color:#176143}.sheet button:disabled{opacity:.5}.month{display:flex;align-items:center;justify-content:space-between;margin:12px 0}.month button{width:40px;height:36px;font-size:24px}
+.rental{font-size:13px;color:#586961;margin:12px 0}.rental b{font-size:15px;color:#1d2d28;margin-top:2px}.rental .mid{font-size:12px;padding:4px 8px}.returnNote,.ruleSheet{padding:10px 12px;font-size:12px;line-height:1.6;text-align:left}
+.returnNote summary{gap:4px;font-size:12px}
+.returnNote summary strong{display:block;color:#713d09;font-size:14px;margin-bottom:2px}
+.returnNote summary b,.ruleSheet>b{font-size:inherit;color:#a44a05}
+.returnNote summary svg{flex:none}
+.ruleSheet{margin:12px 0;font-size:14px}
+.rentalRules{border-top:1px solid #efdfc5;margin-top:8px;padding-top:8px;color:#664e36}
+.rentalRules div{display:grid;grid-template-columns:4em 1fr;gap:10px}
+.rentalRules div+div{margin-top:6px}
+.rentalRules div b{font-size:inherit;font-weight:500;color:#74410e}
+@media(max-width:359px){.rental b{font-size:14px}.dash{margin:0 3px}.returnNote strong{display:block}}
+.tip strong{white-space:nowrap}.tip{font-size:clamp(12px,3.3vw,13px)}.tip svg{flex:none}
+.scroll h2,.scroll h3,.task b,.addr b,.rental b,.returnNote strong,.returnNote b,.tip strong,.scroll .edit,.scroll .price{font-weight:500}.hero h1{font-weight:500}.scroll .row{font-weight:400}.addr p,.task small{color:#60666c}
+.shipping{padding:9px 15px}.shipping .addr{gap:7px}.shipping .green{margin-top:4px}.shipping .addr b{font-size:15px}.shipping .edit{min-height:26px;padding-left:8px}.shipping .addr p{margin:0;line-height:1.45;font-size:13px}.tip{align-items:flex-start;padding-block:6px}.tip svg{margin-top:2px}.tip small{display:block;font-size:12px;color:#426854}.task{padding:10px 0}
+.residual .sheet{background:linear-gradient(#effbf5,#fff 40%);padding:21px 20px 18px}.residual h2{font-size:18px;font-weight:550}.valuation,.explain{text-align:left;font-size:14px}.valuation{padding:12px 13px;background:#e3f6ed;color:#146248;border-radius:12px;margin:16px 0}.valuation div{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px}.valuation strong{font-size:19px;font-weight:600}.explain h3{font-size:15px;font-weight:550;margin-top:14px}.residual .explain p{font-size:14px;line-height:1.65;margin:5px 0 0;color:#52605c}.residual .explain p:last-child{margin-top:10px}.explain b{font-weight:500;color:#18372c}
+ :host{--m:#60666c;color:#222;font-family:var(--ui);font-weight:400;-webkit-font-smoothing:antialiased;font-synthesis:none}
+button,input,select,textarea{font-family:var(--ui)}
+.scroll .product h3,.scroll .task b,.scroll .recipient .between>span,.scroll h3,.scroll h2,.scroll .rental b,.daily b,.scroll .price,nav strong{font-weight:600;letter-spacing:0}
+.hero h1{color:#222;font-size:clamp(19px,5.3vw,21px);font-weight:600}
+.scroll .product h3,.scroll .task b,.shipping .recipient .between>span,.shipping .addr b,.scroll h3{font-size:14px;line-height:1.5}
+.shipping .recipient b{font-weight:inherit}
+.attributes,.shipping .addr p,.task small,.daily,.rental,.sub{color:#60666c;font-size:13px;line-height:1.55;font-weight:400}
+.attributes{gap:0;margin:3px 0 8px}.daily b,.task em{font-size:16px;color:#de482e}
+.row span:first-child{color:#666}.row{font-size:14px}.rental b{color:#222}.sheet h2{font-weight:600;font-size:17px}.sheet p,.residual .explain p{font-weight:400;color:#62666a}
+.btn,.todo{font-weight:500}.tip strong,.returnNote b{font-weight:600}.returnNote p{font-weight:400;line-height:1.7}
+.shipEta{display:inline-block;vertical-align:middle;font-size:13px;line-height:1.5;font-weight:500;color:#15714f;margin-left:10px;white-space:nowrap}.hero h1{width:70%}@media(max-width:360px){.shipEta{margin-left:6px;font-size:12px}}
+.fees,.security,.orderMeta{padding:11px 15px;font-size:14px}
+.fees .wide,.security .wide,.orderMeta .wide{min-height:37px;font-size:14px;color:#606266;gap:4px;border:none}
+.fees .wide span,.orderMeta .wide span,.security .wide span{color:#242628;text-align:right}
+.fees .saving,.fees .wide .saving{font-weight:600;color:#d94729}
+.grand{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #ebeeed;margin-top:8px;padding:13px 0 5px;gap:4px;flex-wrap:wrap}
+.grand del{color:#80868a;font-size:13px;margin-right:7px}.grand strong{font-size:21px;color:#da4526;font-weight:600}
+.security summary h3{color:#606266;font-size:14px;font-weight:400}.security summary{min-height:37px}.security .sub{font-size:12px;padding:9px 11px;background:#f6f7f7;border-radius:8px;line-height:1.65}
+.delivery{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:10px 12px;line-height:1.5;margin:0 0 5px;padding:7px 0 13px;border-bottom:1px solid #edf0ef}
+.delivery dt{color:#606266}.delivery dd{margin:0;text-align:right;color:#242628}
+.delivery dd span{display:inline-block;margin-left:10px;padding-left:10px;line-height:1;border-left:1px solid #d5dad8}
+.delivery dd:nth-of-type(2) span{color:#08734d}
+.orderMeta .sub{font-size:12px;margin:-2px 0 4px}.orderMeta small{font-size:11px;background:#f2f4f4;border-radius:4px;padding:1px 4px}.orderMeta .row span:last-child{text-align:right}.orderMeta .row button{font-size:13px}.support{display:flex;justify-content:center;padding:5px 0;color:#50625c;font-size:14px}
+.sheet .voucher{border:1px solid #e3e7e5;border-radius:12px;padding:11px;align-items:center;gap:9px;text-align:left;margin-top:8px}
+.voucher:has(:checked){background:#f0faf5;border-color:#42aa80}.voucher input{accent-color:var(--g);width:17px;height:17px;flex:none;margin:0}.voucher span{flex:1}.voucher small{display:block;font-size:12px;margin-top:3px}.voucher strong{color:#d94729;font-size:16px}.voucher b{font-size:14px;font-weight:500}.sheet .quote{padding:4px 12px;background:#f6f8f7;border-radius:10px}
+.docs{text-align:left}.docs .field{margin-top:16px}.docs .between{margin-top:16px}.docs .sub{font-size:13px}
+@media(max-width:355px){.orderMeta .wide span,.orderMeta .row button,.orderMeta .row,.orderMeta .wide{font-size:12px}.orderMeta,.fees{padding:10px 12px}.grand strong{font-size:18px}}
+.switchDeal{font-size:12px;color:#087950;margin-left:3px}.voucher{cursor:pointer}.choices{max-height:42dvh;overflow:auto}.voucher span{min-width:0}.voucher strong{white-space:nowrap}
+.sheet.pickerCoupons{padding:18px 14px calc(14px + env(safe-area-inset-bottom));display:flex;flex-direction:column;overflow:hidden;max-height:91%;background:#fafbfb}
+.pickerCoupons>.between{justify-content:center;position:relative}.pickerCoupons>.between button{position:absolute;right:2px;color:#737b79}
+.tabs,.couponActions{display:flex;align-items:center}.tabs button{flex:1;padding:13px 0 9px;color:#666;font-size:14px;border-bottom:2px solid #e8ebea}.tabs button[aria-pressed=true]{color:#008555;border-color:#008555;font-weight:600}
+.couponHint{font-size:12px;line-height:1.55;padding:10px 3px;color:#59635f}
+.tickets{overflow:auto;overscroll-behavior:contain;scrollbar-width:none;min-height:84px}
+.ticket{background:white;border:1px solid #e4e6e5;border-radius:13px;margin:0 0 9px;overflow:hidden}
+.ticket>button{display:flex;align-items:center;width:100%;text-align:left;padding:13px 10px 11px 0;gap:11px}
+.face{color:#e24837;font-size:13px;font-weight:500;min-width:26%;text-align:center;border-right:1px dashed #dbdfdd;padding:4px 0}.face b{font-size:26px;line-height:1.25}
+.ticketText{flex:1}.ticketText b{font-weight:550;font-size:14px}.ticketText i{color:#c0392a;background:#ffede9;font:normal 11px/1.6 var(--ui);border-radius:4px;padding:2px 4px;margin-right:5px}.ticketText small{display:block;color:#606662;font-size:12px;margin-top:3px}
+.tick{border:1px solid #bdc9c4;border-radius:50%;height:20px;width:20px;display:grid;place-items:center}
+.pickedTicket{border-color:#19a578;background:#f2fcf7}.pickedTicket .tick{background:#008555;border-color:#008555;color:white}
+.ticket details{margin:0 12px;border-top:1px dashed #dfe6e2}.ticket summary{font-size:12px;color:#656c68;padding:7px 0}.ticket summary span{display:flex;align-items:center;gap:3px}.sheet .ticket p{font-size:12px;margin:0 0 9px}
+.pickerCoupons .dim button:disabled{opacity:1}.dim .face,.dim .ticketText i,.dim .ticketText b{color:#767b7a}.dim .ticketText i{background:#eee}.why{margin:0 12px 9px;font-size:13px;color:#965014}
+.result{padding:9px 2px 0;border-top:1px solid #ebefed}.result strong{color:#de472d;font-size:16px}.result small{font-size:12px}.couponActions button:first-child{width:53%;font-size:14px;color:#555;margin-top:10px}.couponActions .btn{margin-top:10px}
+@media(max-width:350px){.ticketText b{font-size:12px}.ticket>button{gap:6px}.face b{font-size:22px}.result small{font-size:11px}}
+.couponGroup>.between{margin:2px 2px 9px}.couponGroup h3{font-size:15px;font-weight:600}.couponGroup small{font-size:12px}.couponGroup+.couponGroup{border-top:1px solid #dfe6e3;margin-top:15px;padding-top:12px}.couponGroup>.between small{color:#566a61}.fees .switchDeal{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:33%}.fees .saving{white-space:nowrap}
+.journey{padding-top:4px;background:linear-gradient(#def7ec,#f3f5f6 195px)}
+.journey section{padding:15px;border-radius:15px}
+.journey h3{margin:0 0 10px;font-size:15px;font-weight:550}
+.journey .product{align-items:center;margin-bottom:12px}
+.journey .product h3{margin:0 0 5px}
+.journey .product .pic{width:80px;height:96px;background:linear-gradient(145deg,#f1f6f5,#f7f7f7)}
+.journey .product small,.journey .sub{display:block;color:#606b67;font-size:12px;line-height:1.6}
+.journey .cost,.cost{color:#d84628;font-size:20px;font-weight:600}
+.journey .row{padding:6px 0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:9px 0 15px}
+.opts button,.quick button,.kit{padding:10px 6px;border-radius:10px;background:#f5f7f6;color:#353e3a;border:1px solid transparent;font-size:14px}
+.kit{display:flex;align-items:center;justify-content:space-between;width:100%;margin:7px 0;text-align:left;padding:10px 12px}
+.kit small{font-size:12px;color:#616b67;max-width:62%;text-align:right}
+.journey [aria-pressed=true],.quick [aria-pressed=true]{color:#00794b;border-color:#0a975e;background:#edf9f2}
+.journey .dates{display:flex;align-items:center;background:#eff8f3;padding:11px 9px;border-radius:10px;justify-content:space-between;width:100%;font-size:13px;font-weight:500;gap:3px;color:#175d41;margin:8px 0}
+.journey .dates em{font-size:12px;font-style:normal;background:#fff;border-radius:20px;color:#008555;padding:4px 7px}
+.quick{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:12px 0}
+.quick button{padding:7px 1px;font-size:13px}
+.calendar .cal button{height:39px;border-radius:7px}
+.calendar .month button{font-size:22px;padding:0 12px}
+.calendar .month button:disabled{opacity:.3}
+.calendar .chosen{font-size:13px;line-height:1.75;color:#105438;padding:9px;margin:10px 0;background:#eff8f3;border-radius:10px}
+.journey input[type=checkbox],.sheet input[type=checkbox]{accent-color:#008555;vertical-align:middle;width:17px;height:17px}
+.journey .noteField{border:0;background:#f4f6f5;border-radius:10px;width:100%;padding:11px;font:inherit;margin-top:8px}
+.journey .center{text-align:center;padding:24px 16px}
+.medallion{margin:6px auto 16px;border-radius:50%;width:74px;height:74px;background:#e6f7ee;color:#008556;display:grid;place-items:center}
+.center h2{margin-bottom:8px}
+.journey .center p{font-size:14px;line-height:1.7;color:#52605b;margin:8px 0 0}
+.journey .agree{font-size:13px;color:#56635d;line-height:1.8}
+.journey .agree button{color:#007852}
+.journey .photoSlot{display:grid;place-items:center;text-align:center;gap:6px;padding:18px 0;border-style:dashed;border-color:#9eb9ae}
+.journey .serviceLine{display:flex;gap:6px;align-items:center;justify-content:space-between;font-size:14px}
+.journey .serviceLine label{flex:1}
+.journey .serviceLine span{color:#097449}
+.journey .hintRow{font-size:13px;color:#0b7650;display:flex;gap:6px;align-items:center;margin:10px 0}
+footer.fbar{display:flex;align-items:center;justify-content:space-between}
+.fbar .primary{max-width:60%;white-space:nowrap;margin:0}
+.fbar small{display:block;color:#59645f;font-size:12px}
+.fbar .skip{font-size:14px;color:#45524e;padding:8px}
+@media(max-width:360px){.journey section{padding:12px}.journey .dates{font-size:12px;padding:10px 4px}.kit small{max-width:52%}}
+.journey .agree button{text-align:left;display:inline}
+.journey .agree input{margin:0 6px 0 0}
+.journey .agree{overflow-wrap:anywhere}
+.fbar .primary{flex:1;min-width:49%}
+.journey .sub,.orderMeta .row span:last-child{overflow-wrap:anywhere}
+.caseLog{font-size:13px;line-height:1.6;overflow-wrap:anywhere;border-bottom:1px solid #edf1ef;padding:10px 0}
+.caseLog small{display:block;color:#63746f;margin:3px 0;font-size:12px}
+.care .row span:last-child{overflow-wrap:anywhere;max-width:68%}
+.support{gap:20px;align-items:center}
+.rentSummary .grand{border:0;margin:0;padding:4px 0;min-height:40px;font-weight:600}
+.rentSummary .flex{margin-left:auto;font-size:12px;color:#636b68;font-weight:400;gap:2px}
+.rentSummary strong{margin-right:5px}
+.rentRows{border-top:1px dashed #e2e8e5;margin-top:5px;padding:5px 0}
+.rentSummary:not(:last-child){border-bottom:1px solid #edf0ef;margin-bottom:4px}
+.delivery button{color:#08734d;font-size:13px;margin-left:8px}
+</style>
+</template>
+<script>
+const icons={"ShieldCheck":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","FilePenLine":"<path d=\"M14.364 13.634a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506l4.013-4.009a1 1 0 0 0-3.004-3.004z\"/><path d=\"M14.487 7.858A1 1 0 0 1 14 7V2\"/><path d=\"M20 19.645V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l2.516 2.516\"/><path d=\"M8 18h1\"/>","PackageCheck":"<path d=\"M12 22V12\"/><path d=\"m16 17 2 2 4-4\"/><path d=\"M21 11.127V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.729l7 4a2 2 0 0 0 2 .001l1.32-.753\"/><path d=\"M3.29 7 12 12l8.71-5\"/><path d=\"m7.5 4.27 8.997 5.148\"/>","Truck":"<path d=\"M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2\"/><path d=\"M15 18H9\"/><path d=\"M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14\"/><circle cx=\"17\" cy=\"18\" r=\"2\"/><circle cx=\"7\" cy=\"18\" r=\"2\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","ChevronLeft":"<path d=\"m15 18-6-6 6-6\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","Ellipsis":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/>","CircleDot":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/>","MapPin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>","Headset":"<path d=\"M3 11h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-5Zm0 0a9 9 0 1 1 18 0m0 0v5a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3Z\"/><path d=\"M21 16v2a4 4 0 0 1-4 4h-5\"/>","Phone":"<path d=\"M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384\"/>","Copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","Camera":"<path d=\"M13.997 4a2 2 0 0 1 1.76 1.05l.486.9A2 2 0 0 0 18.003 7H20a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2h1.997a2 2 0 0 0 1.759-1.048l.489-.904A2 2 0 0 1 10.004 4z\"/><circle cx=\"12\" cy=\"13\" r=\"3\"/>","Mail":"<path d=\"m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7\"/><rect x=\"2\" y=\"4\" width=\"20\" height=\"16\" rx=\"2\"/>","ReceiptText":"<path d=\"M13 16H8\"/><path d=\"M14 8H8\"/><path d=\"M16 12H8\"/><path d=\"M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z\"/>","FileText":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","Box":"<path d=\"M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z\"/><path d=\"m3.3 7 8.7 5 8.7-5\"/><path d=\"M12 22V12\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","Clock3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>","MessageCircle":"<path d=\"M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","ClipboardCheck":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"m9 14 2 2 4-4\"/>","Store":"<path d=\"M15 21v-5a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v5\"/><path d=\"M17.774 10.31a1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.451 0 1.12 1.12 0 0 0-1.548 0 2.5 2.5 0 0 1-3.452 0 1.12 1.12 0 0 0-1.549 0 2.5 2.5 0 0 1-3.77-3.248l2.889-4.184A2 2 0 0 1 7 2h10a2 2 0 0 1 1.653.873l2.895 4.192a2.5 2.5 0 0 1-3.774 3.244\"/><path d=\"M4 10.95V19a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8.05\"/>","Ban":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M4.929 4.929 19.07 19.071\"/>"}
+const ic=(k,n=19)=>'<svg width="'+n+'" height="'+n+'" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+icons[k]+'</svg>'
+const camera=`<svg viewBox="0 0 72 100" height="76" aria-label="手持云台相机"><defs><linearGradient id="metal"><stop stop-color="#171a1c"/><stop offset=".22" stop-color="#555a5e"/><stop offset=".65" stop-color="#292b2f"/><stop offset="1" stop-color="#101113"/></linearGradient></defs><ellipse cx="35" cy="94" rx="18" ry="2" fill="#0002"/><g transform="rotate(7 36 50)" fill="url(#metal)"><rect x="25" y="26" width="22" height="67" rx="6"/><rect x="19" y="9" width="34" height="13" rx="5"/><rect x="23" y="3" width="25" height="24" rx="6"/><rect x="27" y="6" width="17" height="17" rx="5" fill="#141619"/><circle cx="35" cy="14" r="6" stroke="#484949" fill="#070e19"/><circle cx="36" cy="13" r="3" fill="#243958"/><circle cx="37" cy="12" r="1" fill="#afcfea"/><path stroke="#111" d="M26 32h20M26 80h20"/><rect x="12" y="39" width="48" height="29" rx="5" fill="#121517"/><rect x="15" y="42" width="42" height="23" rx="3" fill="#78949c"/><path d="M15 59l14-13 5 5 9-7 14 15v5H15" fill="#e1ddcd"/><path d="M15 61l13-10 8 5 9-6 12 11v3H15" fill="#374b50"/><circle cx="31" cy="73" r="3.6" fill="#161718"/><circle cx="41" cy="73" r="2.8" stroke="#be6544" fill="#252728"/></g></svg>`
+const art=k=>`<svg viewBox="0 0 122 112"><defs><linearGradient id="jade" x2=".8" y2="1"><stop stop-color="#99f0ba"/><stop offset=".45" stop-color="#3dd597"/><stop offset="1" stop-color="#009369"/></linearGradient><linearGradient id="paper" x2=".4" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="#b9efda"/></linearGradient></defs><ellipse cx="68" cy="94" rx="45" ry="7" fill="#0d976f14"/><path d="M7 75Q36 94 112 51M19 92Q67 103 118 70" stroke="white" stroke-width="1.5" fill="none"/><g transform="rotate(12 63 56)"><rect x="34" y="15" width="61" height="75" rx="12" fill="#0baf7e"/><rect x="30" y="14" width="62" height="74" rx="11" fill="url(#jade)"/><rect x="36" y="20" width="50" height="61" rx="7" fill="url(#paper)"/><rect x="47" y="10" width="28" height="15" rx="6" fill="url(#jade)"/><path d="M46 37h29M46 47h20M46 57h13" stroke="#7ccdb0" stroke-width="4" stroke-linecap="round"/></g><circle cx="84" cy="74" r="24" fill="url(#jade)" stroke="#eafff4" stroke-width="2"/><g transform="translate(70 60)" color="white">${ic(k,28)}</g><path d="M19 24q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9M105 12q1 6 6 7-5 1-6 7-1-6-6-7 5-1 6-7" fill="#4cd5a4"/><circle cx="25" cy="72" r="5" fill="#ffc764"/></svg>`
+const depositNote='押金不计入租金。按约归还商品并通过验收后，冻结的押金将自动解冻，已支付的押金将原路退回。'
+const names=['待免押','待发货','待发货','待发货','商家已发货','已取消',''],marks=['ShieldCheck','FilePenLine','Clock3','Box','Truck','Ban','Clock3'],desc=['请在倒计时结束前完成评估，超时订单将自动取消。','请本人刷脸验证身份，用于签署本单租赁协议。','预计48小时内发货，请保持电话畅通。','商家正在备货，发货后可查看物流。','包裹已交给顺丰速运，请留意配送电话。','订单已取消，商家不会发货。','未在 30 分钟内完成免押评估，订单已取消。']
+let row=(a,b)=>`<div class="row"><span>${a}</span><span>${b}</span></div>`,act=(k,t,c='')=>`<button data-a="${k}" class="${c}">${t}</button>`,wide=(k,t,r='',i='')=>act(k,(i?ic(i):'')+t+'<span>'+r+'</span>'+ic('ChevronRight',16),'wide'),btn=(k,t)=>act(k,t,'btn primary')
+names[4]='待收货'
+names.push('租用中','归还中','商家验收中','已完成')
+marks.push('Camera','Truck','ClipboardCheck','PackageCheck')
+desc.push('','包裹正在寄回商家。请保留寄件凭证，等待商家签收。','商家已签收，正在核对设备和配件。验收结果将通过消息通知你。','商品已归还，商家验收通过。押金已解冻，感谢你的使用。')
+const flash=false
+const pre=!location.search.includes('after')
+const storeKey=i=>'dm-zm-v5-'+pre+'-'+i
+function resetDemo(){try{[0,1,2].forEach(i=>sessionStorage.removeItem(storeKey(i)))}catch{}location.reload()}
+const mode=document.querySelector('#mode')
+mode.href=pre?'?after':'?before'
+mode.textContent=pre?'查看收货与归还':'返回主流程'
+document.querySelectorAll('article').forEach((host,id)=>{
+let root=host.attachShadow({mode:'open'}),s=pre?[2,1,1][id]:[4,7,8][id],until=Date.now()+1800000,photo=false,email='',reviewed=pre&&id===2,alertDay=false,add=false,prior=0,remind=false
+root.append(document.querySelector('template').content.cloneNode(true))
+let view=document.createElement('div');root.append(view)
+let days=pre&&id!==2?2:90, extra=0, tracking="SF1068921273865"
+let start,customDate='',book=[['林女士','13800005628','广东省广州市番禺区南村镇','兴南大道 88 号 3 栋 502 室'],['陈女士','13900001234','广东省广州市天河区','天河路 208 号 2 栋 501 室'],['林女士','13800005628','广东省广州市黄埔区','科学大道 18 号芯大厦 302 室']],addr=book[0]
+const esc=v=>v.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const who=v=>'<b>'+esc(v[0])+'</b> '+v[1].slice(0,3)+' **** '+v[1].slice(-4)
+const canAddr=()=>!care.pending&&s<4,canDate=()=>canAddr()&&!reviewed&&s<3
+const dateAt=n=>new Date(start.getFullYear(),start.getMonth(),start.getDate()+n)
+function advance(d,n){
+ const next=new Date(d.getFullYear(),d.getMonth()+n,1)
+ next.setDate(Math.min(d.getDate(),new Date(next.getFullYear(),next.getMonth()+1,0).getDate()))
+ return next
+}
+const unit=()=>dateAt(days)<=advance(start,1)?'天':'月'
+const residual=()=>flash?'¥'+money(Math.max(0,300000-grossFor(days))):days===90?'¥3,451.00':'¥3,983.53'
+const rate=()=>flash?Math.round(grossFor(days)/days):days===90?610:709
+const end=()=>unit()==='天'?dateAt(days+extra):advance(dateAt(days),extra)
+const duration=()=>Math.round((end()-start)/86400000)
+const dateText=(d,short=false)=>short?[d.getMonth()+1,d.getDate()].map(x=>String(x).padStart(2,'0')).join('.'):(d.getMonth()+1)+' 月 '+d.getDate()+' 日'
+const money=n=>(n/100).toFixed(2)
+let inventory=3,choice='zm',draftCodes=[]
+const beforeBills=()=>flash?schedule().map(([l,r])=>Math.round(grossFor(days)*(r+1)/days)-Math.round(grossFor(days)*l/days)):inventory===4?[166,167,167]:inventory===5?[67,67,66]:days===90?[18530,18300,18300]:[(days===2?1417:days*rate())+230]
+const sum=a=>a.reduce((x,y)=>x+y,0)
+const baseRent=()=>sum(beforeBills())
+const gross=()=>money(baseRent())
+const vouchers=[
+ ['one','首期1元券','平台券','首期','1','元','首期租金优惠至 1 元','单独使用，其他期租金不变。'],
+ ['store','数码优惠券','店铺券','¥','1.9','','满 2 元减 1.90 元','抵扣首期租金，最低抵至 0 元。'],
+ ['rate','大额折扣券','平台券','','0.9','折','满 2 元享 0.9 折','按店铺券抵扣后的剩余租金打折。'],
+ ['app','全期满减券','平台券','¥','3','','满 15 元减 3 元','优惠分摊至各期租金。'],
+ ['zm','芝麻租赁平台优惠','平台券','¥','2.3','','满 10 元减 2.30 元','抵扣首期剩余租金。']
+]
+const listed=()=>inventory===0?[]:inventory===1?vouchers.slice(-1):vouchers
+const reason=k=>k==='one'?(beforeBills()[0]<100?'首期租金 ¥'+money(beforeBills()[0])+'，不足 1 元':''):baseRent()<({store:200,rate:200,app:1500,zm:1000})[k]?'商品租金未达使用门槛':''
+const group=k=>k==='store'?'店铺优惠券':'平台优惠券'
+function valid(list){
+ const ok=listed().map(v=>v[0]).filter(k=>list.includes(k)&&!reason(k))
+ if(ok.includes('one'))return ['one']
+ return ok.filter((k,i)=>ok.findIndex(t=>group(t)===group(k))===i)
+}
+function quote(list=choice.split(',')){
+ const ids=valid(list),arr=beforeBills(),cuts={}
+ for(const k of ids){
+ const old=sum(arr)
+ if(k==='one')arr[0]=100
+ if(k==='store'||k==='zm')arr[0]=Math.max(0,arr[0]-(k==='store'?190:230))
+ if(k==='rate'||k==='app'){
+ const target=k==='rate'?Math.round(old*9/100):Math.max(0,old-300)
+ let subtotal=0,last=0
+ arr.forEach((v,i)=>{subtotal+=v;const next=old?Math.round(subtotal*target/old):0;arr[i]=next-last;last=next})
+ }
+ cuts[k]=old-sum(arr)
+ }
+ return {ids,arr,cuts,total:sum(arr),saved:baseRent()-sum(arr)}
+}
+const chosen=()=>quote().ids.length
+const rent=()=>quote().total
+const dueBill=i=>money(quote().arr[i]+(i===0&&add?500:0))
+const editableCoupon=()=>flash&&page==='checkout'
+function rentSummary(label,checkout){
+ const breakdown=row('商品租金','¥'+gross())+row('寄出运费','¥0.00')+(checkout?(chosen()?row('优惠合计','−¥'+money(baseRent()-rent())):''):discountLine())
+ return '<details class="rentSummary"><summary class="grand"><span>'+label+'</span><div class="flex"><strong>¥'+money(rent())+'</strong><span>明细</span>'+ic('ChevronDown',15)+'</div></summary><div class="rentRows">'+breakdown+'</div></details>'
+}
+function discountLine(){
+ const {ids,cuts}=quote(),can=editableCoupon()
+ return ['店铺优惠券','平台优惠券'].map(label=>{
+ const options=listed().filter(v=>group(v[0])===label),id=ids.find(k=>group(k)===label)
+ if(!options.length||(!can&&!id))return ''
+ const count=options.filter(v=>!reason(v[0])).length
+ const name=id==='one'?'首期1元券':id==='zm'?'芝麻租赁平台优惠':label
+ const value=id?'−¥'+money(cuts[id]):ids.includes('one')?'不可叠加':count?count+' 张可用':'暂无可用'
+ if(!can)return row(label+' · '+({one:'首期1元券',store:'首期满减',app:'全期满减',rate:'折扣券',zm:'芝麻优惠'})[id],'<b class="saving">'+value+'</b>')
+ return act(label==='店铺优惠券'?'storeCoupons':'platformCoupons',label+(id&&name!==label?'<small class="switchDeal">'+name+'</small>':'')+'<span class="'+(id?'saving':'')+'">'+value+'</span>'+ic('ChevronRight',15),'wide')
+ }).join('')
+}
+function chooseCoupon(storeFirst){
+ const groups=storeFirst?['店铺优惠券','平台优惠券']:['平台优惠券','店铺优惠券']
+ if(!editableCoupon()||!listed().length)return
+ draftCodes=quote().ids
+ modal('选择优惠券','<div class="tabs"></div><div class="couponHint">平台券限选1张，可叠加1张店铺券。首期1元券单独使用。</div><div class="tickets"></div><div class="result" aria-live="polite"></div><div class="couponActions">'+act('clearCoupons','不使用优惠券')+btn('useCoupon','确认选择')+'</div>')
+ $('.sheet').classList.add('pickerCoupons')
+ const panel=$('.tickets')
+ let disabled=!listed().some(v=>group(v[0])===groups[0]&&!reason(v[0]))
+ function draw(){
+ const oldY=panel.scrollTop
+ const {ids,arr,total,saved}=quote(draftCodes)
+ $('.tabs').innerHTML=[false,true].map((d,i)=>'<button aria-pressed="'+(disabled===d)+'">'+['可用','不可用'][i]+' ('+listed().filter(v=>!!reason(v[0])===d).length+')</button>').join('')
+ root.querySelectorAll('.tabs button').forEach((el,i)=>el.onclick=()=>{disabled=!!i;panel.scrollTop=0;draw();panel.scrollTop=0})
+ panel.innerHTML=groups.map(label=>{
+ const visible=listed().filter(v=>group(v[0])===label&&!!reason(v[0])===disabled)
+ if(!visible.length)return ''
+ const picked=visible.some(v=>ids.includes(v[0]))
+ return '<div class="couponGroup"><div class="between"><h3>'+label+'</h3><small>'+(disabled?visible.length+' 张不可用':picked?'已选 1 张':'限选 1 张')+'</small></div>'+visible.map(([k,title,tag,pre,n,suf,rule,desc])=>{
+ const selected=ids.includes(k)
+ return `<div class="ticket ${selected?'pickedTicket':''} ${disabled?'dim':''}"><button data-code="${k}" aria-pressed="${selected}" ${disabled?'disabled':''}><span class="face">${pre}<b>${n}</b>${suf}</span><span class="ticketText"><b><i>${tag}</i>${title}</b><small>${rule}</small></span>${disabled?'':'<span class="tick">'+(selected?ic('Check',14):'')+'</span>'}</button>${disabled?'<div class="why">'+reason(k)+'</div>':''}<details><summary>有效期至 2027.01.31 <span>使用说明 ${ic('ChevronDown',13)}</span></summary><p>${desc} ${k==='one'?'与其他优惠券互斥。':k==='store'?'可与一张平台券同时使用。':'可与普通店铺券叠加，平台券限选一张。'}</p></details></div>`
+ }).join('')+'</div>'
+ }).join('')||'<p style="text-align:center">暂无'+(disabled?'不可用':'可用')+'优惠券</p>'
+ panel.scrollTop=oldY
+ $('.result').innerHTML='<div class="between"><b>已选 '+ids.length+' 张</b><strong>共优惠 ¥'+money(saved)+'</strong></div><small>首期租金 ¥'+money(arr[0])+'　应付租金 ¥'+money(total)+'</small>'
+ }
+ panel.onclick=e=>{
+ const b=e.target.closest('button[data-code]');if(!b||b.disabled)return
+ const k=b.dataset.code
+ draftCodes=draftCodes.includes(k)?draftCodes.filter(x=>x!==k):k==='one'?['one']:[...draftCodes.filter(x=>x!=='one'&&group(x)!==group(k)),k]
+ draw()
+ }
+ draw()
+}
+let $=q=>root.querySelector(q),total=()=>((rent()+(add?500:0))/100).toFixed(2),closed=()=>s===5,signed=()=>s===5?prior>=2:s>=2
+function months(){
+ let rows=[],left=0
+ for(let i=1;left<days;i++){const right=Math.min(days,offset(advance(start,i),start));rows.push([left,right-1]);left=right}
+ return rows
+}
+const schedule=()=>flash?months():days===90?[[0,29],[30,59],[60,89]]:[[0,days-1]]
+const range=([l,r])=>[dateAt(l),dateAt(r)].map(d=>d.getFullYear()+'.'+dateText(d,true)).join(' – ')
+const billingWarning=()=>`逾期后，在您完成归还、获取商品所有权或主动续租前，<span style="white-space:nowrap">系统将<b>按${unit()}自动续租</b>并计费。</span>`
+const rentalRules=()=>`<div class="rentalRules"><div><b>计租规则</b>签收日和归还日不计租。</div><div><b>配送延误</b>以物流记录为准，实际签收次日起租。到期日相应顺延，租期不变。</div></div>`
+const verifyCard=()=>`<section class="tasks"><div class="task"><div><b>身份验证</b><small>请本人验证身份并签署协议，验证后才能发货。</small></div>${act('sign','去验证','todo')}</div></section>`
+const status=()=>careTitle()||(s===7&&alertDay?'租用中 · 即将到期':names[s])
+const shippingTip=()=>reviewed?'商家已接单，请完成身份验证以便发货。':'预计48小时内发货，请保持电话畅通。'
+const ready=()=>{if(reviewed&&s===2)s=3;render()}
+const flow=()=>['下单成功','商家接单','商家发货','租用中','商品归还']
+const stage=()=>s===0?-1:reviewed||s===3?1:0
+const yr=d=>d.getFullYear()+" 年",full=d=>yr(d)+" "+dateText(d)
+const kits=['单裸机','日常标准版','专业全能版'],parts=['需自备配件','主机＋基础配件','补光灯、麦克风、广角镜、三脚架']
+let page=pre?(flash?['spec','checkout','ca']:['ca','photos','detail'])[id]:'detail'
+let kit=0,included=false,cover=false,real=false,agree=false,memo='',caConsent=false,face=true,sides=[false,false],locationState='',termMode='2'
+if(pre){s=flash&&id<2?0:!flash&&id===1?2:1;reviewed=false;customDate=flash&&id<2?'2027-01-01':'2026-12-31';if(flash)choice='none'}
+const kitTitle=()=>flash?kits[kit]+'（'+parts[kit]+'）':'单主机（内置电池 + 107G 内存）'
+const unitPrice=n=>[0,200,500][kit]+(included?100:0)+(n<=3?1100:n<=7?850:n<=15?650:n<=31?390:164)
+const grossFor=n=>(n===90?14800:n*unitPrice(n))+(n===90?90*([0,200,500][kit]+(included?100:0)):0)
+const quickTerms=['1','2','3','5','7','15','1m','3m','custom']
+let from,span,kind,focusMonth,needEnd
+const offset=(a,b)=>Math.round((a-b)/86400000)
+function calendar(open=false){
+ if(open){from=start;span=days;kind=termMode;focusMonth=new Date(from.getFullYear(),from.getMonth(),1);needEnd=false}
+ const min=new Date(2026,11,31)
+ if(kind!=='custom')span=kind.endsWith('m')?offset(advance(from,+kind[0]),from):+kind
+ const untilDay=shift(from,span-1)
+ let cells=Array.from('日一二三四五六',x=>'<span>'+x+'</span>').join('')+'<i></i>'.repeat(focusMonth.getDay())
+ for(let i=1;i<=new Date(focusMonth.getFullYear(),focusMonth.getMonth()+1,0).getDate();i++){
+ const d=shift(focusMonth,i-1),tag=+d===+from?span===1&&!needEnd?'起止':'起租':!needEnd&&+d===+untilDay?'到期':''
+ cells+='<button data-a="day:'+i+'" '+(d<min?'disabled':'')+' class="'+(tag?'picked':d>from&&d<untilDay&&!needEnd?'route':'')+'">'+i+'<small>'+tag+'</small></button>'
+ }
+ modal('选择租期','<div class="quick">'+quickTerms.map(x=>'<button aria-pressed="'+(x===kind)+'" data-a="quick:'+x+'">'+(x==='custom'?'自选':x.endsWith('m')?x[0]+'个月':x+'天')+'</button>').join('')+'</div><small>'+(kind==='custom'?needEnd?'再选到期日，可跨月选择':'依次选择起租日和到期日':'选择起租日，自动计算到期日')+'</small><div class="month"><button data-a="prevCal" '+(focusMonth<=min?'disabled':'')+'>‹</button><b>'+focusMonth.getFullYear()+' 年 '+(focusMonth.getMonth()+1)+' 月</b>'+act('nextCal','›')+'</div><div class="cal">'+cells+'</div><div class="chosen">'+key(from)+' 至 '+(needEnd?'待选择':key(untilDay)+'<br>共 '+span+' 天　商品租金 ¥'+money(grossFor(span)))+'</div>'+btn('setPeriod','确认租期'))
+ $('.sheet').classList.add('calendar')
+ $('[data-a=setPeriod]').disabled=needEnd
+}
+const mark=(a,label,v)=>'<button data-a="'+a+'" aria-pressed="'+v+'">'+label+'</button>'
+const dates=()=>act('period',key(start)+'<em>'+days+' 天</em>'+key(dateAt(days-1))+ic('ChevronRight',14),'dates')
+const serviceLine=()=>'<div class="serviceLine">'+ic('ShieldCheck',18)+(included?'<span>已含安心保</span>':'<label><input id="cover" type="checkbox" '+(cover?'checked':'')+'> 加购安心保</label> ¥20.00')+act('protection','查看说明','green')+'</div>'
+const check=(id,v)=>'<input type="checkbox" id="'+id+'" '+(v?'checked':'')+'>'
+function journey(){
+ let title,body,bar,back='details'
+ const hero=(icon,t,sub)=>'<section class="center"><div class="medallion">'+ic(icon,36)+'</div><h2>'+t+'</h2><p>'+sub+'</p></section>'
+ const product='<div class="flex product"><div class="pic">'+camera+'</div><div><h3>大疆 Osmo Pocket 4</h3><small>107G 内存 · 固定租期 · 1 件</small><span class="cost">¥'+money(Math.round(baseRent()/days))+'</span> / 天</div></div>'
+ const footerPrice=(price,title)=>'<div><small>'+title+'</small><span class="cost">¥'+price+'</span></div>'
+ if(page==='spec'){
+ title='选择规格';back='menu'
+ body='<section>'+product+row('商品租金','¥'+gross())+wide('value','到期残值',residual())+'</section><section><h3>规格套餐</h3>'+kits.map((k,i)=>'<button class="kit" data-a="kit:'+i+'" aria-pressed="'+(kit===i)+'">'+k+'<small>'+parts[i]+'</small></button>').join('')+'<h3 style="margin-top:16px">租赁保障</h3><div class="opts">'+mark('bare','不含安心保',!included)+mark('insured','已含安心保',included)+'</div>'+serviceLine()+'</section><section><div class="between"><b>租赁时间</b>'+act('period','选择租期 ›','green')+'</div>'+dates()+'<small class="sub">预计 '+dateText(dateAt(-1))+' 签收，'+dateText(end())+' 中午12点前归还</small></section>'
+ bar=footerPrice(gross(),'商品租金')+btn('checkout','立即租赁')
+ }else if(page==='checkout'){
+ title='确认订单';back='spec'
+ body='<section class="shipping">'+wide('address',who(addr),'更换')+'<p class="sub">'+esc(addr.slice(2).join(''))+'</p></section><section>'+product+'<small class="sub">'+kitTitle()+' · '+(included?'含':'不含')+'安心保</small>'+dates()+'<div class="hintRow">'+ic('Truck',17)+'预计 '+dateText(dateAt(-2))+' 发货</div>'+delivery()+'<details class="notice returnNote" style="margin-top:10px"><summary>'+full(end())+' 中午12点前归还 '+ic('ChevronDown',14)+'</summary>'+billingWarning()+rentalRules()+'</details></section><section class="fees">'+rentSummary('应付租金',true)+discountLine()+wide('plan','租金支付计划','共 '+schedule().length+' 期')+'</section><section>'+serviceLine()+'<small class="sub">另购安心保单独结算，不计入租金。</small><input class="noteField" id="memo" placeholder="给商家留言（选填）" maxlength="120" value="'+esc(memo).replaceAll('"','&quot;')+'"></section><section>'+wide('auth','承租人实名',real?'林** · 已实名':'一键实名')+wide('position','位置授权',locationState||'设置')+'<div class="agree">'+check('agree',agree)+'我已阅读并同意'+['数字证书使用协议','用户隐私协议','电子签名授权书','租赁服务协议'].map((t,i)=>act('policy:'+i,'《'+t+'》')).join('')+'</div></section>'
+ bar=footerPrice(money(rent()),'应付租金')+btn('submitOrder','确认下单')
+ }else if(page==='credit'){
+ title='芝麻免押评估'
+ body=hero('ShieldCheck','确认免押授权','本单将计入芝麻信用评估，请按时归还。')+'<section>'+row('商品押金','¥100.00')+row('示例信用减免','−¥20.00')+row('预计冻结押金','¥80.00')+row('应付租金','¥'+money(rent()))+wide('plan','租金支付计划','共 '+schedule().length+' 期')+'<p class="sub">授权后按租金支付计划履约，按要求归还并通过验收后押金自动解冻。</p></section><section class="agree">点击确认即表示同意'+act('policy:4','《芝麻信用商业服务协议》')+act('policy:5','《付款授权服务协议》')+'<p class="sub">模拟授权，不会冻结或扣取资金。</p></section>'
+ bar=act('details','稍后评估','skip')+btn('creditOK','确认授权')
+ }else if(page==='ca'||page==='method'){
+ title='SmartCA 实名认证'
+ body=hero('FilePenLine','本人身份验证','请由承租人本人认证并签署本单租赁协议。')+(page==='ca'?'<section><h3>认证信息</h3><p class="sub">根据认证方式，服务可能使用姓名、证件号、本人手机号或人脸视频。</p><div class="agree split">'+check('caConsent',caConsent)+'我已阅读并同意'+act('policy:6','《数字证书申请告知书》《隐私政策》《电子认证服务协议》《自动电子签名授权书》')+'<br>本人同意申请 SmartCA 证书。</div></section>':'<section><h3>选择认证方式</h3><div class="opts">'+mark('face','刷脸认证',face)+mark('mobile','手机号认证',!face)+'</div>'+row('姓名','林**')+row('证件号码','4401 **** **** **28')+'<div class="notice">'+(face?'请保持光线充足，面部无遮挡。':'请使用本人实名登记的手机号完成验证。')+'</div></section>')+'<p class="sub" style="text-align:center">原型演示，不采集人脸或证件信息。</p>'
+ bar=act('details','稍后验证','skip')+(page==='ca'?btn('startCA','开始认证'):btn('caOK',face?'模拟刷脸通过':'模拟手机验证通过'))
+ if(page==='method')back='ca'
+ }else{
+ title='补充资料'
+ body=hero('ShieldCheck',signed()?'身份验证已完成':'补充订单资料','身份证照片和联系邮箱均为选填，可稍后补充。')+'<section><h3>身份证照片</h3><div class="opts">'+['人像面','国徽面'].map((t,i)=>'<button class="photoSlot" data-a="side:'+i+'" aria-pressed="'+sides[i]+'">'+ic(sides[i]?'Check':'Camera',26)+t+'<small>'+(sides[i]?'已添加 · 移除':'模拟上传')+'</small></button>').join('')+'</div><p class="sub">请确保四角完整、文字清晰，避免遮挡和反光。演示无需真实照片。</p></section><section><label>联系邮箱<input type="email" class="noteField" id="mail" placeholder="选填，使用演示邮箱"></label></section>'
+ bar=act('details','跳过','skip')+btn('saveID','保存并查看订单')
+ }
+ view.innerHTML='<nav>'+act(back,ic('ChevronLeft',23))+'<strong>'+title+'</strong><div class="pill">'+act('menu',ic('Ellipsis',21))+'</div></nav><div class="scroll journey">'+body+'</div><footer class="fbar">'+bar+'</footer>'
+ if($('#mail'))$('#mail').value=email
+}
+
+let care={}
+const logCase=(actor,title,detail='',time=Date.now())=>{
+ ;(care.events??=[]).unshift({actor,title,detail,time})
+}
+const caseTime=t=>new Date(t).toLocaleString('sv-SE',{hour12:false})
+const inService=()=>care.af&&!['已驳回','已退款','已结清'].includes(care.af)
+const careTitle=()=>care.pending?'取消申请处理中':closed()?'已取消':inService()?'售后 · '+care.af:''
+function riskCancel(){
+ care.reason='未通过平台风控评估，运营已取消订单'
+ care.refund='未扣款，无需退款'
+ logCase('平台运营','风控评估未通过，取消订单',care.refund)
+}
+function canceledByTimeout(){
+ care.reason='30 分钟内未完成免押'
+ care.refund='未扣款，无需退款'
+ care.pending=false
+ logCase('系统','订单自动取消',care.reason,until)
+ prior=0;s=5;page='detail'
+}
+function delivery(){
+ return '<dl class="delivery" aria-label="配送方式"><dt>物流方式</dt><dd>顺丰速运</dd><dt>寄出方式</dt><dd>包邮</dd><dt>寄回方式</dt><dd>归还自付'+act('freight','运费说明 ›')+'</dd></dl>'
+}
+const caseEntries=()=> (care.events||[]).filter(e=>/取消|风控|退货|退款|退回|售后|投诉/.test(e.title))
+function records(){
+ const entries=caseEntries()
+ const latest=entries[0]
+ const summary=latest?'<div class="caseLog"><b>'+esc(latest.title)+'</b><small>'+latest.actor+' · '+caseTime(latest.time)+'</small></div>':''
+ return '<section class="care">'+(closed()||care.pending?row('取消原因',esc(care.reason||'租赁计划有变')):'')+(care.refund?row('退款状态',care.refund):'')+(care.af?row('退货退款',care.af):'')+(care.complaint?row('投诉进度',care.complaint):'')+summary+wide('records','处理记录',entries.length?'查看全部':'查看记录')+(inService()&&care.af==='待寄回'?wide('afBack','退回商品','填写单号'):'')+((s===4||s===7)&&!inService()?wide('afApply','申请售后','退货退款'):'')+'</section>'
+}
+function caseAction(k){
+ const update=()=>{render();caseAction('records')}
+ const say=(title,placeholder,code)=>modal(title,'<input id="caseReason" maxlength="160" placeholder="'+placeholder+'" aria-label="'+placeholder+'">'+btn(code,'确认提交'))
+ const text=()=>$('#caseReason')?.value.trim()
+ switch(k){
+ case 'freight':return modal('归还运费 · 运费说明','<p>寄出包邮，商家承担寄出运费。</p><p><b>归还自付</b>　归还商品时，寄回运费由你承担，请在寄件时直接支付给快递公司。</p>'+btn('hide','知道了'))
+ case 'records':{
+  const log=caseEntries().map(e=>'<div class="caseLog"><b>'+esc(e.title)+'</b><small>'+e.actor+' · '+caseTime(e.time)+'</small>'+esc(e.detail)+'</div>').join('')
+  let actions=''
+  if(care.pending)actions=btn('cancelOK','模拟同意取消 · 未收款')+(s>0&&quote().arr[0]>0?act('cancelPaid','模拟同意取消并退款','btn'):'')+act('cancelNo','模拟平台驳回','btn')
+  if(care.refund==='退款中')actions+=btn('refundOK','模拟退款到账')
+  if(care.af==='待处理')actions+=btn('afYes','模拟商家同意退货')+act('afNo','模拟商家驳回','btn')
+  if(care.af==='待寄回')actions+=btn('afBack','填写退回单号')
+  if(care.af==='退回中')actions+=btn('afArrive','模拟商家签收')
+  if(care.af==='验收中')actions+=btn('afCheck','模拟验收通过')
+  if(care.af==='待退款')actions+=btn('afRefund','模拟平台同意退款')
+  if(care.complaint==='待受理')actions+=btn('takeCase','模拟平台受理投诉')
+  if(care.complaint==='处理中')actions+=btn('replyCase','模拟平台处理投诉')
+  return modal('处理记录',actions+log)
+ }
+ case 'cancelled':{
+  if(s>=4||care.pending)return
+  const reason=$('.sheet select').value
+  care.reason=reason==='其他原因'?text():reason
+  if(!care.reason)return toast('请填写取消原因')
+  logCase('用户','申请取消订单',care.reason)
+  care.pending=true;prior=s;return update()
+ }
+ case 'cancelPaid':
+ case 'cancelOK':{
+  const paid=k==='cancelPaid'
+  care.pending=false;s=5
+  care.amount=money(paid?quote().arr[0]:0)
+  care.refund=paid?'退款中':'未扣款，无需退款'
+  logCase('平台',paid?'同意取消并批准退款':'同意取消订单',paid?'¥'+care.amount+' 将原路退回':care.refund);return update()
+ }
+ case 'cancelNo':return say('驳回取消申请','请填写驳回原因','denyCancel')
+ case 'denyCancel':
+  if(!text())return toast('请填写原因')
+  care.pending=false;care.reason='';logCase('平台','取消申请已驳回',text());return update()
+ case 'afApply':return say('申请退货退款','请说明商品问题及退货原因','afSubmit')
+ case 'afSubmit':
+  if(!text())return toast('请填写售后原因')
+  care.af='待处理';logCase('用户','申请退货退款',text());return update()
+ case 'afNo':return say('驳回售后申请','请填写驳回原因','denyAf')
+ case 'denyAf':
+  if(!text())return toast('请填写原因')
+  care.af='已驳回';logCase('商家','售后申请已驳回',text());return update()
+ case 'afYes':care.af='待寄回';logCase('商家','同意退货','请寄回设备及配件');return update()
+ case 'afBack':return modal('退回商品','<p>广州 · 雕马设备回收仓（模拟地址，请勿实际寄送）</p><input id="caseReason" placeholder="顺丰单号" maxlength="22">'+btn('afSent','提交退回单号'))
+ case 'afSent':
+  if(!/^SF[0-9]{10,20}$/i.test(text()))return toast('请输入有效顺丰单号')
+  tracking=text().toUpperCase();care.af='退回中';logCase('用户','售后寄回','顺丰速运 '+tracking);return update()
+ case 'afArrive':care.af='验收中';logCase('商家','签收退货',tracking);return update()
+ case 'afCheck':care.af='待退款';logCase('商家','退货验收通过');return update()
+ case 'afRefund':{
+  const amount=s===4?0:quote().arr[0]
+  care.amount=money(amount)
+  if(!amount){care.af='已结清';s=10;care.refund='未扣款，无需退款';logCase('平台','售后已结清',care.refund)}
+  else{care.af='退款中';care.refund='退款中';logCase('平台','同意退款','¥'+care.amount+' 将原路退回')}
+  return update()
+ }
+ case 'refundOK':care.refund='已原路退回 ¥'+care.amount;if(care.af==='退款中'){care.af='已退款';s=10}logCase('支付渠道','退款完成',care.refund);return update()
+ case 'complain':return say('发起投诉','请说明问题和处理诉求','submitCase')
+ case 'submitCase':
+  if(!text())return toast('请填写投诉内容')
+  care.complaint='待受理';logCase('用户','发起投诉',text());return update()
+ case 'takeCase':care.complaint='处理中';logCase('平台','已受理投诉');return update()
+ case 'replyCase':return say('投诉处理结果','请输入处理结果','closeCase')
+ case 'closeCase':
+  if(!text())return toast('请填写处理结果')
+  care.complaint='已处理';logCase('平台','投诉处理完成',text());return update()
+ default:return false
+ }
+}
+
+let restore=false
+try{
+ const saved=JSON.parse(sessionStorage.getItem(storeKey(id)))
+ if(saved?.book){({care={},page,kit,included,cover,real,agree,memo,caConsent,face,sides,locationState,termMode,s,days,add,until,extra,prior,tracking,reviewed,alertDay,customDate,book,addr,inventory=3,choice="zm",email="",photo=false}=saved);restore=true}
+}catch{}
+function render(){
+if(s===6)canceledByTimeout()
+if(!care.events&&s>=8){
+ const t=Date.now()
+ logCase('用户','提交归还物流','顺丰速运 '+tracking,t-86400000)
+ if(s>=9)logCase('商家','已签收，等待验收',tracking,t-7200000)
+ if(s===10)logCase('商家','验收通过，订单结清','',t-3600000)
+}
+if(s===5&&!care.reason){care.reason='租赁计划有变';care.refund='未扣款，无需退款';logCase('用户','申请取消订单',care.reason,Date.now()-60000);logCase('平台','同意取消订单',care.refund)}
+start=customDate?new Date(customDate+'T00:00:00'):days===90||days===2?new Date(2026,11,31):new Date(2027,0,11)
+if(!care.pending&&s===0&&page!=='spec'&&page!=='checkout'&&Date.now()>=until){canceledByTimeout()}
+if(reviewed&&s===2)s=3
+const oldChoice=choice;choice=quote().ids.join(',')||'none'
+try{sessionStorage.setItem(storeKey(id),JSON.stringify({care,page,kit,included,cover,real,agree,memo,caConsent,face,sides,locationState,termMode,s,days,add,until,extra,prior,tracking,reviewed,alertDay,customDate,book,addr,inventory,choice,email,photo}))}catch{}
+
+start=customDate?new Date(customDate+'T00:00:00'):days===90||days===2?new Date(2026,11,31):new Date(2027,0,11)
+if(page!=="detail"){journey();if(oldChoice!==choice&&oldChoice!=='none')setTimeout(()=>toast('优惠已变化，请重新核对租金'),10);return}
+const due=dateAt(duration()-1),cross=start.getFullYear()!==due.getFullYear(),dest=dateAt(-1), sent=dateAt(-2)
+let stop=closed(),step=s===5?prior:s,done=signed(),later=s>=7,finished=s===10,returned=s>=8,shipDay=dateText(sent),p=s===4?'预计 '+dateText(dest)+' 送达':'预计'+shipDay.replaceAll(' ','')+' 00:00 前发货'
+let stages=later||s===4?['商家发货','确认收货','租用中','归还提醒','寄回商品']:flow()
+if(returned)stages=['确认收货','租用中','寄回商品','商家签收','验收完成']
+let current=s===4?0:later?[1,2,3,4][s-7]:stage()
+const stamped=d=>d.getFullYear()+'.'+dateText(d,true)
+const deadline=(cross||end().getFullYear()!==start.getFullYear()?full(end()):dateText(end()))
+const info=s===1||s===2?shippingTip():s===7?(alertDay?'今天是租期最后一天，请在明天中午 12 点前归还，或提前续租。':'租期至 '+full(due).replaceAll(' ','')+'。如需继续使用，可提前续租。'):desc[s]
+const timeline=stages.map((t,i)=>{
+ const complete=i<=current||(s===7&&alertDay&&i===2),active=s===7&&alertDay?i===3:i===current+1
+ return `<div class="step ${complete?'done':active?'active':''}"><b>${ic((returned?['PackageCheck','Camera','Truck','ClipboardCheck','Check']:later||s===4?['Truck','PackageCheck','Camera','Clock3','Box']:['ShieldCheck','ClipboardCheck','Truck','Camera','Box'])[i],19)}</b>${t}</div>`
+}).join('')
+const reminder=`<button data-a="notice" class="returnbar ${alertDay?'urgent':''}">${ic('Clock3',20)}<span><b>${alertDay?'明天请及时归还':'归还提醒'}</b><small>${deadline.replaceAll(' ','')} 12:00 前归还</small></span>${ic('ChevronRight',16)}</button>`
+view.innerHTML=`<nav>${act('list',ic('ChevronLeft',25))}<strong>订单详情</strong><div class="pill">${act('menu',ic('Ellipsis',21))}<i></i>${act('list',ic('CircleDot',19))}</div></nav>
+<div class="scroll"><div class="hero">${art(s===1&&!reviewed?marks[2]:marks[s])}<h1>${status()}${!care.pending&&s>0&&s<4?`<span class="shipEta">预计${dateText(sent,true).replace('.','/')}发货</span>`:''}</h1><p>${care.pending?'平台正在处理取消申请，商家暂不发货。':closed()?'本单已取消，商家不会发货。':inService()?'请查看处理记录，了解退货及退款进度。':s===0?'<b class="clock"></b> 后自动取消<br>请及时完成芝麻免押评估。':info}</p></div>
+${closed()||care.pending||caseEntries().length||care.af||care.complaint?records():''}
+${stop||care.pending||inService()?'':`<section><div class="steps">${timeline}</div>
+${s===4||s===7?reminder:''}
+${s<4?'':`<div class="between split"><div class="flex eta">${ic(later?['CalendarDays','Truck','Box','ShieldCheck'][s-7]:'Truck',18)}${later?['本单按'+unit()+'续租','顺丰速运 · 运输中','商家已签收 · 待验收','押金 ¥80.00 已解冻'][s-7]:p}</div>${act(later?'follow':'logistics',(later?['续租规则','查看物流','验收进度','查看结算'][s-7]:s===4?'查看物流':'进度')+ic('ChevronRight',15),'link')}</div>`}</section>`}
+${s===1&&!care.pending?verifyCard():''}
+<section class="shipping"><div class="flex addr"><span class="green">${ic('MapPin',17)}</span><div class="recipient"><div class="between"><span>${who(addr)}</span>${stop?'':act('address','修改',canAddr()?'edit':'edit locked')}</div><p>${esc(addr[3])}</p></div></div></section>
+<section><div class="flex product"><div class="pic">${camera}</div><div><h3>大疆 Pocket 4 手持相机</h3><div class="attributes"><div>${kitTitle()}</div><div>固定租期 · 特惠档期${flash?(included?" · 含安心保":" · 不含安心保"):""}</div></div><div class="between"><span class="daily"><b>¥${money(Math.round(rent()/days))}</b>/天</span><span class="qty">×1</span></div></div></div>
+<div class="between split"><h3 class="flex">${ic('CalendarDays',17)}预计租赁时间</h3><div class="flex">${stop?'':act('date','修改起租日',canDate()?'edit':'edit locked')}</div></div>
+<div class="rental"><div>起租<b>${stamped(start)}</b></div><div class="dash"></div><span class="mid">共 ${duration()} 天</span><div class="dash"></div><div>到期<b>${stamped(due)}</b></div></div>
+${extra?row('续租记录','已续 '+extra+' 个'+(unit()==='天'?'自然日':'月')):''}
+${returned?`<div class="notice" style="background:#edf8f3;color:#12634c">${finished?'验收完成 · 已结清':s===9?'寄回商品已签收，等待验收':'已寄回 · 顺丰速运'}<div>${tracking}</div></div>`:stop?'':`<details class="notice returnNote"><summary><span><strong>${full(end()).replaceAll(' ','')} 中午12点前归还</strong>${billingWarning()}</span>${ic('ChevronDown',16)}</summary>${rentalRules()}</details>`}</section>
+${returned?`<section><h2>归还记录</h2>${row('归还方式','自行寄回 · 运费自付')+row('物流状态',s===8?'运输中':'已签收')+wide('follow',finished?'结算记录':'归还进度','查看详情')}</section>`:''}
+<section class="fees">
+${rentSummary(stop?'原订单租金':extra?'原租期应付租金':'应付租金',false)}
+${extra?row('续租实付（另计）','¥'+money((duration()-days)*rate())):''}
+${cover?row('安心保（另计）','¥20.00'):''}
+${add?row('增值服务费（另计）','¥5.00'):''}
+${!stop&&s?wide('plan','租金支付计划','共 '+schedule().length+' 期'):''}
+</section>
+<section class="security">
+<details><summary><h3>${finished?'已解冻押金':stop?'押金状态':s?'已冻结押金':'商品押金'}</h3><div class="flex">${stop?'无冻结':s?'¥80.00':'¥100.00'}${ic('ChevronDown',17)}</div></summary>${row('商品押金','¥100.00')+(step?row('芝麻信用减免','−¥20.00')+row('芝麻押金冻结',finished||stop?'¥0.00':'¥80.00')+row('平台订单押金','¥0.00'):'')}<p class="sub">${stop?'本单当前无冻结押金。':finished?'商品已通过验收，押金已解冻。':step?depositNote:'押金不计入租金。实际减免金额以评估结果为准。'}</p></details>${wide('value','到期残值',residual())}<p class="sub">到期残值是设备到期时的估价。按约归还设备，无需支付这笔费用。</p></section>
+${!caseEntries().length&&!care.af&&!care.complaint&&!care.pending&&!closed()&&(s===4||s===7)?'<section>'+wide('afApply','申请售后','退货退款')+'</section>':''}
+<section class="orderMeta">
+${delivery()}
+${!stop&&!care.pending&&!later?wide('materials','补充资料 <small>选填</small>',photo&&email?'已补充':photo||email?'继续补充':'身份证照片、联系邮箱'):''}
+${!stop&&!care.pending&&s>0&&s<4?wide('service','增值服务',add?'已加购':'查看服务'):''}
+${wide('contract','租赁协议',stop||done?'查看协议':s?'待验证签署':'待签署')+wide('evidence','验机视频记录','查看详情')}
+<p class="sub">含商家、平台及用户上传的视频、图片与文件</p>
+${wide('snapshot','交易快照','争议时的判断依据')}
+${memo?row('订单备注',esc(memo)):''}
+${row('订单编号',act('copy','O261228241146160222 <span class="green">复制</span>'))+row('创建时间','2026-12-28 14:46:16')}
+</section>
+<div class="support">${act('help',ic('Headset',17)+'平台客服','flex')}${act(care.complaint&&care.complaint!=='已处理'?'records':'complain',care.complaint&&care.complaint!=='已处理'?'查看投诉':'发起投诉','link')}</div></div>
+<footer>${act('shop',ic('MessageCircle',21)+'联系商家','contact')}${care.pending||inService()?btn('records','查看处理记录'):s===4?act('logistics','查看物流','btn')+btn('receive','确认收货'):s===7?act('renew','续租','btn')+btn('return','归还商品'):returned?act('evidence','验机记录','btn')+btn(finished?'again':'follow',finished?'再租一单':s===9?'查看验收进度':'查看归还物流'):stop?btn('list','查看订单列表'):act('cancel','取消订单','btn')+(s===2?'':s===0?btn('deposit','去免押评估'):s===1?btn('sign','去验证身份'):btn('remind','提醒发货'))}</footer>`
+root.querySelectorAll('nav button').forEach((e,i)=>e.ariaLabel=['返回订单列表','更多操作','退出详情'][i])
+tick()
+}
+function tick(){if(care.pending||s!==0||page==="checkout"||page==="spec")return;if(page==="credit"){if(Date.now()>=until)render();return};let r=Math.ceil((until-Date.now())/1000);if(r<=0){canceledByTimeout();render();return}$('.clock').textContent=[Math.floor(r/60),r%60].map(n=>String(n).padStart(2,'0')).join(':')}
+function hide(){$('.mask')?.remove();$('.scroll').style.overflow=''}
+function toast(msg){$('.toast')?.remove();let e=document.createElement('div');e.className='toast';e.role='status';e.textContent=msg;view.append(e);setTimeout(()=>e.remove(),2200)}
+function modal(t,h){hide();$('.toast')?.remove();$('.scroll').style.overflow='hidden';view.insertAdjacentHTML('beforeend',`<div class="mask"><div role="dialog" aria-modal="true" aria-label="${t}" class="sheet"><div class="between"><h2>${t}</h2><button aria-label="关闭" data-a="hide">${ic('X',24)}</button></div>${h}</div></div>`);$('.sheet button').focus({preventScroll:true})}
+function go(n){s=n;render()}
+function scene(n){care={};choice=flash?'none':inventory?'zm':'none';page='detail';sides=[false,false];customDate='';reviewed=n===12||n===3||n===4||n>=7&&n<=10||n===13;alertDay=n===13;if(n===13)n=7;extra=0;tracking='SF1068921273865';if(n===14){n=5;riskCancel()}else if(n===5){
+ const t=Date.now()
+ care.reason='行程调整，暂时不需要设备'
+ care.amount=money(quote().arr[0])
+ care.refund='已原路退回 ¥'+care.amount
+ logCase('用户','申请取消订单',care.reason,t-7200000)
+ logCase('平台','同意取消并批准退款','¥'+care.amount,t-3600000)
+ logCase('支付渠道','退款完成',care.refund,t-1800000)
+}
+if(n===12)n=1;photo=add=remind=false;email='';prior=1;until=Date.now()+1800000;go(n)}
+let draft,month
+const key=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+const shift=(d,n)=>new Date(d.getFullYear(),d.getMonth(),d.getDate()+n)
+function commit(msg){
+ const y=$('.scroll').scrollTop
+ render();$('.scroll').scrollTop=y;toast(msg)
+}
+function editOrder(k){
+ const dateMode=/^(date|saveDate|month|pickDay)/.test(k)
+ if(dateMode?!canDate():!canAddr())return modal(closed()?'订单已取消':canAddr()?'商家已接单':'订单已发货','<p>当前无法自行修改'+(dateMode?'起租日':'收货地址')+'，如需帮助，请联系商家。</p>'+btn('shop','联系商家'))
+ const n=Number(k.split(':')[1])
+ if(k==='address')return modal('地址管理','<div class="book chosen"><small>本单当前收货地址</small><p>'+who(addr)+'<br>'+esc(addr[2]+addr[3])+'</p><small>变更收货地址可能影响发货进度。</small></div>'+book.map((v,i)=>'<div class="book">'+who(v)+'<p>'+esc(v[2]+v[3])+'</p><div style="text-align:right">'+act('editAddr:'+i,'编辑','edit')+(JSON.stringify(addr)===JSON.stringify(v)?'　当前地址':act('selectAddr:'+i,'使用','edit'))+'</div></div>').join('')+btn('editAddr:-1','添加收货地址')+act('importAddr','获取支付宝地址（模拟）','btn'))
+ if(k.startsWith('selectAddr:')){addr=book[n];return commit('收货地址已修改')}
+ if(k.startsWith('editAddr:')||k==='importAddr'){
+ const v=k==='importAddr'?['周女士','13600001234','广东省深圳市南山区','科技南路 6 号 502 室']:book[n]
+ return modal(v&&n>=0?'编辑地址':'添加收货地址',['收货人','手机号码','省市区及街道','详细地址（含门牌号）'].map((t,i)=>'<label class="field">'+t+'<input maxlength="'+[12,11,100,140][i]+'" value="'+esc(v?.[i]||'')+'"></label>').join('')+btn('storeAddr:'+(n>=0?n:-1),'保存到地址簿')+act('address','返回地址管理','btn'))
+ }
+ if(k.startsWith('storeAddr:')){
+ const v=Array.from(root.querySelectorAll('.field input'),e=>e.value.trim())
+ if(v.some(x=>!x)||!/^1[3-9]\d{9}$/.test(v[1]))return toast('请填写完整地址和正确的手机号')
+ if(n<0)book.unshift(v);else book[n]=v
+ editOrder('address');return toast('已保存，点击“使用”更换本单地址')
+ }
+ const earliest=shift(new Date(),2)
+ if(k==='date'){draft=start;month=new Date(start.getFullYear(),start.getMonth(),1)}
+ if(k.startsWith('month:'))month=new Date(month.getFullYear(),month.getMonth()+n,1)
+ if(k.startsWith('pickDay:'))draft=shift(month,n-1)
+ if(k==='saveDate'){
+ if(draft<earliest||key(draft)===key(start))return toast('请选择可用的新日期')
+ customDate=key(draft);return commit('起租日及账单日期已更新')
+ }
+ let grid=Array.from('日一二三四五六',x=>'<span>'+x+'</span>').join('')+'<i></i>'.repeat(month.getDay())
+ for(let i=1;i<=shift(new Date(month.getFullYear(),month.getMonth()+1,1),-1).getDate();i++){
+ const d=shift(month,i-1),diff=Math.round((d-draft)/86400000)
+ const label=diff===0?'起租':diff===-1?'签收':diff===-2?'发货':key(d)===key(start)?'原起租':''
+ grid+='<button '+(d<earliest?'disabled':'')+' data-a="pickDay:'+i+'" class="'+(!diff?'picked':label?'route':'')+'">'+i+'<small>'+label+'</small></button>'
+ }
+ modal('选择起租日','<div class="month"><button data-a="month:-1" '+(month<=earliest?'disabled':'')+'>‹</button><b>'+month.getFullYear()+' 年 '+(month.getMonth()+1)+' 月</b>'+act('month:1','›')+'</div><div class="cal">'+grid+'</div><div class="book chosen">预计租期 · 共 '+days+' 天，租金不变<p>'+key(draft)+' 至 '+key(shift(draft,days-1))+'</p><small>预计 '+dateText(shift(draft,-2))+'发货，'+dateText(shift(draft,-1))+'签收。<br>运输期间不计租。如遇配送延误，按物流记录的实际签收日次日起租，到期日相应顺延，租期不变。</small></div>'+btn('saveDate','确认修改'))
+ $('[data-a=saveDate]').disabled=draft<earliest||key(draft)===key(start)
+}
+
+function handle(k){
+if(caseAction(k)!==false)return
+const jump=v=>{page=v;render()}
+const [action,param]=k.split(':')
+if(action==='kit'){kit=+param;return commit('套餐已更新')}
+if(action==='policy'){
+ const policies=[['数字证书使用协议','证书用于本单身份核验及协议签署。'],['用户隐私协议','授权信息用于办理本次租赁和履约。'],['电子签名授权书','同意使用电子签名签署本次租赁协议。'],['租赁服务协议','按确认的租期使用设备，按时归还并核对配件。'],['芝麻信用商业服务协议','授权芝麻信用进行本单信用评估。'],['付款授权服务协议','按本单租金支付计划履约。'],['SmartCA 认证协议','申请数字证书前，请阅读申请告知书、隐私政策、电子认证服务协议和自动电子签名授权书。']]
+ const [t,d]=policies[param];return modal(t,'<p>'+d+'</p><p>仅为原型摘要，实际内容以线上协议为准。</p>'+btn('hide','知道了'))
+}
+if(action==='side'){const temp=$('#mail').value;sides[param]=!sides[param];commit('模拟照片已更新');$('#mail').value=temp;return}
+if(action==='quick'){kind=param;needEnd=false;return calendar()}
+if(action==='day'){
+ const d=shift(focusMonth,+param-1)
+ if(kind==='custom'){
+ if(needEnd&&d>=from){span=offset(d,from)+1;needEnd=false}
+ else{from=d;span=1;needEnd=true}
+ }else from=d
+ return calendar()
+}
+switch(k){
+case 'other':location.href=flash?'index.html':'flash.html';return
+case 'restart':sessionStorage.removeItem(storeKey(id));location.reload();return
+case 'period':return calendar(true)
+case 'prevCal':case 'nextCal':focusMonth=advance(focusMonth,k==='prevCal'?-1:1);return calendar()
+case 'setPeriod':if(needEnd)return;customDate=key(from);days=span;termMode=kind;inventory=inventory>3?3:inventory;return commit('租期与租金已更新')
+case 'bare':case 'insured':included=k==='insured';if(included)cover=false;return commit('保障已更新')
+case 'protection':return modal('租赁安心保','<p>已含安心保的套餐无需重复购买。另购费用为 ¥20.00，单独结算，发货后无法补购。具体保障范围以服务协议为准。</p>'+btn('hide','知道了'))
+case 'checkout':case 'spec':case 'ca':return jump(k)
+case 'position':return modal('允许获取位置信息？','<p>用于本单风险核验。仅模拟授权，不读取真实位置。</p>'+btn('allowed','允许')+act('denied','拒绝','btn'))
+case 'allowed':case 'denied':locationState=k==='allowed'?'已允许':'已拒绝';return commit(k==='allowed'?'已允许':'未授权位置，可在位置授权中重新设置')
+case 'auth':return modal('一键实名','<p>授权雕马闪租获取支付宝实名信息，用于核对承租人身份。本次演示不读取真实信息。</p>'+btn('grant','同意并授权')+act('hide','暂不授权','btn'))
+case 'grant':real=true;return commit('已获取实名信息')
+case 'submitOrder':if(!real)return handle('auth');if(!agree){$('#agree').scrollIntoView({block:'center'});return toast('请先阅读并勾选租赁协议')};until=Date.now()+1800000;s=0;return jump('credit')
+case 'details':sides=[photo,photo];return jump('detail')
+case 'deposit':return jump('credit')
+case 'creditOK':if(Date.now()>=until){canceledByTimeout();return jump('detail')}s=1;return jump('ca')
+case 'sign':if(s===1)return jump('ca');return
+case 'startCA':if(!caConsent)return toast('请先阅读并同意认证协议');return jump('method')
+case 'face':case 'mobile':face=k==='face';return jump('method')
+case 'caOK':s=reviewed?3:2;return jump('photos')
+case 'materials':return jump('photos')
+case 'saveID':if(!$('#mail').checkValidity())return toast('请检查邮箱格式')
+if(sides[0]!==sides[1])return toast('请补齐身份证两面，或移除照片后保存')
+photo=sides.every(Boolean);email=$('#mail').value.trim();return jump('detail')
+case 'again':if(flash)return handle('restart');return modal('再租一单','<p>请回到支付宝芝麻租赁重新选择商品并下单。</p>'+btn('hide','知道了'))
+}
+
+if(/^(address|selectAddr|editAddr|storeAddr|date$|saveDate|month|pickDay|importAddr)/.test(k))return editOrder(k)
+
+if(k.startsWith('pool:')){inventory=+param;choice='none';return commit('券列表已更新')}
+if(k.startsWith('term')){termMode=k.slice(4);if(inventory>=4){inventory=3;choice='zm'}customDate='';alertDay=false;extra=0;days=Number(k.slice(4));return render()}
+if(k.startsWith('scene'))return scene(+k.slice(5))
+let p=t=>'<p>'+t+'</p>',confirm=(key,t)=>btn(key,t)+act('hide','暂不操作','btn')
+switch(k){
+case 'hide':hide();break
+case 'menu':modal('切换演示状态',wide('readPrd','需求文档','查看详情')+wide('other','切换渠道','闪租小程序')+wide('restart','重新体验','闪租芝麻租赁')+wide('manage','订单管理','商家 / 运营后台 ↗')+(page!=='detail'?'':s===1||s===2?reviewed?wide('ship','模拟商家尝试发货',''):wide('approve','模拟商家接单',''):s===3?wide('ship','模拟商家发货',''):'')+'<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0">'+[2,31,32,90].map(n=>act('term'+n,n===31?'正好一个月':n===90?'90 天 · 按月续租':n===2?'2 天 · 按天续租':n+' 天','btn'+(days===n?' primary':''))).join('')+'</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+[1,2,12,3,4,7,13,8,9,10,5].map(i=>act('scene'+i,i===13?'归还提醒':i===12?'已接单 · 待验证':i===1?'接单前 · 待验证':i===2?'接单前 · 已验证':i===3?'已接单 · 已验证':names[i],'btn'+(i===(s===7&&alertDay?13:reviewed&&s===1?12:s)?' primary':''))).join('')+'</div>'+wide('scene14','已取消 · 运营风控未通过','查看示例')+(editableCoupon()?'<div class="split">优惠券演示</div>'+[0,1,3].map(n=>act('pool:'+n,n===0?'无券':n===1?'单券':'多券','btn')).join(''):'')+p('仅供体验，所有交易和物流均为模拟。'));break
+case 'readPrd':handle('hide');document.getElementById('readDoc').click();break
+case 'manage':location.href='orders.html';break
+case 'list':modal('我的订单',p('大疆 Pocket 4 手持相机 · '+duration()+' 天<br>'+full(start)+' 至 '+full(dateAt(duration()-1)))+wide('hide',status(),'查看详情')+btn('menu','切换演示状态'));break
+case 'value':
+ modal('到期残值说明',`<div class="valuation"><div>本单到期残值 <strong>${residual()}</strong></div>按约归还设备，无需支付这笔费用。</div>
+ <div class="explain"><h3>到期残值怎么算？</h3><p>这是设备在租期结束时的预计价值，参考公开二手市场的价格走势和交易情况综合评估。</p>
+ <h3>到期想留下设备怎么办？</h3><p>租金只包含租期内的使用费。到期时可申请购买，申请确认后，按页面提示付款即可获得设备所有权。</p>
+ <p>订单优惠和续租时长可能影响购买金额，<b>实际应付金额以到期购买页为准。</b></p></div>`+btn('hide','我知道了'))
+ $('.mask').classList.add('paybox','residual');break
+case 'notice':modal('归还提醒',row('起租日',full(start))+row('租期结束',full(dateAt(duration()-1)))+row('归还截止',full(end())+' 12:00')+`<div class="notice ruleSheet">${billingWarning()}${rentalRules()}</div>`+(s===7?(alertDay?btn('return','归还商品'):btn('due','模拟到期日提醒'))+act('renew','查看续租费用','btn'):btn('hide','知道了')));break
+case 'due':alertDay=true;render();break
+case 'receive':modal('确认收到商品？',p('请先检查相机和配件，确认无误后再收货。约定起租日为 '+full(start)+'。')+confirm('received','确认收货'));break
+case 'received':logCase('用户','确认收货');go(7);break
+case 'renew':{
+const next=unit()==='天'?dateAt(duration()+1):advance(dateAt(days),extra+1)
+const n=Math.round((next-end())/86400000)
+modal('续租确认',row('续租时长',unit()==='天'?'1 天':'1 个月')+row('续租开始',full(end()))+row('新的到期日',full(dateAt(duration()+n-1)))+row('归还截止',full(next)+' 12:00')+p('演示按原日均价 × '+n+' 天计算，续租费用单独结算。')+confirm('extended','模拟支付 ¥'+(n*rate()/100).toFixed(2)));break}
+case 'extended':alertDay=false;extra++;render();toast('续租成功，归还时间已更新');break
+case 'return':modal('归还商品',p('请备份并清除个人数据，核对配件，拍摄打包视频留存。请自行寄回，运费自付。')+p('示例收件信息（请勿实际寄送）<br>广州 · 雕马设备回收仓')+'<label>顺丰速运 · 寄回单号</label><input aria-label="寄回单号" value="'+tracking+'" maxlength="24">'+confirm('returned','模拟提交寄回单号'));break
+case 'returned':if(!/^SF[0-9]{10,20}$/i.test($('input').value.trim()))return toast('请输入 SF 开头的顺丰单号');tracking=$('input').value.trim().toUpperCase();logCase('用户','提交归还物流','顺丰速运 '+tracking);go(8);break
+case 'follow':
+if(s===7)modal('续租规则',p('请在 '+full(end())+' 中午 12 点前归还。')+p(billingWarning())+btn('renew','查看续租费用'))
+else if(s===10)modal('结算记录',(care.refund?row('退款状态',care.refund):row('原订单实付','¥'+total()))+row('续租实付','¥'+((duration()-days)*rate()/100).toFixed(2))+row('待结清费用','¥0.00')+row('芝麻押金','¥80.00 已解冻')+btn('hide','知道了'))
+else modal('归还进度',p('顺丰速运 · '+tracking)+row('快递揽收','已完成')+row('寄回运输',s===8?'运输中':'已送达')+row('商家签收',s===8?'待签收':'已签收')+row('商品验收',s===8?'待验收':'验收中')+row('押金解冻','等待验收通过')+btn(s===8?'inspect':'finish',s===8?'模拟商家签收':'模拟验收通过并结清'));break
+case 'inspect':logCase('商家','已签收，等待验收',tracking);go(9);break
+case 'finish':logCase('商家','验收通过');logCase('系统','订单结清，押金已解冻');go(10);break
+case 'contract':modal('租赁协议',p('大疆 Pocket 4 手持相机 · 1 件<br>'+full(start)+' 至 '+full(dateAt(days-1))+'<br>'+billingWarning()+'。<br>优惠后租金 ¥'+(rent()/100).toFixed(2)+'，归还运费自付。')+row('出租方',(s===5?prior>0:s>0&&s!==6)?'已签署':'待签署')+row('承租人',signed()?'已签署':'未签署')+p(closed()?'订单已取消，无法继续签署。':'仅展示协议摘要，演示不产生真实签名。')+(s===1?btn('sign','去验证身份'):''));break
+case 'logistics':if(s===4)modal('物流进度',p(status())+p('顺丰速运 · '+dateText(dateAt(-2))+' 已揽收<br>预计 '+dateText(dateAt(-1))+' 送达，请留意配送电话。')+row('租用时间',range([0,duration()-1]))+row('归还截止',full(end())+' 12:00')+btn('hide','知道了'));break
+case 'approve':if(care.pending)return toast('取消申请处理中');if(s!==1&&s!==2)return;reviewed=true;logCase('商家','商家接单');ready();break
+case 'plan':{
+ const items=schedule().map((part,i)=>{
+ const amount=dueBill(i),note=amount==='0.00'?'无需扣款':care.af==='已退款'?(i===0?'已退款':'已关闭'):care.af==='已结清'?'已关闭':s===10?'已结清':''
+ return '<div class="split">'+row('第 '+(i+1)+' 期','<b>¥'+amount+'</b>')+'<div class="between"><small>'+range(part)+'</small>'+(note?'<small class="green">'+note+'</small>':'')+'</div></div>'
+ }).join('')
+ modal('租金支付计划',items+'<div class="split">'+row('合计','¥'+total())+'</div>'+(s===10||add?p((care.af==='已退款'?'已退回实付租金。':s===10?'租金已结清。':'')+(add?'第 1 期含增值服务费 ¥5.00。':'')):'')+btn('hide','知道了'))
+ break}
+case 'remind':remind=true;modal('已提醒商家',p('商家收到提醒后会尽快安排发货。')+btn('ship','模拟商家发货'));break
+case 'ship':if(care.pending)return toast('取消申请处理中，暂不发货');if(!signed())return toast('身份验证未完成，暂时无法发货');if(!reviewed||s!==3)return toast('请等待商家接单');logCase('商家','商家发货');go(4);break
+case 'cancel':modal('申请取消订单',p((s?'平台同意后取消订单，已扣款项按原支付渠道退回。':'取消后将停止免押评估。'))+'<select aria-label="取消原因"><option>租赁计划有变</option><option>下单信息有误</option><option>其他原因</option></select><input id="caseReason" maxlength="120" placeholder="选择其他原因时请填写说明">'+btn('hide','保留订单')+act('cancelled','提交申请','btn red'));break
+
+case 'storeCoupons':case 'platformCoupons':chooseCoupon(k==='storeCoupons');break
+case 'clearCoupons':draftCodes=[]
+case 'useCoupon':
+ if(editableCoupon()){choice=valid(draftCodes).join(',')||'none';commit('租金已更新')}
+ break
+case 'service':modal('增值服务',p('示例服务 · 备用电池 1 块，¥5.00 / 单。')+(reviewed?p('商家已接单，请联系商家咨询。'):confirm('plus',add?'移除增值服务':'确认加购 ¥5.00')));break
+case 'plus':add=!add;render();toast('费用明细已更新');break
+case 'copy':navigator.clipboard?.writeText('O261228241146160222').then(()=>toast('已复制订单编号')).catch(()=>toast('请长按订单编号复制'));break
+case 'shop':case 'help':modal(k==='shop'?'联系商家':'平台客服',p('选择你想咨询的问题')+wide('when','什么时候发货？')+wide('why','需要上传身份证吗？')+wide('fee','押金如何退还？')+btn('chat','在线咨询'));break
+case 'chat':modal('在线咨询',p('当前是原型演示，不会发送消息。')+'<input placeholder="输入咨询内容" aria-label="咨询内容">'+btn('send','模拟发送'));break
+case 'send':if(!$('input').value.trim())return toast('请输入内容');hide();toast('已模拟发送');break
+default:let [title,msg]={snapshot:['交易快照','下单时的商品信息 · 大疆 Pocket 4 '+kitTitle()+'，固定租期 '+days+' 天。'+billingWarning()+'。商品租金 ¥' +gross()+'，寄出包邮，归还自付。'],evidence:['验机视频记录','暂无验机记录。商家、平台和你提交的验机视频、照片和文件会保存在这里。'],when:['发货时间',closed()?'订单已取消。':s>=4?'已交顺丰速运。':'预计 '+dateText(dateAt(-2))+' 00:00 前发货。'],why:['身份证照片','上传照片为选填，不影响发货。发货前需要完成身份验证并签署租赁协议。'],fee:['押金如何退还？',depositNote]}[k];modal(title,p(msg)+btn('hide','知道了'))
+}}
+root.addEventListener('input',e=>{
+ const t=e.target
+ if(t.id==='memo')memo=t.value
+ if(t.id==='agree')agree=t.checked
+ if(t.id==='caConsent')caConsent=t.checked
+ if(t.id==='cover'){cover=t.checked;commit(cover?'已选安心保':'已取消安心保')}
+})
+root.addEventListener('click',e=>{let b=e.target.closest('[data-a]');if(b)handle(b.dataset.a);else if(e.target.classList.contains('mask'))handle($('.sheet button').dataset.a)})
+root.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('.mask'))handle($('.sheet button').dataset.a)});render();setInterval(tick,1000)
+})
+</script>
+<dialog id="prd" aria-label="闪租芝麻租赁需求文档">
+<div class="grip" title="左右拖动调整文档宽度"></div><div class="docbar"><b>闪租芝麻租赁需求文档</b><a href="#requirements" target="_blank" rel="noopener">新窗口打开</a><button aria-label="关闭需求文档">×</button></div>
+<div class="docview"><div class="docwrap">
+<aside class="docmenu"><div class="row"><b>文档目录</b><button aria-label="切换目录" aria-expanded="true">‹</button></div><div class="doclinks"></div></aside>
+<div class="paper">
+<strong>产品需求文档</strong>
+<h2>闪租芝麻租赁 · 租赁流程与订单详情</h2><div class="scope">支付宝芝麻租赁　｜　下单后承接</div><p class="intro">规格、下单、选券、实名获取和免押均由支付宝固定流程完成。闪租从 CA 认证开始承接，补充证件后查看订单。用户可稍后完成身份验证，商家接单且用户完成签署后方可发货。</p>
+<h2>订单详情页入口</h2>
+<b>进入订单详情</b><p>用户完成下单引导或选择稍后处理时进入详情，也可从“我的订单”点击商品卡片再次进入。返回小程序时按订单编号获取最新状态、租期、签署结果和账单，保留已经完成的操作。</p>
+<b>页面顺序</b><p>顶部展示状态、当前最重要的时间和进度。下方依次为未完成的验证、收货地址、商品与预计租赁时间、费用、押金和订单资料。底部保留“联系商家”，主要按钮随订单状态切换。</p>
+<h2>订单状态流程图与提示文案</h2>
+<p>沿箭头查看状态变化。各节点列出用户提示及流转条件，橙色表示订单取消，绿色表示可选路径。日期和倒计时按本单实际数据展示。</p>
+<ol class="orderMap" aria-label="小程序订单状态与流转条件">
+<li><h3>SmartCA 实名认证</h3>请由承租人本人认证并签署本单租赁协议。<div class="branch cycle"><b>稍后验证 → 待发货</b>保留“去验证”入口，未完成验证不可发货。</div></li>
+<li><span class="edge">验证完成</span><h3>补充资料</h3>身份证照片和联系邮箱均为选填，可稍后补充。</li>
+<li><span class="edge">保存或跳过 → 查看订单</span><h3>待发货 · 预计12/29发货</h3>
+<div class="branch"><b>申请取消 → 平台处理 → 已取消</b>提交后暂停发货。驳回时显示原因并恢复原状态。同意后显示取消原因，已扣款的订单继续展示退款结果。</div><b>等待商家接单</b>预计48小时内发货，请保持电话畅通。
+<div class="variant"><b>商家已接单，尚未验证</b>商家已接单，请完成身份验证以便发货。</div>
+<div class="variant"><b>商家已接单，已验证</b>商家正在备货，发货后可查看物流。</div>
+<div class="variant"><b>未验证时显示“去验证”入口</b>请本人验证身份并签署协议，验证后才能发货。</div></li>
+<li><span class="edge">商家完成发货</span><h3>待收货</h3>包裹已交给顺丰速运，请留意配送电话。</li>
+<li><span class="edge">用户确认收货</span><h3>租用中</h3>租期至 2027年3月30日。如需继续使用，可提前续租。
+<div class="variant"><b>租期最后一天 → 租用中 · 即将到期</b>今天是租期最后一天，请在明天中午 12 点前归还，或提前续租。</div>
+<div class="variant"><b>归还提醒</b>2027年3月31日 中午12点前归还<br>逾期后，在您完成归还、获取商品所有权或主动续租前，系统将按月自动续租并计费。</div>
+<div class="branch cycle"><b>↺ 主动续租成功或逾期自动续租 → 租用中</b>更新到期日及归还提醒。原租期不超过一个月时，提示改为“逾期后，在您完成归还、获取商品所有权或主动续租前，系统将按天自动续租并计费”。</div></li>
+<li><span class="edge">用户提交有效寄回单号</span><h3>归还中</h3>包裹正在寄回商家。请保留寄件凭证，等待商家签收。</li>
+<li><span class="edge">商家签收寄回商品</span><h3>商家验收中</h3>商家已签收，正在核对设备和配件。验收结果将通过消息通知你。</li>
+<li class="finish"><span class="edge">验收通过并完成结算</span><h3>已完成</h3>商品已归还，商家验收通过。押金已解冻，感谢你的使用。</li>
+</ol>
+<div class="branch"><b>申请售后 → 待处理 → 待寄回 → 退回中 → 验收中 → 待退款 → 退款中 → 已退款</b>商家同意后填写退回单号。驳回显示原因并恢复履约。未收款订单验收通过后直接结清。</div>
+<div class="branch"><b>发起投诉 → 待受理 → 处理中 → 已处理</b>平台受理后反馈处理结果，投诉与履约状态独立。</div>
+<p>以上以顺丰配送、90 天租期、押金已解冻为例。承运商、归还日期及押金结果按实际记录展示，未解冻时不提前提示“押金已解冻”。</p>
+<h2>身份验证与证件资料</h2>
+<b>支付宝订单接入</b><p>根据支付宝返回的订单号读取订单、签署状态、费用与押金结果。首次进入时引导 CA 认证。已完成认证不重复签署，已处理的订单直接展示当前履约状态。</p>
+<b>稍后验证</b><p>在收货地址上方展示“身份验证”，提示“请本人验证身份并签署协议，验证后才能发货。”点击“去验证”继续本单 CA 验证。商家可联系用户补做验证。用户完成后整行消失。</p>
+<b>CA 验证</b><p>保持和目前线上 CA 流程一致即可。用户阅读协议后选择刷脸或手机号认证。中途退出返回待发货，仍可从“去验证”继续。完成认证后引导补充资料。</p>
+<b>上传证件照片</b><p>身份证人像面、国徽面分别展示，允许移除和重新添加。若只添加一面，保存时提示补齐或移除。联系邮箱选填，填写后校验格式。点击“跳过”直接查看订单，后续可在补充资料入口继续。证件照片不影响发货校验。</p>
+<h2>发货条件与取消订单</h2>
+<b>已接单，尚未验证</b><p>顶部仍显示“待发货”，保留“去验证”。允许商家接单，禁止发货。用户退出后可随时从本单详情继续验证。</p>
+<b>等待商家发货</b><p>用户完成签署后隐藏验证待办，顶部仍显示“待发货”。商家提交发货时再次核对订单有效、审核通过、已接单及本单签署成功。任一条件未满足，阻止发货并向商家说明原因。</p>
+<b>申请取消与处理记录</b><p>发货前选择取消原因，选择“其他原因”须补充说明。申请提交后显示“取消申请处理中”，暂停接单、发货和重复提交。平台驳回须告知原因，恢复原流程。已发货订单可申请售后。</p><p>订单详情保留申请时间、申请人、取消原因、平台处理时间与结果。未收款显示“未扣款，无需退款”。已收款单独记录平台批准退款的金额和时间，渠道确认后再展示实际退款金额、时间和原支付渠道。内部备注仅后台可见。</p>
+<b>商家协助修改</b><p>发货前，商家可分别修改收货信息和起租日。修改起租日时，按原租期预览到期日、归还日及各期账单。租期天数、金额与地址保持不变。保存时复核状态，并记录修改前后的日期。</p>
+<h2>收货地址与起租日</h2>
+<b>修改收货地址</b><p>地址卡展示收货人、脱敏手机号和详细地址，不单列省市。发货前可多次点击右侧“修改”。地址管理页置顶展示本单当前地址，提示“变更收货地址可能影响发货进度。”选中地址并点击“使用”，成功后更新本单及商家发货信息。</p>
+<b>发货状态校验</b><p>提交地址时再次校验发货状态。若商家已发货，保留原收货信息并刷新订单。地址修改入口置灰，点击提示“订单已发货，无法自行修改收货地址。如需调整，请联系商家。”并提供“联系商家”按钮。</p>
+<b>修改起租日</b><p>本次需求不做调整，沿用当前起租日修改流程，租期天数保持不变。</p>
+<h2>商品信息与预计租赁时间</h2>
+<b>商品信息</b><p>商品图右侧展示名称、单价和数量。规格与租赁模式用两行浅灰常规字展示，例如“单主机（内置电池＋机身107G内存）”和“固定租期 · 特惠档期”，省略字段标签。</p>
+<b>跨年展示</b><p>按签收、起租、到期、归还四个节点排列，年份用较小字号放在月日前。跨年示例为 2026年12月30日签收，2026年12月31日起租，2027年3月30日到期，2027年3月31日中午12点前归还，共计租90天。</p>
+<b>物流延误</b><p>默认突出归还截止时间，下一行展示逾期续租单位及计费提示。展开后分列“计租规则”和“配送延误”。签收日与归还日不计租。配送延误时，以物流记录的实际签收日为准，次日起租，到期日及归还截止时间相应顺延，租期不变。提前签收仍按原计划起租。</p>
+<h2>订单优惠展示</h2>
+<b>按订单结果展示</b><p>直接使用支付宝订单返回的优惠类型和实际抵扣金额。两类优惠分别展示，未用券时全部隐藏。无可用券列表、选择箭头或重新选券入口。租金支付计划与订单金额一致。</p>
+<h2>应付租金与支付计划</h2>
+<b>全租期应付租金</b><p>订单详情页默认收起租金明细，显示优惠后的租金合计。点击金额所在行展开商品租金、寄出运费及实际优惠，再次点击收起。订单详情展开后仅展示已使用的券种及对应抵扣金额。租金支付计划可独立查看。运费、押金、增值服务及续租费用另列。已取消展示原订单租金，已续租展示原租期应付租金。</p>
+<b>租金支付计划</b><p>点击“共 N 期”，查看各期起止日期、应付金额及合计。零元期显示“无需扣款”，已结清的期次显示“已结清”。</p>
+<b>金额核对</b><p>商品租金16.47元，平台优惠2.30元，全租期应付租金14.17元。若另购5元服务并计入第一期，计划合计19.17元，租金仍为14.17元。</p>
+<h2>押金、残值与订单资料</h2>
+<b>押金明细</b><p>点击押金行展开商品押金、信用减免及实际冻结金额。例如商品押金100元，减免20元，冻结80元。提示“押金单独计算，不计入租金。按要求归还并通过验收后，押金将自动解冻或原路退回。”</p>
+<b>到期残值说明</b><p>点击问号显示“到期残值是参考二手市场行情估算的设备价值。按约归还无需支付这笔费用。如需购买，可在租期届满时申请。优惠及续租情况可能影响购买金额，请以到期购买页为准。”</p>
+<b>配送方式</b><p>在订单资料顶部按物流方式、寄出方式、寄回方式分三行展示。左侧为字段名，右侧显示本单实际信息。寄出与寄回各自标明运费承担方式，例如“顺丰速运”“商家寄出｜包邮”“自行寄回｜运费自付”。</p>
+<b>补充资料</b><p>配送方式下方保留一个“补充资料（选填）”入口。身份证照片和联系邮箱在同一页面填写，部分保存显示“继续补充”，完整保存显示“已补充”。选填资料不影响身份签署判断。</p>
+<b>订单凭证</b><p>依次展示增值服务、租赁协议、验机视频记录、交易快照、订单编号和创建时间。协议显示签署结果，验机记录汇集商家、平台与用户上传的文件。快照保留下单时的商品、租期和价格，点击“复制”复制本单编号。</p>
+<h2>收货、续租与归还</h2>
+<b>待收货</b><p>商家发货后展示“待收货”和预计送达时间。点击“查看物流”查看承运商、单号与轨迹。点击“确认收货”提示核对商品及配件，确认后进入租用中，提前收货不提前计租。</p>
+<b>租用中与即将到期</b><p>在预计租赁时间下方紧凑展示归还截止时间和续租单位。临近到期时顶部显示“租用中 · 即将到期”。点击“续租”核对续租时长、费用、新到期日和归还截止时间，成功后更新提醒，取消或失败时保留原计划。</p>
+<b>原租期不超过一个月</b><p>包括恰好一个月。两天订单示例为“请于2027年1月13日中午12点前归还。逾期后，在您完成归还、获取商品所有权或主动续租前，系统将按天自动续租并计费。”</p>
+<b>原租期超过一个月</b><p>跨年90天订单示例为“请于2027年3月31日中午12点前归还。逾期后，在您完成归还、获取商品所有权或主动续租前，系统将按月自动续租并计费。”续租单位始终取原租期，不随累计租用天数切换。</p>
+<b>单件归还与售后</b><p>每单一件，寄回和验收均按整单处理，无需选择数量。退货退款和正常归还不能同时发起。提交申请、寄回、商家签收、验收、平台批准退款与实际退款分别记录时间、处理方及结果。</p>
+<b>投诉</b><p>订单详情底部可提交问题与诉求。处理中可查看记录，避免重复提交。已取消及已完成订单仍可查看处理结果或发起投诉。</p>
+<b>归还中</b><p>点击“归还商品”，展示寄回地址、运费承担方和清除个人数据、核对配件、留存打包视频的提醒。单号错误时原页提示，提交成功后展示归还进度。寄出与寄回各自保留运单及轨迹，物流暂未更新时保留提交记录。</p>
+<b>商家验收与完成</b><p>商家签收后显示“商家验收中”。验收异常时可查验机记录、联系商家或平台。验收与结算完成后显示“已完成”，可查看结算记录，押金以实际回执为准。点击“再租一单”重新确认商品和价格。</p>
+<h2>验收场景</h2>
+<b>跳过验证后再次进入</b><p>支付宝下单后退出验证，后台仍能审核。审核通过后尝试发货应被拦截。用户从详情完成签署后待办消失。反向测试先签署再审核，审核通过前仍不可发货。</p>
+<b>发货后修改地址</b><p>商家发货后再提交地址，应保留发货时的收货信息。</p>
+<b>渠道订单</b><p>支付宝下单后进入 CA，验证后跳过证件上传，订单应进入待发货。分别检查无券、单券和叠加优惠订单，展示金额与渠道结果一致，不能换券或再次免押。</p>
+<b>延迟签收与账单同步</b><p>跨年订单晚签收两天，起租、到期与归还截止均顺延两天。核对小程序和后台账单日期一致，已扣款流水不变，零元期应付金额仍为0元。</p>
+<b>归还与结算</b><p>提交错误单号不进入归还中。提交有效单号后核对双向物流，商家签收仍需验收，结算完成才能显示已完成。原租期恰好一个月按天续租，超过一个月按月续租。</p>
+<b>上线前待确认</b><p>履约侧确认临近到期提醒提前量、逾期按提交单号还是物流揽收判定、月末无对应日的续租规则。账单侧确认支付失败时的发货限制。</p>
+</div></div></div></dialog>
+<script>
+(()=>{
+const docPanel=document.querySelector('#prd'),docMenu=docPanel.querySelector('.docmenu button'),docWrap=docPanel.querySelector('.docwrap')
+const docBtn=document.querySelector('#readDoc')
+
+docPanel.querySelectorAll('.paper h2:not(:first-of-type)').forEach((h,i)=>{
+const number=String(i+1).padStart(2,'0'),link=document.createElement('a')
+h.id='chapter'+i;link.href='#'+h.id;link.textContent=number+' '+h.textContent
+h.insertAdjacentHTML('afterbegin','<span>'+number+'</span>')
+link.onclick=e=>{e.preventDefault();h.scrollIntoView({block:'start'});docPanel.querySelector('.active')?.classList.remove('active');link.classList.add('active')}
+docPanel.querySelector('.doclinks').append(link)
+})
+docMenu.onclick=()=>{const folded=docWrap.classList.toggle('folded');docMenu.textContent=folded?'›':'‹';docMenu.setAttribute('aria-expanded',String(!folded))}
+const grip=docPanel.querySelector('.grip')
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
+function showDoc(standalone=false){
+docPanel.classList.toggle('standalone',standalone)
+if(docPanel.clientWidth===0 && innerWidth<=700 && !docWrap.classList.contains('folded'))docMenu.click()
+docPanel.showModal()
+if(!standalone&&!reduceMotion.matches)docPanel.animate([{transform:'translateX(100%)'},{transform:'translateX(0)'}],{duration:260,easing:'cubic-bezier(.2,.8,.25,1)'})
+}
+function hideDoc(){
+if(docPanel.classList.contains('closing'))return
+if(reduceMotion.matches||docPanel.classList.contains('standalone'))return docPanel.close()
+docPanel.classList.add('closing')
+docPanel.animate([{transform:'translateX(0)'},{transform:'translateX(100%)'}],{duration:200,easing:'ease-in'}).onfinish=()=>docPanel.close()
+}
+docBtn.onclick=()=>showDoc()
+docPanel.querySelector('.docbar button').onclick=hideDoc
+docPanel.oncancel=e=>{e.preventDefault();hideDoc()}
+docPanel.onclick=e=>{if(e.target===docPanel&&e.clientX<docPanel.getBoundingClientRect().left)hideDoc()}
+grip.onpointerdown=e=>{if(e.button===0){e.preventDefault();grip.setPointerCapture(e.pointerId)}}
+grip.onpointermove=e=>{
+if(grip.hasPointerCapture(e.pointerId))docPanel.style.setProperty('--drawer',Math.min(innerWidth-36,Math.max(440,innerWidth-e.clientX))+'px')
+}
+docPanel.onclose=()=>{
+docPanel.classList.remove('closing','standalone')
+if(location.hash==='#requirements')history.replaceState(null,'',location.href.split('#')[0])
+}
+if(location.hash==='#requirements')showDoc(true)
+
+const view=docPanel.querySelector('.docview')
+const links=[...docPanel.querySelectorAll('.doclinks a')]
+const chapters=[...docPanel.querySelectorAll('.paper h2[id]')]
+view.onscroll=()=>{
+ const y=view.getBoundingClientRect().top+30
+ let active=chapters.filter(h=>h.getBoundingClientRect().top<=y).length-1
+ if(view.scrollHeight-view.scrollTop-view.clientHeight<2)active=links.length-1
+ links.forEach((a,i)=>a.classList.toggle('active',i===active))
+}
+})()
+</script></html>

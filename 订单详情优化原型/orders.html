@@ -1,0 +1,942 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>订单管理 · 雕马闪租</title>
+<link rel="stylesheet" href="../prototype-components/pagination/pagination.css">
+<style>
+*{box-sizing:border-box}body{margin:0;--g:#007958;--ink:#172e2c;--mut:#61716f;--line:#e2e9e7;background:#f3f6f7;color:var(--ink);font:14px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}button,input,select,textarea{font:inherit;color:inherit}button,a{cursor:pointer;color:inherit;text-decoration:none}button{border:0;background:none;padding:0;white-space:nowrap}button:hover,a:hover{color:var(--g)}button:disabled{opacity:.55;cursor:default}input,select,textarea,.btn{border:1px solid #d6dfdd;background:white;border-radius:8px;min-height:36px;padding:7px 12px;min-width:0}input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid #37b38d;outline-offset:1px}.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:13px;font-weight:500}.btn:hover{border-color:var(--g);background:#f1faf6}.primary,.primary:hover{color:white;background:var(--g);border-color:var(--g)}.primary:hover{background:#005e45}
+svg{vertical-align:middle;flex-shrink:0}.wrap{max-width:1580px;width:95%;margin:auto}.line,.between,.actions,.brand,.links,.switch,.tabs,.goods,.nav,.flags,.tags{display:flex;align-items:center;gap:10px}.between{justify-content:space-between}.top{background:white;border-bottom:1px solid var(--line)}.nav{height:66px;gap:32px}.brand{font-size:19px;font-weight:650;letter-spacing:1px;white-space:nowrap}.links{gap:26px;height:100%}.links button{height:100%;border-bottom:3px solid transparent;padding-top:3px;font-size:15px}.links .active,.tabs .active{color:var(--g);border-color:var(--g);font-weight:600}.switch{background:#eef3f1;padding:4px;gap:1px;border-radius:10px;margin-left:auto}.switch button{padding:5px 13px;font-size:13px;color:#586965}.switch .active{background:#fff;box-shadow:0 1px 5px #1432251c;color:var(--g);border-radius:7px;font-weight:600}.back{font-size:13px;white-space:nowrap;color:#526862}
+h1,h2,h3,p{margin:0}h1{font-size:24px;letter-spacing:.5px}h2{font-size:19px}h3{font-size:15px}.heading{margin:23px 0 16px}.heading small{font-weight:400;margin-left:12px;font-size:13px;color:var(--mut);letter-spacing:0}.box{background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 2px 6px #16332503}
+.box{padding:0 20px 20px;margin-bottom:25px}.tabs{gap:24px;overflow:auto;border-bottom:1px solid var(--line);scrollbar-width:none}.tabs button{border-bottom:3px solid transparent;padding:17px 0 14px}label{display:grid;gap:6px;font-size:13px;color:#445957}label>*{color:var(--ink)}.muted,small{color:var(--mut)}.text{color:var(--g);font-weight:500}.tags{margin-bottom:13px;flex-wrap:wrap}.tags:empty{display:none}.tags button{background:#e6f4ee;padding:4px 10px;color:var(--g);font-size:13px;border-radius:5px}
+.grid{display:grid;grid-template-columns:1.55fr 1.05fr .89fr 1.14fr 1.15fr .82fr;align-items:center;column-gap:12px;padding:0 15px}.columns{background:#edf2f2;border-radius:7px;min-height:40px;color:#465956;font-size:13px;font-weight:500}.columns span:last-child{text-align:center}.item{margin-top:12px;border:1px solid #dfe7e5;border-radius:10px;overflow:hidden}.item:hover{border-color:#9fcbbb}.meta{background:#f7f9fa;padding:9px 15px;border-bottom:1px solid #e8edeb;flex-wrap:wrap;font-size:12px;color:#61716f;gap:12px}.meta .number{font-size:13px;color:#283e39;font-weight:550;letter-spacing:.25px}.meta .number:hover{color:var(--g)}.spacer{flex:1}.meta .line{gap:6px}.sep{width:1px;height:13px;background:#dbe4e0}.data{padding-block:15px;font-size:13px;line-height:1.65}.data>div{min-width:0;overflow-wrap:anywhere}.data b,.goods b{font-weight:550;font-size:14px}.data small,.goods small{display:block;font-size:12px;line-height:1.7;margin-top:2px}.goods img{width:58px;height:66px;padding:3px;object-fit:contain;background:#f4f6f7;border-radius:8px}.money{font-weight:600;font-size:16px}.pill{display:inline-block;background:#e8f7ef;color:#077951;border-radius:5px;font-size:12px;font-weight:500;padding:2px 7px;white-space:nowrap}.amber{background:#fff2dc;color:#9e5605}.red{color:#bb432c;background:#ffede9}.blue{background:#eaf1ff;color:#3262b8}.gray{background:#eaeff1;color:#586965}.violet{background:#f1eafd;color:#7144aa}.bad{color:#c54426!important}.flags{gap:5px;flex-wrap:wrap;margin-top:5px}.op{display:grid;justify-items:center;gap:7px}.op .btn{width:102px;min-height:31px;padding:5px 8px}.op .line{gap:12px;font-size:13px}.empty{text-align:center;color:#5a7069;padding:65px 10px}.empty p{margin:14px}
+dialog{border:none;margin:auto 0 auto auto;color:inherit;background:#f4f7f7;width:min(670px,100%);height:100dvh;max-height:100dvh;max-width:100%;padding:0}dialog::backdrop{background:#0b211f60}dialog[open]{display:flex;flex-direction:column}.head,.foot,.subnav{padding:17px 22px;background:#fff}.head small{display:block;margin-top:4px}.subnav{padding-block:0;flex-shrink:0}.foot{border-top:1px solid var(--line);justify-content:flex-end;flex-wrap:wrap}.content{flex:1;overflow:auto;padding:17px 20px}.panel{padding:17px;background:#fff;border:1px solid var(--line);border-radius:11px;margin-bottom:12px}.panel h3{margin-bottom:12px}.kv{display:flex;justify-content:space-between;gap:14px;padding:6px 0;align-items:baseline;font-size:13px}.kv>span:first-child{color:var(--mut);flex:none}.kv>span:last-child{text-align:right;overflow-wrap:anywhere}.info{background:#eaf6ef;padding:12px 14px;color:#17604b;border-radius:8px;margin:10px 0;font-size:13px;overflow-wrap:anywhere}.warn{background:#fff2e3;color:#994b0c}.track{padding:0 0 18px 20px;border-left:1px solid #cadbd6;margin-left:6px;position:relative;overflow-wrap:anywhere}.track:before{content:'';position:absolute;top:5px;left:-5px;width:9px;height:9px;border-radius:100%;background:#a2b7b0}.track:first-of-type:before{background:#009c71;box-shadow:0 0 0 4px #dff4e9}.track:last-child{padding-bottom:0;border-color:transparent}.track p{font-size:13px;color:#556864;margin-top:3px}.steps{display:flex;gap:4px;margin:14px 0}.steps span{flex:1;text-align:center;border-top:4px solid #dde6e3;padding-top:7px;color:#677875;font-size:12px}.steps .past{border-color:#36b88b;color:#08765b}.steps .current{border-color:#007754;color:#00553b;font-weight:600}
+#edit{width:min(470px,94%);margin:auto;height:auto;max-height:92dvh;border-radius:15px;background:white}#edit form{padding:0 22px;display:grid;gap:13px;overflow:auto}#edit .foot{margin-top:15px}.head button{font-size:22px}.fieldError{color:#bd4229;font-size:13px}textarea{resize:vertical;min-height:80px}.danger{background:#bd432f;color:white;border-color:#bd432f}.toast{position:fixed;left:50%;bottom:7%;transform:translateX(-50%);background:#162e2b;color:white;padding:11px 18px;border-radius:10px;z-index:20}.logRow{display:grid;grid-template-columns:150px 140px 180px 1fr;gap:16px;border-bottom:1px solid var(--line);padding:16px 0;font-size:13px;overflow-wrap:anywhere}.logRow button{text-align:left}.content img.proof{max-width:100%;max-height:160px}.content a{color:var(--g)}
+@media(max-width:1180px){.grid{grid-template-columns:1.45fr 1fr .85fr 1fr 1fr .8fr;gap:8px;padding-inline:10px}.nav{gap:18px}.goods img{width:45px}.links{gap:15px}.box{padding-inline:12px}.tabs{gap:18px}}
+@media(max-width:960px){.nav{height:auto;flex-wrap:wrap;padding-top:12px;gap:10px}.links{order:5;width:100%;height:43px;justify-content:space-between}.columns,.heading small,.sep{display:none}.data{grid-template-columns:repeat(3,1fr);gap:15px}.meta{gap:8px}.op{justify-content:center}.logRow{grid-template-columns:1fr 1fr;gap:6px}.heading{margin:14px 0}.heading .btn{padding:6px 9px}}
+@media(max-width:620px){.wrap{width:95%}.brand{font-size:15px;gap:5px}.switch button{padding:4px 8px}.back{font-size:12px}.links{gap:8px}.links button{font-size:14px}.heading h1{font-size:20px}.data{grid-template-columns:1fr 1fr;gap:10px}.goods,.op{grid-column:1/-1}.op{display:flex;justify-content:space-between;flex-direction:row-reverse}.meta{padding:9px}.meta .spacer{display:none}.meta .number{font-size:12px}.data small{font-size:12px}.btn{padding-inline:8px}.content{padding:10px}.head,.subnav,.foot{padding-inline:14px}.tabs{gap:15px}.panel{padding:13px}.actions{gap:6px}.grid.data>div:nth-child(3){text-align:right}.data>div:nth-child(5){text-align:right}.flags{justify-content:flex-end}.steps{flex-wrap:wrap}.steps span{min-width:45px}.heading .actions button{font-size:12px}.goods img{width:55px}#pager{overflow:auto}}
+[hidden]{display:none!important}
+.createdRange{grid-column:span 2;align-self:end;display:flex;align-items:center;gap:12px;padding:0 10px;border:1px solid #dce1ea;border-radius:5px;background:white;height:36px;font-size:13px;color:#929599;white-space:nowrap;min-width:0}
+.createdRange:focus-within{border-color:var(--g)}
+.createdRange label{display:flex;flex:1;align-items:center;position:relative;height:100%;min-width:0;color:inherit}
+.createdRange span{color:inherit}
+.createdRange input[type=date]{position:absolute;inset:0;width:100%;height:100%;min-height:0;opacity:0;cursor:pointer}
+.createdRange input::-webkit-calendar-picker-indicator{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;cursor:pointer}
+.createdRange label:focus-within{color:var(--g);box-shadow:0 1px var(--g)}
+.createdRange .filled{color:var(--ink)}
+.createdRange button{display:flex;color:inherit;padding:0}
+
+@media(max-width:480px){.createdRange{gap:4px;padding:0 5px}.createdRange,.createdRange label{font-size:11px}}
+#filters{display:grid;grid-template-columns:66px repeat(3,minmax(0,1fr));gap:16px 14px;padding:20px 2px;font-size:14px;align-items:start}
+#filters>strong{font-weight:500;line-height:36px}
+#basic,.pick,.filterActions{display:flex;align-items:center}
+#basic{grid-column:span 2;border:1px solid #e3e6eb;border-radius:5px;height:36px;overflow:hidden}
+#basic input,:is(#more,#listTools) select{min-width:0;flex:1;background:transparent;border:none;outline:none;padding:0 10px;min-height:34px}
+#basic input::placeholder{color:#93979e;font-size:13px}
+#basic button{width:58px;background:#f8f9fa;color:#666;height:100%;border-left:1px solid #e9ebee}
+#more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-column:2/-1;position:relative;grid-auto-flow:row dense;gap:16px 14px}
+#more>strong{position:absolute;left:-80px;font-weight:500;line-height:36px}
+.pick{height:36px;position:relative;border:1px solid #dce1ea;border-radius:5px;color:#91959b;font-size:13px;padding-left:10px;white-space:nowrap;min-width:0}
+.pick svg{pointer-events:none;position:absolute;right:13px;transform:rotate(90deg);color:#999;stroke-width:3}
+:is(#more,#listTools) select{appearance:none;cursor:pointer;padding-right:32px;font-size:14px;color:#16191d;text-overflow:ellipsis}
+.pick:focus-within,#basic:focus-within,.createdRange:focus-within{border-color:var(--g)}
+.filterActions{grid-column:2/-1;gap:12px;flex-wrap:wrap}
+.filterActions .btn{min-width:98px;border-radius:5px;border-color:#dce1ea}
+.filterActions .primary{background:var(--g);border-color:var(--g);color:white}
+.filterActions .primary:hover{background:#006348}
+.filterActions .plain{color:#64686e;display:flex;align-items:center;gap:4px;padding:6px 2px}
+.filterActions .plain:hover{color:var(--g)}
+[data-act=more] svg{transform:rotate(90deg)}
+[data-act=more][aria-expanded=true] svg{transform:rotate(-90deg)}
+.tabs{gap:20px;scrollbar-width:thin}
+.tabs button{font-variant-numeric:tabular-nums}
+@media(max-width:960px){#more{grid-template-columns:repeat(2,minmax(0,1fr))}#filters{grid-template-columns:66px repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){#more{grid-column:1/-1}#more>strong{position:static}#filters,#more{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#filters>strong,#more>strong{grid-column:1/-1;grid-row:auto;line-height:22px}.filterActions{grid-column:1/-1;gap:8px}.pick{padding-left:6px;font-size:12px}:is(#more,#listTools) select{padding:0 17px 0 4px;font-size:12px}.pick svg{right:4px;width:11px}#basic button{width:36px}.filterActions .btn{min-width:0}}
+@media(max-width:410px){.pick{grid-column:1/-1}}
+#edit:has(.noteFeed){width:min(780px,94%);height:min(620px,90dvh)}
+.noteFeed{overflow:auto;flex:1;padding:0 20px}
+.noteEntry{padding:18px 0;border-bottom:1px dashed #dfe4eb;overflow-wrap:anywhere;white-space:pre-wrap}
+.noteEntry b{font-weight:500;line-height:1.9}
+.noteEntry .pill{border:1px solid currentColor;background:white;margin-right:9px;border-radius:4px}
+.noteEntry .manual{color:#884acf}
+.noteEntry .operation{color:#2369d4}
+.noteEntry small{display:block;color:#78828f;margin-top:6px;line-height:1.7}
+.noteEntry button{display:block;margin:6px 0 0 auto;color:#d33535;padding:3px 6px}
+.noteFeed+.foot{border:0}
+.data>div,.kv{overflow-wrap:anywhere}.shipLine{border-top:1px dashed var(--line);margin-top:5px;padding-top:5px;font-size:12px}.data .text{font-size:13px;margin-top:3px}
+#filters select,#filters input{accent-color:var(--g)}
+#listTools{display:flex;justify-content:flex-end;align-items:center;gap:18px;padding:12px 0}
+#listTools .pick{width:182px}#listTools .urged{display:flex;align-items:center;cursor:pointer;white-space:nowrap}
+.urged input{min-height:0;width:15px;height:15px;accent-color:var(--g);margin:0;cursor:pointer}
+@media(max-width:500px){#listTools{gap:10px}#listTools .pick{width:150px}}
+.insights{display:grid;grid-template-columns:1fr 1fr;border-top:1px dashed #dce5e1;margin:0 15px;padding:12px 0;font-size:12px;line-height:1.9;color:#586965;font-variant-numeric:tabular-nums}
+.platformView{grid-template-columns:1.2fr 1.25fr .85fr}
+.insights>div{padding:0 18px;border-left:1px solid var(--line);min-width:0}
+.insights>div:first-child{padding-left:0;border-left:none}
+.insights>div:last-child{padding-right:0}
+.insightHead{display:flex;align-items:baseline;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.insightHead b{font-size:13px;font-weight:550;color:var(--ink)}
+.earn{color:var(--g);font-weight:600}.attention{color:#a6550a}
+.equation,.projection{padding:12px;margin:10px 0;border-radius:7px;background:#eef8f3;font-size:14px;color:#075e48}
+.projection summary{cursor:pointer}.pastOrder{padding:9px 0;border-top:1px solid var(--line)}
+.groupBtn{color:#356d5e;border:1px solid #d5e6de;background:#fff;border-radius:5px;padding:2px 8px}
+.subnav{overflow-x:auto}.subnav button{flex-shrink:0}
+@media(min-width:961px){.grid{grid-template-columns:1.35fr 1fr 1.18fr 1.03fr 1fr .75fr}.data{align-items:start}.data .op{align-self:center}}
+@media(max-width:1050px){.platformView{grid-template-columns:1fr 1fr}.platformView>div:last-child{grid-column:1/-1;border-left:none;padding:9px 0 0;margin-top:8px;border-top:1px solid var(--line)}}
+@media(max-width:760px){.insights{display:block;margin:0 10px}.insights>div{padding:0;border:0}.insights>div+div{padding-top:10px;margin-top:10px;border-top:1px solid var(--line)}}
+.orderMenu{position:fixed;z-index:90;min-width:164px;overflow:auto;overscroll-behavior:contain;background:white;padding:5px;border:1px solid #dfe8e4;border-radius:9px;box-shadow:0 6px 24px #143f3326;scrollbar-width:thin}
+.orderMenu button{display:block;width:100%;text-align:left;padding:8px 14px;font-size:13px;border-radius:5px}
+.orderMenu button:hover,.orderMenu button:focus-visible{background:#e8f7ef;color:var(--g);outline:none}
+.orderMenu button:is([data-act=cancel],[data-act=reject],[data-act=refuse]){color:#bd4537}
+[data-act=all][aria-expanded=true]{color:var(--g);font-weight:600}
+.meta .origin{background:#fff;color:#576c67;border:1px solid #dfe7e5;padding:1px 6px;font-weight:400}
+.meta .pill+.pill{margin-left:-5px}
+@media(min-width:961px) and (max-width:1220px){.meta{gap:7px}.meta .pill+.pill{margin-left:-3px}}
+.groupEditor{display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;color:var(--mut)}
+.groupEditor select{font-size:13px;min-height:30px;border-radius:4px;padding:3px 6px;color:var(--ink);border-color:var(--g)}
+.timePair,.shipAlert,.feeStrip{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.shipAlert{font-size:13px;font-weight:650;padding:4px 8px;border-radius:5px;color:#096545;background:#dcf4e8;font-variant-numeric:tabular-nums}
+.shipAlert.soon{color:#984000;background:#ffe8b9}
+.shipAlert.late{color:#fff;background:#c13226}
+.shipAlert.paused{background:#e8ebee;color:#4f575c}
+@media(min-width:961px){.grid{grid-template-columns:1.42fr 1fr 1.27fr 1.06fr 1fr .85fr}}
+.data .rentBox{text-align:left}
+.rentBox .kv{font-size:12px;padding:1px 0;gap:5px;flex-wrap:wrap}
+.rentBox .total{margin-top:4px;padding-top:3px}
+.rentBox .total span{font-size:14px;color:#163d34;font-weight:650}
+.feeStrip{padding:9px 15px;gap:8px 24px;font-size:13px;border-top:1px solid #e8edeb;overflow-wrap:anywhere}
+.feeStrip span{color:#536762}
+.feeStrip b{color:#233b33}
+.feeStrip .refund,.refund{color:#ac4715}
+.payBar{width:100%;height:7px;accent-color:var(--g)}
+.installment{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:5px 12px;border-bottom:1px solid #edf1ee;padding:10px 0;font-size:13px}
+.installment small{grid-column:1/-1}
+.installment b{text-align:right}
+.payColumn{display:none}
+@media(min-width:1181px){
+.grid{grid-template-columns:1.36fr 1.03fr 1.05fr 1.11fr 1fr .83fr .69fr;column-gap:18px}
+.payColumn{display:block}
+.data .rentBox{display:contents}
+.rentBox>div{font-variant-numeric:tabular-nums}
+.rentBox .kv{font-size:13px}
+}
+#drawer{width:min(960px,100%);background:#f3f6f5}
+#drawer .head{padding-block:14px 6px}
+#drawer .head>div{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+#drawer .head .text{font-size:13px}
+#drawer .subnav{gap:25px}
+#drawer .panel{border-radius:9px;padding:17px 20px}
+#drawer .panel h3,.statusRow,.sourceLine,.leaseRow,.priceLine,.parcelLine{display:flex;align-items:center;flex-wrap:wrap;gap:8px 18px}
+#drawer .panel h3{gap:10px;margin-bottom:14px}
+#drawer .panel h3:before{content:"";height:15px;width:3px;background:var(--g);border-radius:3px}
+#drawer .panel h3 button,.statusRow button,.leaseRow button{margin-left:auto;font-size:13px;font-weight:400}
+#drawer .kv{display:grid;grid-template-columns:145px minmax(0,1fr);justify-content:start;padding:5px 0}
+#drawer .kv>span:last-child{text-align:left}
+#drawer .kv>span:first-child{overflow-wrap:anywhere}
+#drawer .panel .kv+.kv{border-top:0}
+#drawer .panel .info{max-width:68ch;line-height:1.75}
+#drawer .panel.orderHero{background:linear-gradient(112deg,#eefaf4,white 75%)}
+.statusRow,.sourceLine,.leaseRow,.priceLine,.parcelLine{font-size:13px;color:#516760;overflow-wrap:anywhere}
+.statusRow strong:first-child{font-size:20px;color:#075b42}
+.sourceLine span+span{border-left:1px solid #d5e0dc;padding-left:16px}
+#drawer .steps{gap:0;margin:17px 0}
+#drawer .steps span{border-top-width:2px;position:relative;padding-top:10px}
+#drawer .steps span:before{content:"";position:absolute;width:8px;height:8px;background:inherit;background-color:#dbe5e1;border-radius:50%;top:-5px;left:calc(50% - 4px)}
+#drawer .steps .past:before,#drawer .steps .current:before{background:#008358}
+#drawer .steps .current:before{box-shadow:0 0 0 4px #bdecd9}
+.goodsPrice{display:grid;grid-template-columns:1fr 2.25fr;align-items:center;gap:14px}
+.metrics{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:13px;background:#f6f8f8;border-radius:7px}
+.metrics b{display:block;font-size:14px;margin-top:4px}
+.metrics small{font-size:12px}
+.priceLine{justify-content:space-between;margin:9px 0 13px;color:#5a716a}
+.leaseRow{border-top:1px solid var(--line);padding-top:12px}
+.leaseRow b,.contactLine b{color:#1b342c;font-size:15px}
+.pairPanels{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.contactLine,.addressText{font-size:14px;overflow-wrap:anywhere}
+.addressText{margin:6px 0;line-height:1.65}
+.parcelLine{padding:5px 0;gap:5px 13px}
+#drawer .noteEntry{padding:9px 0;font-size:13px}
+#drawer .noteEntry small{margin-top:2px}
+#drawer .noteEntry:last-child{border:0}
+#drawer .installment{grid-template-columns:80px minmax(165px,1fr) 100px 100px;max-width:600px}
+#drawer .installment small{grid-column:2;grid-row:1;font-size:13px}
+#drawer .installment .pill{justify-self:end}
+#drawer .payBar{display:block;max-width:600px;margin:6px 0}
+#drawer .feeStrip{padding-inline:0}
+@media(max-width:820px){
+.goodsPrice{grid-template-columns:1fr}
+.metrics{grid-template-columns:repeat(auto-fit,minmax(85px,1fr))}
+.pairPanels{display:block}
+#drawer .panel{padding:14px}
+#drawer .kv{grid-template-columns:minmax(88px,32%) 1fr;gap:10px}
+#drawer .installment{grid-template-columns:auto 1fr auto}
+#drawer .installment small{grid-column:1/-1;grid-row:2}
+#drawer .steps{display:grid;grid-template-columns:repeat(4,1fr);row-gap:15px}
+#drawer .head>div{gap:3px 8px}
+.sourceLine span+span{border:0;padding:0}
+}
+/* 订单列表沿用后台导航、筛选区和状态按钮样式 */
+body{background:#fff}
+.top{background:#1b1b1b;color:white;box-shadow:0 2px 8px #0002}
+.top .links button,.top .back{color:#ddd}
+.top .links button{padding-inline:13px;border:0;border-radius:4px}
+.top .links .active{color:white;background:#505050;box-shadow:inset 0 -3px #409eff}
+.top .switch{background:#333;border-radius:5px}
+.top .switch button{color:#ddd}
+.top .switch .active{background:#555;color:white;border-radius:4px}
+.box{padding:0;border:none;box-shadow:none}
+.heading{margin:16px 0}
+.heading h1{font-size:18px}
+#filters{background:#f5f7fa;border:1px solid #e4e9f4;border-radius:4px;padding:18px 20px;gap:14px}
+#basic,.pick{background:white;border-radius:4px}
+.filterActions{justify-content:flex-end}
+.filterActions .primary,.item .primary{background:#5fc55e;border-color:#5fc55e;color:white}
+.filterActions .primary:hover,.item .primary:hover{background:#41a64e}
+#tags:not(:empty){margin:12px 0 0}
+#quickFilters{margin-top:14px;border:1px solid #e4e9f4;border-radius:6px;padding:12px 15px;box-shadow:0 2px 8px #3773bb08}
+.quickRow,#quickTags,#quickTags div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.quickRow{align-items:baseline;gap:14px}
+.quickRow+.quickRow{margin-top:10px}
+.quickRow strong{font-size:13px;font-weight:550;color:#545961;white-space:nowrap}
+#tabs,#otherTabs,#quickTags{min-width:0;flex:1;gap:8px;flex-wrap:wrap;border:0;overflow:visible}
+#quickFilters button{border:1px solid #dfe6f2;color:#606266;border-radius:5px;background:white;padding:7px 12px;font-size:13px;line-height:20px;font-weight:400}
+#quickFilters button:hover{border-color:#96caff;color:#217ccc}
+#otherTabs{display:flex;align-items:center}
+#quickFilters button.active{background:#409eff;color:white;border-color:#409eff;box-shadow:0 3px 7px #409eff33}
+#quickTags div{border-left:1px solid #e3e7ed;padding-left:13px;margin-left:5px}
+#quickTags button{padding:4px 11px}
+#quickTags button[aria-pressed=true]{color:#1674cb;background:#ecf5ff;border-color:#91caff;font-weight:550}
+#list .columns,#list .meta{background:#f5f7fa;border-radius:3px;color:#606266}
+#list .columns{font-weight:550;color:#303133}
+#list .item{border-radius:4px;border-color:#e3e9f4}
+#list .meta .number,#list .text{color:#348bea}
+#list .btn{border-radius:4px}
+#list .rentBox .total span:last-child{color:#dd3429}
+@media(min-width:1181px){#list .data>div:not(:first-child):not(.rentBox),#list .rentBox>div{border-left:1px solid #e4e9f4;padding-left:10px}#list .grid{column-gap:12px}}
+@media(max-width:700px){#filters,#quickFilters{padding:10px}.quickRow{display:block}.quickRow strong{display:block;margin-bottom:6px}#quickFilters button{padding:5px 8px;font-size:12px}#quickTags div{border:0;padding:0;margin:0}#quickTags div:first-of-type{display:contents}#tabs,#otherTabs,#quickTags,#quickTags div{gap:5px}.top .links button{padding-inline:5px}.filterActions{justify-content:start}}
+</style>
+<body><div class="top"><div class="wrap nav"><a class="brand" href="orders.html"><svg width="32" height="32" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#007958"/><path fill="white" d="M7 25l6-11-2-7 8 4 7-4-1 7 5 10-6 2-4-8-4 9H9l6-8-5 7z"/></svg>雕马闪租</a><div class="links" id="nav"></div><div class="switch" id="roles"></div><a class="back" href="index.html">用户端 ↗</a></div></div>
+<main class="wrap"><div class="between heading"><h1 id="title"></h1><div class="actions" id="tools"></div></div>
+<div class="box"><form id="filters"><strong>精确查询</strong><div id="basic"></div><div id="more"></div><div class="filterActions"><button class="btn primary">搜索订单</button><button type="button" class="btn" data-act="export">批量导出</button><button type="button" class="plain" data-act="more" aria-controls="more"></button><button type="button" class="plain" data-act="clear"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 14 14 3l8 8-10 10H9zM8 9l8 8m-5 4h11"/></svg>清除条件</button></div></form><div id="tags" class="tags"></div><section id="quickFilters" aria-label="快速筛选"><div class="quickRow"><strong id="statusTitle">订单状态</strong><div id="tabs" class="tabs"></div></div><div class="quickRow"><strong>其他状态</strong><div id="otherTabs"></div></div><div class="quickRow"><strong>订单标签</strong><div id="quickTags"></div></div></section><div id="listTools"></div><div id="list"></div><div id="pager"></div></div></main>
+<dialog id="drawer"></dialog><dialog id="edit"></dialog>
+<script src="../prototype-components/pagination/pagination.js"></script><script>
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
+const paths={calendar:'M7 2v4m10-4v4M7 4h10q4 0 4 4v9q0 4-4 4H7q-4 0-4-4V8q0-4 4-4M8 9h8m-8 4h6m-6 4h3',search:'M20 20l-5-5M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0',arrow:'M10 6l6 6-6 6',copy:'M8 8h12v13H8zM4 16H3V3h12v1',truck:'M2 6h12v11H8m-4 0H2V6m12 4h5l3 4v3h-2m-4 0h-2M8 18a2 2 0 1 0-4 0 2 2 0 1 0 4 0M20 18a2 2 0 1 0-4 0 2 2 0 1 0 4 0',clock:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 6v6l4 2',doc:'M8 5H4v16h16V5h-4M9 3h6v4H9zM8 12h8M8 16h5',warn:'M12 3L2 20h20zM12 9v5m0 3v.1',undo:'M8 5l-5 5 5 5M3 10h11a6 6 0 0 1 0 12h-3',filter:'M3 6h18M6 12h12m-9 6h6',export:'M12 2v13m-5-5 5 5 5-5M4 15v6h16v-6'}
+const icon=(k,n=16)=>`<svg width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[k]}"/></svg>`
+const btn=(a,t,c='',id='')=>`<button type="button" class="${c}" ${a==='all'?'aria-haspopup="menu" aria-expanded="false"':''} data-act="${a}" data-id="${id}">${t}</button>`,pill=(s,c='')=>`<span class="pill ${c}">${s}</span>`,cash=n=>'¥'+(n/100).toFixed(2),pad=n=>String(n).padStart(2,'0'),stamp=t=>{let d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+' '+pad(d.getHours())+':'+pad(d.getMinutes())},date=t=>stamp(t).slice(0,10),short=t=>stamp(t).slice(5),H=3600000,D=24*H,now=()=>Date.now()
+const products=[['camera','大疆 Pocket 4 手持相机','单主机 · 107G',823],['iphone15pro','iPhone 15 Pro','原色钛金属 · 256G',1690],['ipad-air','iPad Air 11 英寸','深空灰 · 128G',1250],['switch-oled','Switch OLED','红蓝手柄 · 双人套装',990],['huawei-mate50','华为 Mate 50','曜金黑 · 256G',1380]]
+const states=['待审核','待接单','待发货','待收货','租用中','归还中','待验收','已完成','已取消'],channels=['芝麻租赁','支付宝小程序','美团','抖音'],adSources=['自然流量','线上推广'],dispatchTypes=['人工转单','自动派单'],shops=['雕马闪租自营店','优享数码店','云端设备租赁'],areas=['广州 · 番禺区','杭州 · 西湖区','北京 · 朝阳区','上海 · 浦东新区','深圳 · 南山区'],people=['林悦','陈宇航','周晓宁','李嘉琪','王然','许知远','刘昕','张可','沈佳','何青青','邱阳'],flows=['待处理','待寄回','退回中','收货检查','待退款','退款中','已退款','已驳回','已结清'],views=['订单列表','异常订单','售后管理','处理记录'],detailTabs=['订单概览','物流跟踪','款项明细','售后记录','流转记录']
+const key='dmOrders-single-v2'
+function sourceLabels(o){
+ // 为历史演示订单补齐来源，保留已经记录的人工转单。
+ if(!channels.includes(o.ch)){
+  o.ch='抖音'
+  for(const event of o.events)if(event.title==='提交订单')event.note=o.ch
+ }
+ o.adSource??=adSources[(Math.floor(o.i/4)+o.i)%2]
+ o.dispatch??=o.events.some(e=>/重新派单|指定商家/.test(e.title))?'人工转单':dispatchTypes[(1+Math.floor(o.i/8)+Math.floor(o.i/16))%2]
+ return o
+}
+function seed(){
+ const t=now(),today=new Date().setHours(0,0,0,0)
+ return Array.from({length:48},(_,i)=>{
+ const s=[2,2,1,3,4,0,4,5,6,2,4,7,8,2,3,4][i%16],idx=i%5,days=[7,90,3,30,15][i%5],qty=1,shop=i<16?0:Math.floor(i/16),ca=![0,5,13].includes(i%16),af=({6:0,10:1,15:2,22:3,26:4,31:5,42:6})[i]??-1
+ const due=s<3?t+([2,-3,19,12,10,26,10,9,10,6,8,10,20,30][i%16]||12)*H+i*30000:today-(s===3?1:s===4?Math.min(days,5):days+3)*D+10*H
+ const start=new Date(due).setHours(0,0,0,0)+2*D,created=due-48*H,amount=products[idx][3]*qty*days,tracking='SF'+(158076390011+i)
+ const o={i,id:'O'+date(created).replaceAll('-','').slice(2)+(824110032100+i),s,shop,idx,who:people[i%11],tel:'1380000'+(5628+i),area:areas[(i*3)%5],ch:channels[i%4],days,qty,ca,photo:i%3===2,created,due,start,amount,off:230,deposit:8000*qty,urge:i%16===0||i%16===9,issue:({3:'物流停滞',9:'代扣失败',14:'签收异常',20:'租金逾期'})[i]||'',af,ret:0,notes:[],events:[],out:[],back:[],exchange:[],refund:af===5?amount-230:0}
+ const log=(time,title,actor='系统',note='')=>o.events.push({time,title,actor,note})
+ sourceLabels(o)
+ log(created,'提交订单','用户',o.ch)
+ if(ca&&i!==28)log(created+H,'CA 身份验证通过','用户')
+ if(s===8){
+  if(i===44){o.reviewDenied=true;o.cancelReason='未通过平台风控评估，运营已取消订单';log(created+2*H,'已取消订单','平台运营',o.cancelReason)}
+  else if(i===28){o.ca=false;o.deposit=0;o.cancelReason='30 分钟内未完成免押';log(created+H/2,'系统自动取消','系统',o.cancelReason)}
+  else{
+   o.cancelReason='行程调整，暂时不需要设备'
+   log(created+2*H,'申请取消订单','用户',o.cancelReason)
+   o.refund=amount-o.off
+   log(created+3*H,'同意取消并批准退款','平台运营',cash(o.refund)+' · 原路退回')
+   log(created+4*H,'退款完成','系统',cash(o.refund))
+  }
+  return o
+ }
+ if(i===13){o.recovered=true;log(t-2*H,'租金支付成功','系统',cash(amount-o.off));o.cancel='租赁计划有变';log(t-H,'申请取消订单','用户',o.cancel)}
+ if(i===4){o.complaint={open:true,reason:'设备配件缺失'};log(t-H,'提交投诉','用户',o.complaint.reason)}
+ if(s>=1)log(created+3*H,i%3===0?'系统通过，已派单':'审核通过，已派单',i%3===0?'系统':'运营',o.dispatch+' · '+shops[shop])
+ if(s>=2)log(created+5*H,'商家接单','商家')
+ if(o.urge)log(t-H,'用户催发货','用户')
+ if(s>=3){
+ o.out.push({no:tracking,co:'顺丰速运',at:due-H,label:'已揽收'},{at:due+H,label:'广州转运中心 · 已发出'})
+ log(due-H,'商家发货','商家',tracking)
+ if(s>=4){o.out.push({at:start-7*H,label:'收件人已签收'});log(start-7*H,'用户签收','物流');log(start,'开始计租')}
+ }
+ if(af>=0){
+ o.reason='设备功能异常，申请退货退款';log(t-16*H,'发起售后','用户',o.reason)
+ if(af>0)log(t-14*H,af===6?'驳回售后':'同意退货','商家',af===6?'核查后设备功能正常':'')
+ }
+ if(i===7){o.penalty=2500;o.penaltyType='逾期归还';log(t-20*H,'产生违约金','系统',o.penaltyType+' '+cash(o.penalty))}
+ if(i===4){o.extend=3;o.extra=3*products[idx][3];log(t-H/2,'登记续租','商家','3 天 · '+cash(o.extra))}
+ if(i===11){o.purchase=400000-o.amount;o.purchasePaid=o.purchase;log(t-5*H,'购买金支付成功','系统',cash(o.purchase));log(t-4*H,'购买完成，订单完结','系统')}
+ else if(s>=5||[2,3,4,5].includes(af)){
+ const a=af>=0?t-12*H:t-19*H
+ o.back.push({co:'顺丰速运',no:'SF'+(285900082001+i),at:a,label:'用户寄回 · 已揽收'});log(a,af>=0?'售后退回':'提交归还物流','用户',o.back[0].no)
+ if(s>=6||af>=3){o.back.push({at:t-6*H,label:'商家已签收'});log(t-6*H,'商家签收','物流')}
+ if(s===7||af===4||af===5){o.ret=qty;log(t-5*H,'验收通过','商家')}
+ if(af===5)log(t-4.5*H,'平台同意退款','平台运营',cash(o.refund));if(s===7||af===5){o.s=7;log(t-4*H,af===5?'退款完成':'订单完结','运营')}
+ }
+ if(i===14){o.exchange.push({co:'京东物流',no:'JD1580231468',at:t-2*H,label:'换货设备已揽收',sn:'DM-M50-0356'});log(t-2*H,'换货补发','商家','JD1580231468')}
+ if(o.issue)log(t-H,o.issue)
+ o.events.sort((a,b)=>a.time-b.time);return o
+ })
+}
+let data=JSON.parse(localStorage.getItem(key)||'null')||seed(),ops=false,view=0,tab='全部',page=1,size=10,f={},current,detail=0,more=true
+data.forEach(sourceLabels)
+function save(){localStorage.setItem(key,JSON.stringify(data))}
+save()
+const afStatus=o=>o.af===4&&o.pendingRefund?'退款中':o.af===5?(o.refund?'已退款':'已结清'):o.af===6?'已驳回':flows[o.af]
+const activeAf=o=>o.af>=0&&o.af<5,end=o=>o.start+(o.days+(o.extend||0)-1)*D,net=o=>o.amount-o.off,stage=o=>states[o.s],find=id=>data.find(x=>x.i===Number(id)),last=a=>a.at(-1),scope=()=>data.filter(o=>ops||o.shop===0),late=o=>o.s===2&&o.due<now(),urgent=o=>o.s===2&&!late(o)&&o.due-now()<=12*H
+const risks=o=>[late(o)&&'发货超时',o.issue,o.s===2&&!o.ca&&'待验证',o.complaint?.open&&(o.complaint.accepted?'投诉处理中':'投诉待受理'),o.cancel&&'申请取消',o.inspectionIssue&&'验收异常'].filter(Boolean)
+const marks=o=>[...risks(o),urgent(o)&&'即将超时',o.urge&&o.s===2&&!o.cancel&&'用户催发货'].filter(Boolean)
+const riskList=['待重新派单','发货超时','即将超时','待验证','申请取消','物流停滞','签收异常','代扣失败','租金逾期','验收异常','投诉待受理','投诉处理中']
+const kv=(k,v)=>'<div class="kv"><span>'+k+'</span><span>'+v+'</span></div>',section=(t,h)=>'<div class="panel"><h3>'+t+'</h3>'+h+'</div>',info=(v,w=false)=>'<div class="info '+(w?'warn':'')+'">'+v+'</div>'
+const select=(name,label,opts,val='')=>'<select aria-label="'+label+'" name="'+name+'">'+(label?'<option value="">'+label+'</option>':'')+opts.map(t=>'<option '+(val===t?'selected':'')+'>'+t+'</option>').join('')+'</select>'
+const field=(label,h)=>'<label>'+label+h+'</label>',input=(name,t='text',v='',extra='')=>'<input type="'+t+'" name="'+name+'" value="'+esc(v)+'" '+extra+'>'
+const pager=new PrototypePagination($('#pager'),{onChange:x=>{page=x.page;size=x.pageSize;draw();$('#tabs').scrollIntoView()}})
+function dateField(name,hint){
+ return `<label><span class="${f[name]?'filled':''}">${f[name]||hint}</span>${input(name,'date',f[name],'aria-label="'+hint+'"')}</label>`
+}
+$('#more').addEventListener('input',e=>{
+ const el=e.target
+ if(el.type!=='date')return
+ el.previousElementSibling.textContent=el.value||el.getAttribute('aria-label')
+ el.previousElementSibling.classList.toggle('filled',!!el.value)
+})
+function toggleFilters(){
+ $('#more').hidden=!more
+ const button=$('[data-act=more]')
+ button.setAttribute('aria-expanded',String(more))
+ button.innerHTML=icon('arrow',14)+(more?'收起筛选项':'展开筛选项')
+}
+function pick(name,title,options){
+ const value=f[name]
+ return '<label class="pick">'+title+select(name,name==='sort'?'':'全部',options,value)+icon('arrow',14)+'</label>'
+}
+function controls(){
+ $('#nav').innerHTML=views.map((v,i)=>btn('nav',v,i===view?'active':'',i)).join('')
+ $('#roles').innerHTML=['商家端','运营端'].map((v,i)=>btn('role',v,i===+ops?'active':'',i)).join('')
+ $('#title').textContent=views[view]
+ $('#tools').innerHTML=btn('reset','重置演示','btn')
+ $('#basic').innerHTML=input('q','search',f.q,'placeholder="订单号 / 用户编号 / 商品 / 收件人 / 手机号 / 运单号" aria-label="精确查询"')+'<button aria-label="搜索">'+icon('search',17)+'</button>'
+ $('#more').innerHTML='<strong>搜索订单</strong>'+(ops?pick('shop','所属店铺',shops):'')+pick('risk','订单标记',riskList)+pick('ca','CA 状态',['已验证','未验证'])+pick('group','订单分组',groups)+pick('docs','订单资料',['有待补充','资料齐全'])+(ops?pick('review','平台风控',reviewSteps):'')+(view===2?pick('state','订单状态',states):'')+`<div class="createdRange" role="group" aria-label="创建时间">创建时间${dateField('from','起始日期')}<span>−</span>${dateField('to','结束日期')}<button type="button" aria-label="选择创建日期" data-act="calendar">${icon('calendar')}</button></div>`
+ $('#listTools').innerHTML='<label class="urged"><input type="checkbox" name="urged" '+(f.urged?'checked':'')+'>仅看催发货</label>'+pick('sort','排序',['默认排序','最近下单','发货截止优先','租金从高到低'])
+ toggleFilters()
+}
+$('#listTools').onchange=e=>{
+ const el=e.target
+ if(el.name==='sort')f.sort=el.value
+ else f.urged=el.checked
+ page=1;draw()
+}
+const statusOf=item=>view===2?afStatus(item):stage(view===3?item.o:item)
+function matchingRows(){
+ const kw=(f.q||'').trim().toLowerCase()
+ let list=scope().filter(o=>{
+ const d=date(o.created)
+ return (!view||view===3||view===1&&risks(o).length||view===2&&o.af>=0)&&(!f.urged||o.s===2&&o.urge&&!o.cancel)&&(!f.group||groupOf(o)===f.group)&&(!f.docs||(f.docs==='有待补充')===!!materials(o).missing.length)&&(!f.review||screening(o).stage===f.review)&&(!f.ca||f.ca===(o.ca?'已验证':'未验证'))&&(!f.adSource||o.adSource===f.adSource)&&(!f.dispatch||o.dispatch===f.dispatch)&&(!f.shop||f.shop===shops[o.shop])&&(!f.ch||f.ch===o.ch)&&(!f.risk||marks(o).includes(f.risk))&&(!f.state||f.state===stage(o))&&(!f.from||d>=f.from)&&(!f.to||d<=f.to)&&[o.id,products[o.idx][1],o.who,o.tel,tenant(o).uid,tenant(o).tel,tenant(o).name,addressOf(o),...[o.out,o.back,o.exchange].flat().map(x=>x.no)].join(' ').toLowerCase().includes(kw)
+ })
+ if(f.sort==='最近下单')list.sort((a,b)=>b.created-a.created)
+ if(f.sort==='发货截止优先')list.sort((a,b)=>(a.s===2?a.due:Infinity)-(b.s===2?b.due:Infinity))
+ if(f.sort==='租金从高到低')list.sort((a,b)=>net(b)-net(a))
+ return view===3?list.flatMap(o=>o.events.map(e=>({...e,o}))).sort((a,b)=>b.time-a.time):list
+}
+function goods(o){let [img,name,spec]=products[o.idx];return '<div class="goods"><img src="assets/'+img+'.svg" alt=""><div><b>'+name+'</b><small>'+spec+'</small><small>固定租期 · '+o.days+' 天　× '+o.qty+'</small></div></div>'}
+const refundText=o=>o.pendingRefund?'退款中 '+cash(o.pendingRefund):o.refund?'已退款 '+cash(o.refund):'未收款，无需退款'
+function primary(o){
+ if(o.pendingRefund)return ops?['refundDone','确认退款结果']:['history','查看退款']
+ if(ops&&o.complaint?.open&&!o.cancel)return ['resolveComplaint',o.complaint.accepted?'处理投诉':'受理投诉']
+ if(o.cancel)return ops?['cancelReview','审批取消']:['overview','查看申请']
+ if(o.inspectionIssue)return ['resolve','处理异常']
+ if(o.issue==='待重新派单')return ops?['approve','重新派单']:['overview','查看详情']
+ if(activeAf(o))return [['handleAf','处理售后'],['sendBack','登记退回'],['arrive','确认签收'],['inspectAf','收货检查'],ops?['refund','确认退款']:['af','查看退款']][o.af]
+ if(o.issue)return ['resolve','处理异常']
+ return [ops?['approve','审核订单']:['overview','查看审核'],['accept','确认接单'],o.ca?['ship','填写发货']:['verify','跟进验证'],['receive','确认签收'],['return','登记归还'],['arrive','确认签收'],['inspect','确认收货'],['bill','查看结算'],['history','取消详情']][o.s]
+}
+function shipAlert(o){
+ if(o.s>=3)return ''
+ const tone=o.cancel?'paused':late(o)?'late':urgent(o)?'soon':''
+ const text=o.cancel?'取消申请处理中 · 暂停发货':o.s===2?'发货截止 '+short(o.due)+' · '+timer(o):'预计 '+short(o.due)+' 前发货'
+ return '<strong class="shipAlert '+tone+'">'+icon('clock',15)+text+'</strong>'
+}
+function timer(o){const m=Math.ceil(Math.abs(o.due-now())/60000);if(!m)return '现在截止';return (late(o)?'已超时 ':'剩余 ')+(m>=60?Math.floor(m/60)+'小时':'')+(m%60?m%60+'分钟':'')}
+function logistics(o){
+ if(o.s===8)return '取消原因 · '+esc(o.cancelReason||'已取消')
+ const a=[o.out,o.back,o.exchange].filter(a=>a.length).sort((a,b)=>last(b).at-last(a).at)[0]
+ return a?'<button class="text" data-act="logistics" data-id="'+o.i+'">'+esc(last(a).label.split(' · ').pop())+' ›</button><small>'+esc(a.findLast(x=>x.no).co)+' · '+esc(a.findLast(x=>x.no).no.slice(-6))+'</small>':'暂无物流'
+}
+const addressOf=o=>o.address||o.area+' · 中心路 18 号 3 栋 502 室'
+const editable=o=>!ops&&o.shop===0&&o.s<3&&!o.out.length&&!o.cancel
+const editLink=(o,action)=>editable(o)?btn(action,action==='editTerm'?'修改起租日':'修改地址','text',o.i):''
+const groups=['未分组','优先发货','电话回访','售后跟进','重点关注']
+const groupOf=o=>o.group||groups[0]
+const masked=n=>n.slice(0,3)+'****'+n.slice(-4)
+function tenant(o){
+ const local=o.i%people.length
+ return {uid:'U'+(1578320+local),name:people[local][0]+'**',tel:masked('1380000'+(5628+local)),cert:'44************'+(6200+local),age:22+local}
+}
+function historyOf(o){
+ const uid=tenant(o).uid
+ const list=scope().filter(x=>tenant(x).uid===uid).sort((a,b)=>b.created-a.created)
+ const count=test=>list.filter(test).length
+ return {list,total:list.length,active:count(x=>x.s<7),completed:count(x=>x.s===7&&x.af!==5),canceled:count(x=>x.s===8),returned:count(x=>x.s===7&&x.af===5)}
+}
+function materials(o){
+ const docs={'身份证人像面':o.photo,'身份证国徽面':o.photo,'联系邮箱':o.emailProvided??o.i%3===0}
+ const missing=Object.keys(docs).filter(k=>!docs[k])
+ return {docs,missing,label:missing.length===3?'身份证双面、邮箱':missing.join('、')||'资料齐全'}
+}
+const reviewSteps=['待人工审核','人工审核通过','系统通过','人工审核未通过','已终止']
+function screening(o){
+ const approved=o.events.findLast(e=>e.title==='审核通过，已派单')
+ const rejected=o.events.findLast(e=>e.title==='已取消订单'&&o.reviewDenied)
+ const manual=!!approved||o.s===0||o.reviewDenied
+ const step=o.reviewDenied?3:o.s===0?0:approved?1:o.s===8&&!o.events.some(e=>e.title.includes('已派单'))?4:2
+ const result=['待核实','复核通过','核验通过','未通过','已终止'][step]
+ const reason=step===3?o.cancelReason:step===4?'订单已取消，未继续审核':manual?'订单进入人工复核，需核对承租人与收货信息。':'系统核验通过，无需人工复核。'
+ const advice=step===0?'核对信息后决定是否通过':step>=3||o.s>=7?'无需继续发货':o.s>=3?'按订单状态跟进':o.cancel?'先处理取消申请':o.ca?'按履约状态处理':'发货前需完成 CA 认证'
+ return {step,result,stage:reviewSteps[step],reason,advice,approved,rejected}
+}
+// 示例费率仅用于演示。所有金额均以分计算，支付渠道费用由平台承担。
+function finance(o){
+ const due=net(o),received=collected(o),returned=o.refund||0,retained=Math.max(0,received-returned)
+ const hold=Math.min(retained,o.pendingRefund||0)
+ const platformCoupon=Math.min(o.off,130),shopCoupon=o.off-platformCoupon
+ const alipay=['芝麻租赁','支付宝小程序'].includes(o.ch)
+ const feePct=8,payPct=alipay?5:0
+ function split(amount){
+  const subsidy=due?Math.round(platformCoupon*amount/due):0
+  const base=amount+subsidy
+  const fee=Math.round(base*feePct/100)
+  const payFee=Math.round(amount*payPct/100)
+  return {amount,subsidy,base,fee,payFee,merchant:base-fee}
+ }
+ const current=split(retained-hold)
+ const forecast=split(o.s===8||o.af===5||hold?0:due)
+ const closed=o.s===8||o.af===5||hold>0
+ const plan=installments(o,received,closed)
+ const progress=plan.filter(x=>x.paid).length+' / '+plan.length+' 期'
+ const first=closed||plan[0].paid?0:plan[0].amount
+ const remaining=closed?0:Math.max(0,due-received)
+ return {closed,remaining,plan,progress,first,due,received,returned,retained,hold,shopCoupon,platformCoupon,alipay,feePct,payPct,current,forecast}
+}
+function settlement(o){
+ const m=finance(o),c=m.current
+ const splitRows=v=>kv('参与结算的租金',cash(v.amount))+kv('加 · 平台券补贴','+ '+cash(v.subsidy))+kv('结算基数',cash(v.base))+kv('减 · 平台服务费（'+m.feePct+'%）','− '+cash(v.fee))+kv('商家预计可得（'+(100-m.feePct)+'%）','<b class="earn">'+cash(v.merchant)+'</b>')
+ return section('用户租金 · 原租期',kv('优惠前租金',cash(o.amount))+kv('店铺券 · 商家承担','− '+cash(m.shopCoupon))+kv('平台券 · 平台补贴','− '+cash(m.platformCoupon))+kv('优惠后应付',cash(m.due))+kv('累计扣款成功',cash(m.received))+kv('已退款','− '+cash(m.returned))+kv('用户净实付','<b>'+cash(m.retained)+'</b>')+(m.hold?kv('其中退款中，暂不结算',cash(m.hold)):'')+info('应付是原租期的约定金额。净实付只计算成功收款减去已到账退款。押金、运费、增值服务和续租另计。'))+
+ section('商家结算试算 · 按当前收款',info('以下采用示例费率，实际打款以结算单为准。'+(m.hold?'退款中的款项暂时扣除。':!m.received?'本单尚未收款，当前可结算金额为零。':''))+splitRows(c)+
+ '<div class="equation">'+cash(c.base)+' − '+cash(c.fee)+' = '+cash(c.merchant)+'</div>'+kv('支付宝服务费',m.alipay?cash(c.payFee)+' · 平台承担':'本渠道不适用')+
+ info('平台券按参与结算的租金占应付租金的比例补贴，店铺券不补回。平台服务费按结算基数的 '+m.feePct+'% 计算。'+(m.alipay?'支付宝服务费按 '+cash(c.amount)+' × '+m.payPct+'% 计算，已由平台承担，商家无需再扣。':'')+'各项四舍五入到分。')+
+ (m.forecast.base>c.base?'<details class="projection"><summary>若全期收齐且无退款，预计可得 '+cash(m.forecast.merchant)+'</summary>'+splitRows(m.forecast)+'</details>':''))+
+ section('其他款项 · 单独列示',otherRows(o)+kv('押金 · 不参与分成',cash(o.deposit)))
+}
+function customerPanel(o){
+ const u=tenant(o),h=historyOf(o),docs=materials(o)
+ return section('承租人 · '+u.uid,kv('姓名',u.name)+kv('联系电话',u.tel)+kv('身份证号',u.cert)+kv('年龄',u.age+' 岁')+kv('CA 认证',o.ca?'已通过':'未完成')+kv('租赁协议',o.ca?'已签署':'未签署'))+
+ section('订单资料',Object.entries(docs.docs).map(([k,v])=>kv(k+'（选填）',pill(v?'已提交':'待补充',v?'':'amber'))).join('')+info('身份证照片与联系邮箱均为选填，不影响发货。CA 认证必须在发货前完成。'))+
+ section((ops?'平台':'本店')+'下单记录 · '+h.total+' 单',info('含本单及已取消订单。在途指尚未完结或取消的订单。售后退货完结单单独统计。')+kv('在途 / 履约完成 / 已取消 / 售后完结',[h.active,h.completed,h.canceled,h.returned].join(' / '))+h.list.map(x=>'<div class="pastOrder">'+kv(x.id+(x===o?' · 本单':''),stage(x))+'<small>'+date(x.created)+' · '+esc(products[x.idx][1])+' · 应付 '+cash(net(x))+'</small></div>').join(''))
+}
+function reviewPanel(o){
+ const r=screening(o)
+ const logs=o.events.filter(e=>/审核通过|系统通过|重新派单|人工转单|取消订单|订单自动取消|同意取消|商家拒单/.test(e.title))
+ return section('平台风控 · '+r.result,kv('风控过程',r.stage)+kv('下一步',r.advice)+info(r.reason)+info('示例结果仅用于辅助判断。风控通过后，仍需按订单状态核对接单与 CA 认证。'))+section('处理时间线',track([{time:o.created,actor:'系统',title:r.step===2||r.step===4?'订单创建':'待人工审核'},...logs]))
+}
+function summaryStrip(o,b,m){
+ const u=tenant(o),h=historyOf(o),docs=materials(o),r=ops?screening(o):null,v=m.current
+ const status=m.hold?'退款中，暂缓结算':o.s===8||o.af===5?(m.returned?'已退款，无可结算租金':'未收款，无可结算租金'):!m.received?'未收款':'按当前收款试算'
+ return `<div class="insights ${ops?'platformView':''}">
+ <div><div class="insightHead"><b>承租人　${u.name}　${u.tel}</b>${b('customer','用户资料 ›','text')}</div>
+ <div>${u.uid}　·　${ops?'平台':'本店'}下单 ${h.total}　在途 ${h.active}　履约完成 ${h.completed}</div>
+ <div><span class="${o.ca?'earn':'attention'}">CA ${o.ca?'已通过':'未完成'}</span>　${docs.missing.length?'选填待补 · ':''}${docs.label}</div></div>
+ <div><div class="insightHead"><b>商家预计可得　<span class="earn">${cash(v.merchant)}</span></b>${b('settle','怎么算 ›','text')}</div>
+ <div>${status}${m.forecast.base>v.base?'　·　全期收齐预计 '+cash(m.forecast.merchant):''}</div>
+ <div>平台服务费 ${cash(v.fee)}（${m.feePct}%）　${m.alipay?'支付宝服务费 '+cash(v.payFee)+'（平台承担）':'支付宝服务费不适用'}</div></div>
+ ${ops?`<div><div class="insightHead"><b>平台风控　<span class="${r.step===0||r.step===3?'attention':'earn'}">${r.result}</span></b>${b('riskReport','查看说明 ›','text')}</div><div>${r.stage}</div><div>${r.advice}</div></div>`:''}</div>`
+}
+
+function card(o){
+ const m=finance(o)
+ const [a,t]=primary(o),b=(k,l,c)=>btn(k,l,c,o.i)
+ return `<div class="item"><div class="meta line">${pill(o.ch,'')+pill(o.adSource,'origin')+pill(o.dispatch,'origin')}${b('overview',o.id,'number')}${b('copy',icon('copy',14),'muted')}<span class="sep"></span><span class="timePair"><span>下单 ${stamp(o.created)}</span>${shipAlert(o)}</span>${ops?'　'+shops[o.shop]:''}<span class="spacer"></span>${b('group','订单分组 · '+groupOf(o)+' ﹀','groupBtn')}${b('buyer','用户视角')}${b('logistics','物流','line')}${b('note','备注'+(o.notes.length?' ('+o.notes.length+')':''))}${b('history','流转记录')}${b('all','更多 ···')}</div>
+ <div class="grid data">${goods(o)}<div><b>${esc(o.who)}</b><small>${o.tel.replace(/^(...).{4}/,'$1 **** ')}</small><small>${esc(addressOf(o))}</small>${editLink(o,'editAddress')}</div>
+ ${rentSummary(o,m,b)}
+ <div><b>${o.days+(o.extend||0)} 天${o.extend?' · 续租 '+o.extend+' 天':''}</b><small>起租　${date(o.start)}<br>到期　${date(end(o))}</small>${editLink(o,'editTerm')}${o.s<3?'':'<div class="shipLine">'+logistics(o)+'</div>'}</div>
+ <div>${pill(stage(o),['amber','blue','blue','blue','','violet','violet','gray','gray'][o.s])}${o.af>=0?' '+pill(afStatus(o),'violet'):''}<div class="flags">${marks(o).filter(m=>!['即将超时','发货超时'].includes(m)).map(m=>pill(m,risks(o).includes(m)?'red':'amber')).join('')}</div><small>${o.issue.includes('扣')||o.issue.includes('租金')?'待处理账单':''}</small></div>
+ <div class="op">${b(a,t,'btn primary')}<div class="line">${b('overview','详情','text')}${b('all','操作','muted')}</div></div></div>${feeStrip(o,m)}${summaryStrip(o,b,m)}</div>`
+}
+function otherStates(){
+ if(view===2)return {'已驳回':o=>afStatus(o)==='已驳回','已结清':o=>afStatus(o)==='已结清'}
+ return {
+  '已取消':o=>o.s===8,
+  '申请取消':o=>!!o.cancel,
+  '即将超时':urgent,
+  '发货超时':late,
+  '逾期归还':o=>o.s===4&&!activeAf(o)&&now()>=end(o)+D+12*H,
+  '逾期付款':o=>o.issue==='租金逾期',
+  '售后处理中':activeAf,
+  '退款中':o=>!!o.pendingRefund,
+  '投诉处理中':o=>!!o.complaint?.open
+ }
+}
+function filtered(rows=matchingRows()){
+ if(tab==='全部')return rows
+ const check=otherStates()[tab]
+ return rows.filter(item=>check?check(view===3?item.o:item):statusOf(item)===tab)
+}
+const quickGroups={ch:channels,adSource:adSources,dispatch:dispatchTypes}
+function renderQuickFilters(){
+ $('#statusTitle').textContent=view===2?'售后状态':'订单状态'
+ const selected=Object.keys(quickGroups).some(k=>f[k])
+ const option=(k,v,active)=>'<button type="button" data-act="quickTag" data-id="'+k+'" aria-pressed="'+active+'" value="'+v+'">'+v+'</button>'
+ $('#quickTags').innerHTML=option('','全部',!selected)+Object.entries(quickGroups).map(([k,values],i)=>'<div role="group" aria-label="'+['订单渠道','广告来源','派单方式'][i]+'">'+values.map(v=>option(k,v,f[k]===v)).join('')+'</div>').join('')
+}
+function draw(){
+ endGroup()
+ closeMenu()
+ const matches=matchingRows(), counts=new Map()
+ for(const item of matches){
+  const key=statusOf(item)
+  counts.set(key,(counts.get(key)||0)+1)
+ }
+ renderQuickFilters()
+ const other=otherStates()
+ const statusButton=(t,n)=>{
+  const label=t==='全部'&&view===0?'全部订单':t
+  return btn('tab',label+'（'+n+'）',tab===t?'active':'',t)
+ }
+ $('#tabs').innerHTML=statusButton('全部',matches.length)+(view===2?flows:states).filter(t=>!(t in other)).map(t=>statusButton(t,counts.get(t)||0)).join('')
+ $('#otherTabs').innerHTML=Object.entries(other).map(([t,test])=>statusButton(t,matches.filter(item=>test(view===3?item.o:item)).length)).join('')
+ $('#quickFilters').querySelectorAll('[data-act=tab]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.id===tab))
+ $('#tags').innerHTML=Object.entries(f).filter(([k,v])=>v&&k!=='sort'&&k!=='urged'&&!(k in quickGroups)).map(([k,v])=>btn('tag',esc((k==='from'||k==='to'?'创建时间'+(k==='from'?'从 ':'至 '):'')+v)+' ×','',k)).join('')
+ const result=filtered(matches);pager.setState({page,pageSize:size,total:result.length});page=pager.page
+ const rows=result.slice((page-1)*size,page*size)
+ $('#list').innerHTML=!rows.length?'<div class="empty">'+icon('search',32)+'<p>未找到符合条件的订单</p>'+btn('clear','清空筛选','btn')+'</div>':view===3?'<div class="logRow muted"><span>时间</span><span>处理人</span><span>关联订单</span><span>处理内容</span></div>'+rows.map(e=>'<div class="logRow"><span>'+eventTime(e.time)+'</span><span>'+e.actor+'</span>'+btn('history',e.o.id,'text',e.o.i)+'<span>'+esc(e.title+'　'+e.note)+'</span></div>').join(''):'<div class="grid columns"><span>商品信息</span><span>收件人</span><span>租金明细</span><span class="payColumn">付款进度</span><span>租期 / 物流</span><span>订单状态</span><span>操作</span></div>'+rows.map(card).join('')
+}
+const drawer=$('#drawer'),edit=$('#edit'),show=d=>{if(!d.open)d.showModal()},head=(title,sub='')=>'<div class="head between"><div><h2>'+title+'</h2><small>'+sub+'</small></div>'+btn('close','×')+'</div>'
+function toast(msg){
+ document.querySelectorAll('.toast').forEach(e=>e.remove())
+ const el=document.createElement('div');el.className='toast';el.role='status';el.textContent=msg;(edit.open?edit:drawer.open?drawer:document.body).append(el);setTimeout(()=>el.remove(),2300)
+}
+const eventTime=t=>stamp(t)+':'+pad(new Date(t).getSeconds())
+const track=arr=>[...arr].reverse().map(e=>'<div class="track"><b>'+esc(e.label||e.title)+(e.no?' · '+esc(e.no):'')+'</b><p>'+eventTime(e.at||e.time)+'　'+esc(e.actor||'')+'</p>'+(e.note?'<p>'+esc(e.note)+'</p>':'')+'</div>').join('')
+function overview(o){
+ const m=finance(o),u=tenant(o)
+ const flags=marks(o).filter(x=>!['即将超时','发货超时','申请取消'].includes(x))
+ const link=(k,t)=>btn(k,t+' ›','text')
+ const status=stage(o)+(o.af>=0?' '+pill(afStatus(o),'violet'):'')
+ const highlight=o.s===8?info('取消原因 · '+esc(o.cancelReason||'订单已取消')+'　'+refundText(o)):o.cancel?info('取消申请 · '+esc(o.cancel),true):''
+ const stepper=o.s===8||o.af===5?'':'<div class="steps">'+states.slice(0,8).map((t,i)=>'<span class="'+(o.s===i?'current':o.s>i?'past':'')+'">'+t+'</span>').join('')+'</div>'
+ const heading='<div class="panel orderHero"><div class="statusRow"><strong>'+status+'</strong><span>下单 '+stamp(o.created)+'</span>'+shipAlert(o)+link('history','流转记录')+'</div>'+highlight+stepper+(flags.length?info(flags.join(' · ')+(o.s===2&&!o.ca?'。请联系用户完成验证后再发货。':''),true):'')+'<div class="sourceLine"><span>'+shops[o.shop]+'</span><span>'+o.ch+' · '+o.adSource+' · '+o.dispatch+'</span><span>最近处理　'+esc(last(o.events).title)+'</span></div></div>'
+ const product=goods(o).replace('</small></div></div>','</small><small>SKU-'+(31240+o.idx)+'　'+cash(products[o.idx][3])+'/天</small></div></div>')
+ const metric=(t,v,c='')=>'<div class="'+c+'"><small>'+t+'</small><b>'+cash(v)+'</b></div>'
+ const rent='<div class="goodsPrice">'+product+'<div class="metrics">'+metric('商品租金',o.amount)+metric('优惠合计',o.off)+metric(m.closed?'原应付租金':'应付租金',m.due)+metric('累计已付',m.received)+metric('待支付',m.remaining,'attention')+'</div></div>'
+ const breakdown=['店铺券','平台券'].map((t,i)=>[t,[m.shopCoupon,m.platformCoupon][i]]).filter(x=>x[1]).map(([t,v])=>t+' −'+cash(v)).join('　')
+ const payment='<div class="priceLine"><span>'+breakdown+'</span><span>'+(m.closed?'支付计划已关闭':'已付 '+m.progress)+(m.first?'　首期待付 '+cash(m.first):'')+'</span></div>'+feeStrip(o,m)
+ const lease='<div class="leaseRow"><b>'+ (o.days+(o.extend||0))+' 天</b><span>起租 '+date(o.start)+'</span><span>到期 '+date(end(o))+'</span><span>归还 '+date(end(o)+D)+' 12:00 前</span><span>按'+(o.days>30?'月':'天')+'续租</span>'+editLink(o,'editTerm')+'</div>'
+ const summary=section('商品与租金'+link('bill','款项明细与支付计划'),rent+payment+lease)
+ const contact=section('收货信息'+editLink(o,'editAddress'),'<div class="contactLine"><b>'+esc(o.who)+'</b>　'+o.tel+'</div><p class="addressText">'+esc(addressOf(o))+'</p>')
+ const user=section('承租人'+link('customer','用户资料'),'<div class="contactLine"><b>'+u.name+'</b>　'+u.tel+'　'+u.uid+'</div><p class="addressText">CA '+pill(o.ca?'已通过':'待验证',o.ca?'':'amber')+'　租赁协议'+(o.ca?'已签署':'待签署')+'</p><small>身份证照片 '+(o.photo?'已上传':'未上传')+'　邮箱 '+(materials(o).docs['联系邮箱']?'user'+o.i+'@example.com':'未填写')+'（选填）</small>')
+ const parcels=[o.out,o.back,o.exchange].map((a,i)=>({a,i})).filter(x=>x.a.length).sort((x,y)=>last(y.a).at-last(x.a).at)
+ const shippingBrief=section('包裹与物流'+link('logistics','物流轨迹'),parcels.length?parcels.map(({a,i})=>{
+  const parcel=a.findLast(x=>x.no),event=last(a)
+  return '<div class="parcelLine"><b>'+['寄出','寄回','补发'][i]+'</b><span>'+esc(parcel.co)+'　'+esc(parcel.no)+' '+btn('trackCopy','复制','text',i)+'</span><span class="earn">'+esc(event.label)+'</span><small>'+stamp(event.at)+'</small></div>'
+ }).join(''):'<small>'+(o.s===8?'订单已取消，无物流记录':'尚未发货，发货后可查看运单和物流轨迹。')+'</small>')
+ return heading+summary+'<div class="pairPanels">'+contact+user+'</div>'+shippingBrief+section('订单备注'+link('note','查看全部与添加备注'),noteEntries(o,3))
+}
+function shipping(o){
+ return [o.out,o.back,o.exchange].map((a,i)=>section(['发货物流','归还 / 售后退回','换货补发'][i],a.length?kv('承运商',esc(a.findLast(x=>x.no).co))+kv('运单号',esc(a.findLast(x=>x.no).no)+' '+btn('trackCopy','复制','text',i))+(a.findLast(x=>x.no).sn?kv('设备编号',esc(a.findLast(x=>x.no).sn)):'')+'<br>'+track(a)+(!['商家已签收','收件人已签收'].includes(last(a).label)&&o.s!==7?btn('trace','更新物流节点','btn',i):''):'<small>暂无运单</small>')).join('')+section('归还记录',track(o.events.filter(e=>/归还|验收|商家签收/.test(e.title))))
+}
+const periods=days=>Math.ceil(days/30)
+function collected(o){
+ if(o.pendingRefund)return o.pendingRefund
+ if(o.refund)return o.refund
+ if(o.s===8)return 0
+ if(o.recovered&&o.s<4)return Math.floor(net(o)/periods(o.days))
+ if(o.s<4||['租金逾期','代扣失败'].includes(o.issue))return 0
+ if(o.af===5)return o.refund
+ if(o.s===7)return net(o)
+ const n=periods(o.days),m=Math.max(0,Math.min(n,Math.floor((now()-o.start)/(30*D))+1))
+ return m===n?net(o):Math.floor(net(o)/n)*m
+}
+function installments(o,received,closed){
+ const n=periods(o.days),base=Math.floor(net(o)/n)
+ return Array.from({length:n},(_,i)=>{
+  const amount=i===n-1?net(o)-base*i:base
+  const start=o.start+i*30*D,endDate=i===n-1?o.start+(o.days-1)*D:start+29*D
+  const paid=received>=base*i+amount
+  const failed=!i&&['代扣失败','租金逾期'].includes(o.issue)
+  const status=paid?(o.refund?'已退款':o.pendingRefund?'退款中':'已支付'):closed?'已关闭':failed?o.issue:'待支付'
+  return {start,endDate,amount,paid,status}
+ })
+}
+function billRows(o,m=finance(o)){
+ return m.plan.map((x,i)=>'<div class="installment"><span>第 '+(i+1)+' 期</span><b>'+cash(x.amount)+'</b>'+pill(x.status,x.status==='已支付'?'':x.status==='已关闭'?'gray':x.status==='待支付'?'amber':'red')+'<small>'+date(x.start)+' 至 '+date(x.endDate)+'</small></div>').join('')
+}
+function refundReason(o){
+ return o.refund||o.pendingRefund?o.refundReason||o.cancelReason||o.reason||'原因未记录':''
+}
+function otherFees(o){
+ return [
+  {name:'违约金',amount:o.penalty||0,paid:o.penaltyPaid||0,note:o.penaltyType||'类型未记录'},
+  {name:'续租金',amount:o.extra||0,paid:o.extraPaid||0,note:o.extend?'续租 '+o.extend+' 天':''},
+  {name:'购买金',amount:o.purchase||0,paid:o.purchasePaid||0,note:''}
+ ]
+}
+function otherRows(o){
+ return otherFees(o).map(x=>kv(x.name+(x.amount&&x.note?' · '+esc(x.note):''),x.amount?'<b>应付 '+cash(x.amount)+'</b><br><small>已付 '+cash(x.paid)+'　待付 '+cash(x.amount-x.paid)+'</small>':'未产生')).join('')
+}
+function feeStrip(o,m){
+ const lines=otherFees(o).filter(x=>x.amount).map(x=>'<span><b>'+x.name+(x.note?'（'+esc(x.note)+'）':'')+' '+cash(x.amount)+'</b>　已付 '+cash(x.paid)+'　待付 '+cash(x.amount-x.paid)+'</span>')
+ if(m.returned||m.hold)lines.unshift('<span class="refund"><strong>租金'+refundText(o)+'</strong>　退款原因 · '+esc(refundReason(o))+'　净实付 '+cash(m.retained)+'</span>')
+ return lines.length?'<div class="feeStrip">'+lines.join('')+'</div>':''
+}
+function coupons(m){
+ return (m.shopCoupon?kv('店铺券','−'+cash(m.shopCoupon)):'')+(m.platformCoupon?kv('平台券','−'+cash(m.platformCoupon)):'')
+}
+function rentSummary(o,m,b){
+ return '<div class="rentBox"><div>'+kv('商品租金',cash(o.amount))+coupons(m)+'<div class="total">'+kv(m.closed?'原应付':'优惠后应付',cash(m.due))+'</div></div><div>'+kv('累计已付',cash(m.received))+kv('待支付','<strong class="attention">'+cash(m.remaining)+'</strong>')+(m.first?kv('其中首期待付',cash(m.first)):'')+b('bill','支付计划 · '+(m.closed?'已关闭':'已付 '+m.progress)+' ›','text')+'</div></div>'
+}
+function bill(o){
+ const m=finance(o)
+ return section('商品租金 · 原租期',kv('商品租金',cash(products[o.idx][3])+'/天 × '+o.days+' 天 = '+cash(o.amount))+coupons(m)+kv(m.closed?'原应付租金':'优惠后应付租金','<b class="money">'+cash(m.due)+'</b>')+kv('累计已付租金',cash(m.received))+kv('待支付租金','<b>'+cash(m.remaining)+'</b>')+(m.closed?info('原租金支付计划已关闭，未支付部分无需再付。'):'')+btn('settle','商家结算明细 ›','text'))+
+ (m.returned||m.hold?section('租金退款',kv(m.hold?'退款中':'已退款',cash(m.hold||m.returned))+kv('退款原因',esc(refundReason(o)))+kv('用户净实付',cash(m.retained))+info('累计已付包含已退款金额。退款到账后从净实付中扣减。')):'')+
+ section('租金支付计划',kv('累计已付期数',m.progress)+'<progress class="payBar" aria-label="租金支付进度" value="'+m.received+'" max="'+m.due+'"></progress>'+(m.remaining?kv(m.first?'首期待付':'下一期待付',cash(m.first||m.plan.find(x=>!x.paid).amount)):'')+billRows(o,m))+
+ section('其他款项 · 不计入原租金',otherRows(o))+
+ section('押金与配送',kv('押金',cash(o.deposit)+' · '+(o.s>=7?'已解冻':'已冻结'))+kv('寄出运费','¥0.00')+kv('到期残值',cash((400000*o.qty)-o.amount)))
+}
+function after(o){
+ const complaints=section('投诉记录'+(o.complaint?.open?(o.complaint.accepted?' · 处理中':' · 待受理'):o.complaint?' · 已处理':''),o.complaint?track(o.events.filter(e=>e.title.includes('投诉')))+(ops&&o.complaint.open?btn('resolveComplaint','处理投诉','text'):''):'暂无投诉')
+ return complaints+(o.af<0?section('售后记录','暂无售后申请'+([3,4].includes(o.s)?'　'+btn('applyAf','登记用户售后','text'):'')):section('退货退款 · '+afStatus(o),kv('售后单号','AS'+o.id.slice(1))+kv('申请原因',esc(o.reason))+kv('退款金额',cash(o.af===6?0:collected(o)))+kv('退款方式','原支付渠道')+kv('退回物流',o.back.length?esc(o.back.findLast(e=>e.no).no):'暂无')+btn('logistics','查看物流 ›','text'))+section('处理进度',track(o.events.filter(e=>/售后|退款|退回|检查|验收|同意退货|商家签收/.test(e.title)))))
+}
+function available(o){
+ const a=[['note','订单备注'],['buyer','用户视角']]
+ if(o.complaint?.open&&ops)a.push(['resolveComplaint','处理投诉'])
+ if(o.s===0&&ops)a.push(['reject','审核拒绝'])
+ if(editable(o))a.push(['editAddress','修改地址'],['editTerm','修改起租日'])
+ if(o.cancel)return a
+ if(o.s===1)a.push(['refuse','拒绝接单'])
+ if(ops&&o.s<=1)a.push(['assign','人工转单'])
+ if(o.s<3&&!o.cancel)a.push(['cancel',ops?'取消订单':'申请取消'])
+ if(o.s<3&&!o.ca)a.push(['verify','跟进验证'])
+ if(o.s===2&&!o.urge)a.push(['urge','模拟用户催发货'])
+ if(o.exchange.length&&!o.exDone)a.push(['exchangeDone','确认换货签收'])
+ if([3,4].includes(o.s)&&!activeAf(o)&&o.af<0)a.push(['applyAf','登记用户售后'])
+ if([3,4].includes(o.s)&&!activeAf(o)&&(!o.exchange.length||o.exDone))a.push(['replace','换货补发'])
+
+ if(activeAf(o))a.push(['af','查看售后'])
+ if(o.s===4&&!activeAf(o)&&!o.issue)a.push(['renew','登记续租'])
+ return a.filter(x=>x[0]!==primary(o)[0])
+}
+function openOrder(o,n=0){
+ current=o;detail=n
+ const [action,t]=primary(o)
+ drawer.innerHTML=head('订单详情',o.id+'　'+btn('copy','复制','text'))+'<div class="tabs subnav">'+[...detailTabs,'用户资料','结算试算',...(ops?['平台风控']:[])].map((t,i)=>btn('detail',t,i===n?'active':'',i)).join('')+'</div><div class="content">'+[overview,shipping,bill,after,x=>section('订单流转记录',track(x.events)),customerPanel,settlement,...(ops?[reviewPanel]:[])][n](o)+'</div><div class="foot actions">'+btn('all','更多操作','btn')+btn('note','备注','btn')+btn(action,t,'btn primary')+'</div>'
+ show(drawer)
+ const bar=$('#drawer .subnav'),selected=bar.querySelector('.active')
+ bar.scrollLeft=selected.offsetLeft-bar.clientWidth/2+selected.offsetWidth/2
+}
+const fields=(k,t,ph='',req=true)=>field(t,input(k,'text','','maxlength="80" placeholder="'+ph+'" '+(req?'required':''))),memo=(t='处理说明',req=true)=>field(t,'<textarea name="note" maxlength="250" '+(req?'required':'')+'></textarea>'),quantity=(max,v=max,k='qty',label='数量')=>field(label,input(k,'number',v,'required min="1" max="'+max+'"')),way=()=>field('物流公司',select('co','',['顺丰速运','京东物流','中通快递','圆通速递','德邦快递','其他快递']))+fields('no','物流单号','请输入运单号')
+let submit
+function form(title,html,ok,fn){
+ submit=fn
+ edit.innerHTML=head(title,current?.id||'')+'<form id="actionForm">'+html+'<div class="fieldError" role="alert"></div></form>'+(ok?'<div class="foot actions">'+btn('close','返回','btn')+'<button form="actionForm" class="btn primary">'+ok+'</button></div>':'')
+ show(edit)
+ $('#actionForm').onsubmit=e=>{e.preventDefault();const x=Object.fromEntries(new FormData(e.target));for(const k in x)x[k]=x[k].trim()
+ if([...e.target.querySelectorAll('[required]')].some(el=>!el.value.trim()))return $('.fieldError').textContent='请填写必填信息'
+ if(x.no&&!/^[a-zA-Z0-9-]{6,32}$/.test(x.no))return $('.fieldError').textContent='请填写 6 至 32 位有效物流单号'
+ if(x.no&&data.some(o=>[o.out,o.back,o.exchange].some(a=>a.some(e=>e.no===x.no))))return $('.fieldError').textContent='该运单已登记，请核对'
+ if(submit)submit(x)}
+}
+function canRemoveNote(note){
+ return note && note.title===(ops?'运营备注':'商家备注')
+}
+function noteEntries(o,limit=Infinity){
+ const entries=o.events.filter(e=>e.title!=='添加备注').map(e=>({e}))
+ o.notes.forEach((e,index)=>entries.push({e,index}))
+ return entries.reverse().sort((a,b)=>b.e.time-a.e.time).slice(0,limit).map(({e,index})=>{
+  const manual=index!==undefined
+  const actor=e.actor||(e.title==='运营备注'?'平台运营':'商家')
+  const author=actor==='商家'?'【商家】'+(e.shop||shops[o.shop]):actor==='用户'?'【用户】'+o.tel.replace(/^(...).{4}/,'$1****'):'【'+esc(actor)+'】'
+  const text=manual?e.note:[e.title,e.note].filter(Boolean).join(' · ')
+  return '<div class="noteEntry">'+pill(manual?'人工备注':'操作记录',manual?'manual':'operation')+'<b>'+esc(text)+'</b><small>'+author+'　|　'+eventTime(e.time)+'</small>'+(manual&&canRemoveNote(e)&&limit===Infinity?btn('removeNote','删除','',index):'')+'</div>'
+ }).join('')||'暂无记录'
+}
+function showNotes(o){
+ edit.innerHTML=head('订单备注',o.id)+'<div class="noteFeed">'+noteEntries(o)+'</div><div class="foot actions">'+btn('addNote','添加备注','btn primary')+btn('close','关闭','btn')+'</div>'
+ show(edit)
+}
+function act(k,o,id){
+ current=o
+ const done=(title,note='',actor=ops?'平台运营':'商家')=>{
+ o.events.push({time:now(),title,note,actor});edit.close();save();draw()
+ if(drawer.open){if(!ops&&o.shop)drawer.close();else openOrder(o,detail)}toast(title)
+ }
+ const ask=(t,h,fn,ok='确认')=>form(t,h,ok,fn)
+ const push=(list,x,label)=>list.push({...x,at:now(),label})
+ const destination={overview:0,logistics:1,bill:2,af:3,history:4,customer:5,settle:6,...(ops?{riskReport:7}:{})}
+ if(k in destination){edit.close();return openOrder(o,destination[k])}
+ if(k==='detail')return openOrder(o,+id)
+ if(k==='copy'||k==='trackCopy')return navigator.clipboard.writeText(k==='copy'?o.id:[o.out,o.back,o.exchange][id].findLast(x=>x.no).no).then(()=>toast('已复制')).catch(()=>toast('请选中编号复制'))
+
+ if(k==='buyer'){
+ const history=o.events.filter(e=>!['添加备注','删除备注'].includes(e.title)&&/提交订单|催发货|租金支付成功|已取消订单|申请取消|取消订单|取消申请|同意取消|自动取消|退款|投诉|验收|寄回|归还|售后|商家签收|商家接单|商家发货|协助修改|用户签收|退货|退回|收货检查/.test(e.title)).map(e=>['商家发货','商家接单','验收通过，订单完结'].includes(e.title)?{...e,note:''}:e)
+ const state=o.cancel?'取消申请处理中':o.s===8?'已取消':o.pendingRefund?'退款中':o.af>=0&&o.af!==6?afStatus(o):o.s<3?'待发货':stage(o)
+ const actions=(o.s===2&&!o.urge&&!o.cancel?btn('urge','催发货','btn'):'')+(o.s<3&&!o.cancel?btn('buyerCancel','申请取消','btn'): '')+([3,4].includes(o.s)&&o.af<0?btn('applyAf','申请售后','btn'):'')+(o.s===4&&!activeAf(o)?btn('buyerReturn','归还商品','btn'):'')+(o.af===1?btn('buyerBack','退回商品','btn'):'')+(!o.complaint?.open?btn('complain','发起投诉','btn'):'')
+ return form('用户视角 · '+state,(o.cancel||o.cancelReason?info('取消原因 · '+esc(o.cancel||o.cancelReason)+(o.s===8?'<br>'+refundText(o):'')):'')+goods(o)+kv('租期',date(o.start)+' 至 '+date(end(o)))+kv('应付租金',cash(net(o)))+kv('收货信息',esc(o.who+' '+addressOf(o)))+(o.complaint?kv('投诉状态',o.complaint.open?(o.complaint.accepted?'处理中':'待受理'):'已处理'):'')+'<div class="actions" style="flex-wrap:wrap">'+actions+'</div>'+(history.some(e=>/取消|退款|投诉|售后|退货|退回/.test(e.title))?section('处理记录',track(history.filter(e=>e.title!=='提交订单'))):''))
+}
+if((k==='buyerReturn'&&o.s===4&&!activeAf(o))||(k==='buyerBack'&&o.af===1))return ask('填写寄回物流',way(),x=>{
+ const af=k==='buyerBack'
+ if(af)o.af=2
+ else o.s=5
+ push(o.back,x,'用户寄回 · 已揽收')
+ done(af?'售后退回':'提交归还物流',x.co+' '+x.no,'用户')
+ act('buyer',o)
+},'确认寄回')
+if(k==='buyerCancel'&&o.s<3&&!o.cancel)return ask('申请取消订单',memo('取消原因'),x=>{o.cancel=x.note;done('申请取消订单',x.note,'用户');act('buyer',o)},'提交申请')
+if(k==='complain'&&!o.complaint?.open)return ask('发起投诉',memo('投诉原因与诉求'),x=>{o.complaint={open:true,reason:x.note};done('提交投诉',x.note,'用户');act('buyer',o)},'提交投诉')
+if(k==='resolveComplaint'&&ops&&o.complaint?.open&&!o.complaint.accepted)return ask('受理投诉',info(esc(o.complaint.reason)),()=>{o.complaint.accepted=true;done('已受理投诉',o.complaint.reason)},'确认受理')
+if(k==='resolveComplaint'&&ops&&o.complaint?.open)return ask('处理投诉',info(esc(o.complaint.reason))+memo('告知用户的处理结果'),x=>{o.complaint.open=false;done('投诉处理完成',x.note)})
+if(k==='refundDone'&&ops&&o.pendingRefund)return ask('确认退款结果',info('模拟原支付渠道已退回 '+cash(o.pendingRefund)),()=>{
+ o.refund=o.pendingRefund;o.pendingRefund=0
+ if(o.af===4){o.af=5;o.s=7;o.issue=''}
+ done('退款完成',cash(o.refund)+' 已原路退回','系统')
+})
+
+ if(k==='editTerm'||k==='editAddress'){
+ if(!editable(o))return toast('仅商家可在发货前协助修改，取消处理中不可修改')
+ const currentDate=date(o.start)
+ const entry=(t,name,v,type='text',extra='')=>field(t,input(name,type,v,'required '+extra))
+ if(k==='editAddress')return ask('修改地址',entry('收件人','who',o.who,'text','maxlength="30"')+entry('手机号码','tel',o.tel,'tel','pattern="1[0-9]{10}" maxlength="11"')+entry('完整收货地址','address',addressOf(o),'text','maxlength="150"'),x=>{
+  if(!editable(o))return toast('订单状态已变化，请刷新后重试')
+  if(x.who===o.who&&x.tel===o.tel&&x.address===addressOf(o))return $('.fieldError').textContent='请先修改收货信息'
+  const note='收货信息由 '+o.who+' '+o.tel+' '+addressOf(o)+' 改为 '+x.who+' '+x.tel+' '+x.address
+  Object.assign(o,{who:x.who,tel:x.tel,address:x.address})
+  done('商家协助修改地址',note)
+ },'保存地址')
+ ask('修改起租日',kv('原起租日',currentDate)+entry('新起租日','start',currentDate,'date','min="'+date(now())+'"')+'<div id="preview" aria-live="polite"></div>',x=>{
+  if(!editable(o))return toast('订单状态已变化，请刷新后重试')
+  const start=+new Date(x.start+'T00:00:00')
+  if(x.start===currentDate)return $('.fieldError').textContent='请先选择新的起租日'
+  if(!Number.isFinite(start)||x.start<date(now()))return $('.fieldError').textContent='起租日不能早于今天'
+  o.start=start
+  done('商家协助修改起租日','起租日由 '+currentDate+' 改为 '+x.start+'，租期 '+o.days+' 天不变')
+ },'确认修改')
+ const formEl=$('#actionForm')
+ formEl.oninput=()=>{
+  const start=+new Date(formEl.elements.start.value+'T00:00:00')
+  const preview={...o,start}
+  $('#preview').innerHTML=formEl.elements.start.validity.valid?kv('到期日',date(end(preview)))+kv('归还日',date(end(preview)+D)+' 12:00 前')+info('租期 '+o.days+' 天、应付租金 '+cash(net(o))+' 不变，账期随起租日调整。')+billRows(preview):''
+ }
+ formEl.oninput();return
+}
+
+ if(k==='note')return showNotes(o)
+ if(k==='addNote'||k==='removeNote'){
+ const adding=k==='addNote'
+ const note=o.notes[id]
+ if(!adding&&!canRemoveNote(note))return
+ ask(adding?'添加备注':'确认删除这条备注？',adding?memo('人工备注'):info(esc(note.note)),x=>{
+  if(adding)o.notes.push({title:ops?'运营备注':'商家备注',time:now(),note:x.note,shop:shops[o.shop]})
+  else o.notes.splice(Number(id),1)
+  done(adding?'添加备注':'删除备注')
+  showNotes(o)
+ },adding?'保存备注':'确认删除')
+ $('#edit .foot [data-act=close]').dataset.act='note'
+ if(adding)$('#edit textarea').focus()
+ return
+ }
+ if(k==='approve'||k==='assign')return ask(k==='approve'?'审核订单':'人工转单',goods(o)+(ops&&k==='approve'?info('平台风控 · '+screening(o).stage+'。'+screening(o).reason):'')+kv('用户',esc(o.who+' · '+addressOf(o)))+kv('全租期租金',cash(net(o)))+kv('冻结押金',cash(o.deposit))+kv('发货截止',stamp(o.due))+info('CA '+(o.ca?'已验证':'未完成，允许审核和接单，发货前需补齐')+' · 身份证照片选填')+field('接单商家',select('shop','',k==='assign'?shops.filter(t=>t!==shops[o.shop]):shops,shops[o.shop]))+memo('审核或派单备注（选填）',false),x=>{
+ const oldShop=shops[o.shop]
+ if(k==='assign'&&x.shop===oldShop)return $('#edit .fieldError').textContent='请选择其他接单商家'
+ if(k==='assign'||x.shop!==oldShop||o.issue==='待重新派单')o.dispatch='人工转单'
+ o.shop=shops.indexOf(x.shop);if(k==='approve'){o.s=1;o.issue=''};done(k==='approve'?'审核通过，已派单':o.s?'人工转单':'人工转单，仍待审核',o.dispatch+' · '+(oldShop!==x.shop?oldShop+' → ':'')+x.shop+' '+x.note)},k==='approve'?'通过并派单':'确认分配')
+ if(k==='accept')return ask('确认接单',goods(o)+info('发货截止 '+stamp(o.due)+(o.ca?'':'。CA 未完成，请联系用户验证后再发货。'),!o.ca),()=>{o.s=2;done('商家接单')})
+ if(k==='refuse')return ask('拒绝接单',memo('拒单原因'),x=>{o.s=0;o.issue='待重新派单';done('商家拒单，退回运营',x.note)})
+ if(k==='verify')return ask('跟进身份验证',info('请联系 '+esc(o.who)+' '+o.tel+' 在小程序完成身份验证。若无法完成，请提交取消申请。')+field('跟进结果',select('result','',['已联系，等待用户验证','模拟用户完成 CA 验证','无法验证，申请取消']))+memo('跟进说明（选填）',false),x=>{if(x.result.startsWith('模拟'))o.ca=true;if(x.result.startsWith('无法'))o.cancel=x.note||'无法完成身份验证';done(x.result,x.note)})
+ if(k==='cancelReview'||k==='reject'||k==='cancel'){
+ const review=k==='cancelReview',apply=!ops&&k==='cancel'
+ return ask(review?'处理取消申请':apply?'申请取消':k==='reject'?'审核拒绝':'取消订单',(review?info(esc(o.cancel))+field('处理结果',select('result','',['同意取消','驳回申请'])):'')+info(apply?'提交运营审批，处理期间暂停发货。':'如同意取消，将解除押金冻结。已收租金 '+cash(collected(o))+'。')+memo('处理原因'),x=>{
+  if(o.s>=3)return toast('当前订单无法取消')
+  if(apply){o.cancel=x.note;return done('商家申请取消',x.note)}
+  const reason=o.cancel||x.note
+  o.cancel=''
+  if(x.result==='驳回申请')return done('驳回取消申请',x.note)
+  o.reviewDenied=k==='reject';o.pendingRefund=collected(o);o.s=8;o.issue='';o.cancelReason=reason
+  done(o.pendingRefund?'同意取消并批准退款':review?'同意取消':'平台取消订单',x.note+' · '+refundText(o))
+ })
+ }
+ if(k==='urge'){o.urge=true;return done('用户催发货','','用户')}
+ if(k==='exchangeDone')return ask('换货设备签收',info('确认用户已收到补发设备，原订单租期保持不变。'),()=>{o.exDone=true;push(o.exchange,{},'收件人已签收');done('换货已签收')})
+ if(k==='ship'||k==='replace'){
+ if(o.cancel||!o.ca||k==='ship'&&(o.s!==2||o.issue))return toast('请先完成身份验证、接单及取消申请处理')
+ return ask(k==='ship'?'商家发货':'换货补发',goods(o)+info(esc(o.who)+'　'+o.tel+'<br>'+esc(addressOf(o)))+way()+fields('sn','设备编号 / SN','请输入设备编号')+memo('发货备注（选填）',false),x=>{if(k==='ship')o.s=3;else o.exDone=false;push(k==='ship'?o.out:o.exchange,x,'已揽收');done(k==='ship'?'商家发货':'换货补发',x.co+' '+x.no+' '+x.note)},'确认发货')
+ }
+ if(k==='trace')return ask('更新物流',info('模拟物流回传，仅补充运输轨迹。签收请在订单操作中确认。')+fields('label','物流进度','例如 杭州转运中心派送中'),x=>{push([o.out,o.back,o.exchange][id],{},x.label);done('物流更新',x.label,'物流')})
+ if(k==='receive')return ask('确认用户签收',info('模拟物流签收。提前签收保持原租期，延误按实际签收次日起租。'),()=>{push(o.out,{},'收件人已签收');o.start=Math.max(o.start,new Date().setHours(0,0,0,0)+D);o.s=4;done('用户签收，进入租用中',date(o.start)+' 起租','物流')})
+ if(k==='return'||k==='sendBack')return ask('登记寄回物流',way()+memo('备注（选填）',false),x=>{if(k==='sendBack')o.af=2;else o.s=5;push(o.back,x,'用户寄回 · 已揽收');done(k==='return'?'登记归还':'售后退回',x.co+' '+x.no+' '+x.note)})
+ if(k==='arrive')return ask('确认商家签收',info('确认收到退回包裹后，进入收货检查。'),()=>{push(o.back,{},'商家已签收');if(o.af===2)o.af=3;else o.s=6;done('商家签收')})
+ if(k==='inspect'||k==='inspectAf'){if(o.exchange.length&&!o.exDone)return toast('请先在更多操作中确认换货签收');return ask('确认收货与验收',info('请核对设备编号、配件及商品状态。')+field('验收结果',select('result','',['验收通过','存在异常']))+memo('异常原因或验收备注',false),x=>{
+ if(x.result==='存在异常'&&!x.note)return $('.fieldError').textContent='请说明验收异常'
+
+ if(x.result==='存在异常'){o.inspectionIssue=x.note;return done('验收异常',x.note)}
+ if(last(o.back)?.label!=='商家已签收')push(o.back,{},'商家已签收');o.ret=1
+ if(k==='inspectAf')o.af=4
+ else o.s=7
+ done(k==='inspectAf'?'验收通过，待退款':'验收通过，订单完结',x.note)
+ },'确认验收')}
+ if(k==='resolve'&&['代扣失败','租金逾期'].includes(o.issue)&&!o.inspectionIssue)return ask('跟进租金账单',info('当前状态 · '+o.issue+'。登记联系记录不会清除异常，需收到代扣成功结果。',true)+field('跟进结果',select('result','',['已联系用户，等待扣款','模拟代扣成功']))+memo('处理备注'),x=>{if(x.result==='模拟代扣成功'){o.issue='';o.recovered=true}done(x.result,x.note)})
+ if(k==='resolve')return ask('处理异常',info(esc(o.inspectionIssue||o.issue),true)+memo('处理结果'),x=>{const title=o.inspectionIssue?'验收异常':o.issue;if(o.inspectionIssue)o.inspectionIssue='';else o.issue='';done('异常已处理 · '+title,x.note)})
+ if(k==='renew'){
+ const month=o.days>30,base=end(o)+D
+ const days=n=>{if(!month)return n;const d=new Date(base),day=d.getDate();d.setDate(1);d.setMonth(d.getMonth()+n);d.setDate(Math.min(day,new Date(d.getFullYear(),d.getMonth()+1,0).getDate()));return Math.round((+d-base)/D)}
+ const amount=n=>days(n)*products[o.idx][3]
+ ask('登记续租',info('续租费用独立记账。')+quantity(month?12:365,1,'qty',month?'续租月数':'续租天数')+'<div id="preview"></div>',x=>{const n=+x.qty;o.extra=(o.extra||0)+amount(n);o.extend=(o.extend||0)+days(n);done('续租已登记',x.qty+(month?' 个月':' 天')+'，累计续租 '+cash(o.extra))})
+ const q=$('#edit input');q.oninput=()=>$('#preview').innerHTML=q.checkValidity()?kv('新到期日',date(base+(days(+q.value)-1)*D))+kv('新增租金',cash(amount(+q.value))):'';q.oninput();return
+ }
+ if(k==='applyAf'&&o.issue)return toast('请先处理当前订单异常')
+ if(k==='applyAf')return ask('登记用户售后',info('退货退款 · 申请后暂停原订单履约操作。')+memo('用户申请原因'),x=>{o.af=0;o.reason=x.note;done('用户发起售后',x.note,'用户')})
+ if(k==='handleAf')return ask('处理售后申请',info(esc(o.reason))+field('审核结果',select('result','',['同意退货','驳回售后']))+memo('告知用户的处理说明'),x=>{o.af=x.result==='同意退货'?1:6;done(x.result,x.note)})
+ if(k==='refund'&&ops&&o.af===4&&!o.pendingRefund)return ask('批准退款',info('已代扣 '+cash(collected(o))+'，按已扣金额原路退回。未扣账单将关闭，押金将解冻。',true)+memo('退款备注'),x=>{o.pendingRefund=collected(o);if(!o.pendingRefund){o.s=7;o.af=5;o.issue='';return done('售后完结','未收款，无需退款 · '+x.note)}done('平台同意退款',cash(o.pendingRefund)+' '+x.note)},'确认批准')
+}
+function reset(){tab='全部';f={};page=1;more=true;controls();draw()}
+function csv(){
+ const list=filtered()
+ if(!list.length)return toast('没有可导出的结果')
+ const extraColumns=['用户编号','承租人','用户下单数','在途','履约完成','订单资料待补（选填）','订单分组','商品租金','优惠合计','店铺券','平台券','待支付租金','首期待付','已付期数','退款原因','违约类型','违约金','违约金已付','续租金','续租金已付','购买金','购买金已付','累计支付租金','已退款','净实付','退款中','当前结算基数','平台服务费（试算）','支付宝服务费（平台承担）','商家预计可得',...(ops?['平台风控结果','审核环节']:[])]
+ const extraValues=o=>{
+  const u=tenant(o),h=historyOf(o),m=finance(o),c=m.current
+  return [u.uid,u.name,h.total,h.active,h.completed,materials(o).label,groupOf(o),...[o.amount,o.off,m.shopCoupon,m.platformCoupon,m.remaining,m.first].map(cash),m.progress,refundReason(o),o.penaltyType||"",...otherFees(o).flatMap(x=>[cash(x.amount),cash(x.paid)]),...[m.received,m.returned,m.retained,m.hold,c.base,c.fee].map(cash),m.alipay?cash(c.payFee):'不适用',cash(c.merchant),...(ops?[screening(o).result,screening(o).stage]:[])]
+ }
+ const rows=view===3?[['时间','订单号','处理人','处理内容','备注'],...list.map(e=>[eventTime(e.time),e.o.id,e.actor,e.title,e.note])]:[['订单号','下单时间','渠道','广告来源','派单方式','店铺','商品','规格','数量','应付租金','收件人','收货地址','状态','标记','CA','发货截止','起租','到期','发货单号','寄回单号','售后状态',...extraColumns],...list.map(o=>[o.id,stamp(o.created),o.ch,o.adSource,o.dispatch,shops[o.shop],...products[o.idx].slice(1,3),o.qty,cash(net(o)),o.who,addressOf(o),stage(o),marks(o).join(' / '),o.ca?'已验证':'未验证',stamp(o.due),date(o.start),date(end(o)),o.out[0]?.no,o.back.filter(x=>x.no).map(x=>x.no).join('/'),afStatus(o),...extraValues(o)])]
+ const a=document.createElement('a');a.download=views[view]+date(now())+'.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
+}
+$('#filters').onsubmit=e=>{e.preventDefault();const x=Object.fromEntries(new FormData(e.target));if(x.from&&x.to&&x.from>x.to)return toast('起始日期不能晚于结束日期');f={...x,ch:f.ch,adSource:f.adSource,dispatch:f.dispatch,sort:f.sort,urged:f.urged};page=1;draw()}
+let groupEditor=null
+function endGroup(restore=false){
+ if(!groupEditor)return
+ const {box,anchor}=groupEditor
+ groupEditor=null
+ box.remove()
+ anchor.hidden=false
+ if(restore)anchor.focus({preventScroll:true})
+}
+function editGroup(anchor,o){
+ endGroup()
+ const box=document.createElement('span')
+ groupEditor={anchor,box}
+ box.className='groupEditor'
+ box.innerHTML='订单分组'+select('orderGroup','',groups,groupOf(o))
+ const field=box.querySelector('select')
+ field.setAttribute('aria-label','选择订单分组')
+ anchor.hidden=true
+ anchor.after(box)
+ field.onchange=()=>{
+  const before=groupOf(o)
+  if(before===field.value)return endGroup(true)
+  o.group=field.value
+  o.events.push({time:now(),title:'修改订单分组',note:before+' → '+o.group,actor:ops?'平台运营':'商家'})
+  save()
+  endGroup(true)
+  const label=document.querySelector('.groupBtn[data-id="'+o.i+'"]')
+  if(label)label.textContent='订单分组 · '+o.group+' ﹀'
+  if(f.group||view===3)draw()
+  if(drawer.open)openOrder(o,detail)
+  toast(o.group==='未分组'?'已移出分组':'分组已保存')
+ }
+ field.focus({preventScroll:true})
+ if(field.showPicker&&navigator.userActivation?.isActive)field.showPicker()
+}
+let menuAnchor=null
+const orderMenu=document.createElement('div')
+orderMenu.className='orderMenu'
+orderMenu.id='orderMenu'
+orderMenu.setAttribute('role','menu')
+orderMenu.setAttribute('aria-label','订单操作')
+function closeMenu(restore=false){
+ if(!menuAnchor)return
+ const origin=menuAnchor
+ menuAnchor=null
+ orderMenu.remove()
+ origin.setAttribute('aria-expanded','false')
+ if(restore)origin.focus({preventScroll:true})
+}
+function toggleActions(anchor,o){
+ const wasOpen=menuAnchor===anchor
+ closeMenu()
+ if(wasOpen)return
+ menuAnchor=anchor
+ const choices=[primary(o),...available(o),['group','订单分组'],['logistics','物流跟踪'],['bill','款项明细'],['history','流转记录']]
+ orderMenu.innerHTML=[...new Map(choices)].map(([a,t])=>btn(a,t,'',o.i)).join('')
+ for(const el of orderMenu.children)el.setAttribute('role','menuitem')
+ anchor.setAttribute('aria-expanded','true')
+ anchor.setAttribute('aria-controls',orderMenu.id)
+ ;(anchor.closest('dialog')||document.body).append(orderMenu)
+ const rect=anchor.getBoundingClientRect()
+ const below=innerHeight-rect.bottom-14,above=rect.top-14
+ const up=below<Math.min(orderMenu.scrollHeight+2,360)&&above>below
+ orderMenu.style.maxHeight=Math.min(360,up?above:below)+'px'
+ orderMenu.style.left=Math.max(8,Math.min(innerWidth-8,rect.right)-orderMenu.offsetWidth)+'px'
+ orderMenu.style.top=(up?rect.top-orderMenu.offsetHeight-5:rect.bottom+5)+'px'
+ orderMenu.scrollTop=0
+ orderMenu.firstElementChild.focus({preventScroll:true})
+}
+document.addEventListener('keydown',e=>{
+ if(groupEditor&&e.key==='Escape'){e.preventDefault();endGroup(true);return}
+ if(!menuAnchor)return
+ if(e.key==='Escape'){e.preventDefault();closeMenu(true);return}
+ if(e.key==='Tab'){closeMenu(true);return}
+ if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return
+ e.preventDefault()
+ const items=[...orderMenu.children],i=items.indexOf(document.activeElement)
+ items[e.key==='Home'?0:e.key==='End'?items.length-1:(i+(e.key==='ArrowDown'?1:-1)+items.length)%items.length].focus()
+})
+window.addEventListener('resize',()=>closeMenu())
+document.addEventListener('scroll',e=>{if(e.target!==orderMenu)closeMenu()},true)
+drawer.addEventListener('close',()=>{closeMenu();endGroup()})
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]')
+ if(groupEditor&&!groupEditor.box.contains(e.target))endGroup()
+ if(b?.dataset.act==='group'){
+  const o=find(b.dataset.id)
+  const anchor=drawer.open?drawer.querySelector('.foot [data-act=all]'):document.querySelector('.groupBtn[data-id="'+o.i+'"]')
+  closeMenu()
+  return editGroup(anchor,o)
+ }
+ if(b?.dataset.act==='all')return toggleActions(b,b.closest('dialog')?current:find(b.dataset.id))
+ closeMenu()
+ if(!b)return
+ const {act:k,id}=b.dataset
+ switch(k){
+ case 'close':return b.closest('dialog').close()
+ case 'role':ops=!!+id;return reset()
+ case 'nav':view=+id;return reset()
+ case 'tab':tab=id;page=1;return draw()
+ case 'quickTag':
+  if(!id)Object.keys(quickGroups).forEach(k=>delete f[k])
+  else if(f[id]===b.value)delete f[id]
+  else f[id]=b.value
+  page=1;return draw()
+ case 'clear':return reset()
+ case 'tag':delete f[id];page=1;controls();return draw()
+ case 'calendar':{
+ const {from,to}=$('#filters').elements
+ const el=from.value&&!to.value?to:from
+ el.focus()
+ if(el.showPicker)el.showPicker()
+ else el.click()
+ return
+ }
+ case 'more':more=!more;return toggleFilters()
+ case 'export':return csv()
+ case 'reset':current=null;return form('重置演示数据','将清除本页面的模拟操作和备注，恢复初始订单。','确认重置',()=>{data=seed();save();edit.close();reset()})
+ }
+ act(k,b.closest('dialog')?current:find(id),id)
+})
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&edit.open&&!$('#actionForm'))edit.close()})
+window.addEventListener('storage',e=>{if(e.key===key&&e.newValue){data=JSON.parse(e.newValue);edit.close();drawer.close();draw();toast('订单已更新，请核对最新状态')}})
+reset();setInterval(()=>{if(!drawer.open&&!edit.open&&!menuAnchor&&!groupEditor)draw()},60000)
+</script></body></html>
