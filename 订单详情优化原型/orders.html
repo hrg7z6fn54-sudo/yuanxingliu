@@ -210,10 +210,112 @@ body{background:#fff}
 #list .rentBox .total span:last-child{color:#dd3429}
 @media(min-width:1181px){#list .data>div:not(:first-child):not(.rentBox),#list .rentBox>div{border-left:1px solid #e4e9f4;padding-left:10px}#list .grid{column-gap:12px}}
 @media(max-width:700px){#filters,#quickFilters{padding:10px}.quickRow{display:block}.quickRow strong{display:block;margin-bottom:6px}#quickFilters button{padding:5px 8px;font-size:12px}#quickTags div{border:0;padding:0;margin:0}#quickTags div:first-of-type{display:contents}#tabs,#otherTabs,#quickTags,#quickTags div{gap:5px}.top .links button{padding-inline:5px}.filterActions{justify-content:start}}
+.couponDetail{padding:10px 0;font-size:13px;line-height:1.75}
+.couponDetail+.couponDetail{border-top:1px dashed var(--line)}
+.couponDetail>div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.couponDetail strong{color:#d84628;margin-left:auto}
+.couponDetail p{color:#586864;margin-top:4px}
+.couponDetail p b{color:#17604b}
+#drawer .moneyCells{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(155px,100%),1fr));gap:12px;padding:14px;background:#f4f7f9;border-radius:6px}
+.moneyCells b{display:block;font-size:18px;margin-top:4px}
+.moneyCells>div:last-child b{color:var(--g)}
+.calcNote{color:#576965;font-size:13px;line-height:1.85;margin-top:10px}
+.ledger{overflow:auto;max-height:425px;border:1px solid #e3e9ed;border-radius:5px}
+.ledger table{border-collapse:collapse;font-size:13px;width:100%;white-space:nowrap}
+.ledger td,.ledger th{text-align:right;padding:9px 8px;border-bottom:1px solid #e8edee}
+.ledger th{background:#f4f7fa;position:sticky;top:0;color:#526765;font-weight:550}
+.ledger :is(td,th):nth-child(-n+2){text-align:left}
+.ledger small{display:block;font-size:12px;margin-top:3px}
+.ledger tr:hover{background:#f6fbfa}
+
+#prd{padding:0;border:0;width:100%;height:100%;max-width:none;max-height:none;background:#f3f6f4;color:#263d30;overflow:hidden}
+#prd[open]{display:flex;flex-direction:column}
+.docbar{background:white;display:flex;align-items:center;gap:22px;padding:0 18px;min-height:50px;border-bottom:1px solid #dae7de}
+.docbar a{margin-left:auto;color:#078947;text-decoration:none;white-space:nowrap;font-size:13px}
+.docbar button{font-size:23px;color:#687e70}
+.docview{overflow:auto;scrollbar-gutter:stable;flex:1}
+.docwrap{max-width:1100px;margin:auto;padding:32px 20px 80px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:24px;align-items:start}
+.docmenu,.paper{background:white;border:1px solid #dce8df;border-radius:12px;padding:18px}
+.docmenu{position:sticky;top:16px;max-height:80vh;overflow:auto}
+.docmenu button{border:1px solid #d8e6dd;border-radius:5px;width:28px;height:35px;font-size:20px}
+.docmenu a{display:block;color:#395344;text-decoration:none;font-size:13px;padding:7px 4px;border-radius:5px}
+.docmenu a:hover,.docmenu a.active{background:#edf8f1;color:#008749}
+.doclinks{margin-top:10px}.folded{grid-template-columns:48px minmax(0,1fr)}.folded .docmenu{padding:9px}.folded .doclinks,.folded .docmenu b{display:none}
+.paper{padding:40px clamp(20px,5vw,48px);line-height:1.85}
+.paper>strong,.paper h2 span{color:#099d51}.paper h2{margin:34px 0 14px;border-bottom:1px solid #e0ebe3;padding-bottom:10px;font-size:20px;gap:12px;scroll-margin-top:20px}
+.paper h2:first-of-type{font-size:26px;margin:5px 0;border:0;padding:0;line-height:1.5}
+.paper p{margin:1px 0 14px}.paper .intro{background:#f1f7f3;border-radius:8px;padding:16px 18px;margin-top:14px}.scope{color:#627b6b;font-size:13px}
+body:has(#prd[open]){overflow:hidden}
+#prd{position:fixed;inset:0 0 0 auto;margin:0;width:min(var(--drawer, min(900px,74vw)),100vw);height:100dvh;container-type:inline-size;box-shadow:-10px 0 42px #102a2126}
+#prd::backdrop{background:rgb(20 35 30 / 32%);transition:background .2s}
+#prd.closing::backdrop{background:transparent}
+#prd.standalone{width:100vw}
+.grip{position:absolute;left:0;top:0;height:100%;width:12px;cursor:ew-resize;touch-action:none;z-index:2}
+.grip:after{content:"";position:absolute;left:4px;top:calc(50% - 24px);height:48px;width:4px;border-radius:6px;background:#c3d3ca}
+.grip:hover:after{background:#129656}
+.standalone .grip,.standalone .docbar a{display:none}
+.standalone .docbar button{margin-left:auto}
+.docbar button{width:32px;height:36px;flex:none}
+@container (max-width:790px){
+.docwrap{grid-template-columns:196px minmax(0,1fr);padding:18px 15px;gap:14px}
+.docwrap.folded{grid-template-columns:48px minmax(0,1fr)}
+.docmenu{padding:12px}.paper{padding:24px}
+}
+@container (max-width:665px){
+.docwrap,.docwrap.folded{display:block;padding:14px}.docmenu{position:static;margin-bottom:12px;padding:12px}.folded .docmenu b{display:block}.paper{padding:18px}.paper h2:first-of-type{font-size:21px}.docbar{gap:8px;padding:0 10px 0 16px}.docbar b{font-size:12px}.docbar a{font-size:12px}
+}
+@media(max-width:740px){#prd:not(.standalone){width:96vw}.grip{display:none}.docview{scrollbar-gutter:auto}}
+
+#prd .docmenu>div:first-child{display:flex;align-items:center;justify-content:space-between}
+#prd .paper h2{display:flex;align-items:baseline}
+#prd .paper{min-width:0;font-size:14px}
+#prd .docmenu{min-width:0}
+#prd .docbar button,#prd .docmenu button{padding:0;background:white}
+#prd .docwrap{gap:16px;padding:18px 14px}
+#prd .docwrap:not(.folded){grid-template-columns:190px minmax(0,1fr)}
+#prd .paper{padding:24px}
+@container (max-width:665px){#prd .paper{padding:16px}#prd .docwrap{display:block}}
 </style>
 <body><div class="top"><div class="wrap nav"><a class="brand" href="orders.html"><svg width="32" height="32" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#007958"/><path fill="white" d="M7 25l6-11-2-7 8 4 7-4-1 7 5 10-6 2-4-8-4 9H9l6-8-5 7z"/></svg>雕马闪租</a><div class="links" id="nav"></div><div class="switch" id="roles"></div><a class="back" href="index.html">用户端 ↗</a></div></div>
 <main class="wrap"><div class="between heading"><h1 id="title"></h1><div class="actions" id="tools"></div></div>
 <div class="box"><form id="filters"><strong>精确查询</strong><div id="basic"></div><div id="more"></div><div class="filterActions"><button class="btn primary">搜索订单</button><button type="button" class="btn" data-act="export">批量导出</button><button type="button" class="plain" data-act="more" aria-controls="more"></button><button type="button" class="plain" data-act="clear"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 14 14 3l8 8-10 10H9zM8 9l8 8m-5 4h11"/></svg>清除条件</button></div></form><div id="tags" class="tags"></div><section id="quickFilters" aria-label="快速筛选"><div class="quickRow"><strong id="statusTitle">订单状态</strong><div id="tabs" class="tabs"></div></div><div class="quickRow"><strong>其他状态</strong><div id="otherTabs"></div></div></section><div id="listTools"></div><div id="list"></div><div id="pager"></div></div></main>
+<dialog id="prd" aria-label="订单款项需求文档">
+<div class="grip" title="左右拖动调整文档宽度"></div><div class="docbar"><b>订单款项明细需求文档</b><a href="#requirements" target="_blank" rel="noopener">新窗口打开</a><button aria-label="关闭需求文档">×</button></div>
+<div class="docview"><div class="docwrap">
+<aside class="docmenu"><div class="row"><b>文档目录</b><button aria-label="切换目录" aria-expanded="true">‹</button></div><div class="doclinks"></div></aside>
+<div class="paper">
+<strong>产品需求文档</strong>
+
+<h2>订单款项与逐期结算</h2>
+<div class="scope">商家端与运营端 · 订单列表、款项明细、逐期结算</div>
+<p class="intro">用户扣款成功后，商家可核对本期租金与平台补贴。平台按期计佣，商家到账以实际结算流水为准。支付宝服务费在确认收货后一次收取，提前归还时退回未使用租金对应的服务费。</p>
+<h2>订单列表</h2>
+<p><b>核对订单价格。</b>列表展示原商品租金、已用券类型、承担方和抵扣额。商家实收（费前）仅汇总当前有效收款及对应平台补贴。未收款显示 ¥0.00。</p>
+<p><b>跟进收款。</b>付款进度展示用户应付、净实付、待支付、已付期数和下次扣款。遇到失败，优先显示失败账期的时间和金额。点击「款项明细」查原因，点击「逐期结算」核对佣金及到账。</p>
+<h2>优惠与承担方</h2>
+<p><b>按下单时的优惠记录核算。</b>明细逐张展示券名、使用条件、抵扣方式、实际抵扣和承担方。已下单不可改券。用户应付等于原商品租金减去全部实际抵扣。</p>
+<p><b>商家承担。</b>示例中的店铺数码优惠券只抵首期。平台发放的「首期1元券」也由商家承担，首期用户支付 ¥1，后续各期不变。商家承担部分只减一次。</p>
+<p><b>平台承担。</b>芝麻租赁平台优惠补贴首期。全期满减券和大额折扣券按各期抵扣店铺券后的剩余租金分摊。用户少付的部分由平台补贴，商家租金不减少。</p>
+<h2>逐期扣款</h2>
+<p><b>逐期核对。</b>按期次列出账期、计划扣款时间、应扣租金、扣款结果和失败原因。原型每 30 天一期，末期按剩余天数展示。例如 1 月 1 日起租，首期 1 月 1 日 00:00 开始扣款，第 2 期 1 月 31 日 00:00 开始扣款。</p>
+<p><b>失败与恢复。</b>失败期保留待支付金额，不计实收、佣金及到账，已成功各期保持不变。补扣成功后更新原期次，重复回执只记一次。提前归还完成后，关闭剩余账期，保留原计划金额供核对。</p>
+<h2>佣金与实际结算</h2>
+<p><b>按期计算。</b>当期有效扣款加当期平台补贴得到商家费前实收。按订单约定比例计算平台佣金，逐期四舍五入至分，再汇总。费前实收减佣金得到商家分成。</p>
+<p><b>区分待结算和已到账。</b>扣款成功但无结算回执时显示待结算。已结算展示当期到账金额。各期到账合计与列表商家已结算一致。</p>
+<p><b>双券示例。</b>单期原租金 ¥207.00，商家承担 ¥1.00，平台承担 ¥1.30。用户付清 ¥204.70，商家费前实收 ¥206.00。按平台 8% 计佣 ¥16.48，商家分成 92% 即 ¥189.52。结算前到账为 ¥0.00，结算后为 ¥189.52。</p>
+<h2>支付宝服务费</h2>
+<p><b>一次扣取。</b>芝麻租赁、支付宝小程序订单确认收货前显示待扣提示。确认收货后按总租金 × 1% 收一次，后续各期不重复扣。单独列示扣费、退费和实际支出。其他渠道示例显示不适用。</p>
+<p><b>提前归还。</b>按剩余未使用账期对应的租金之和 × 1% 退费。实际支出等于原扣费减已退服务费。未发生扣费时无退费。退费单独记账，不增加用户租金退款。</p>
+<h2>退款及其他款项</h2>
+<p><b>退款。</b>展示原因、金额和进度。退款处理中暂缓对应结算，到账后冲回对应实收、补贴和佣金。用户净实付等于累计扣款成功金额减已到账退款。取消或全额退租关闭未付账期。</p>
+<p><b>独立核对。</b>违约金注明类型，续租金、购买金分别展示应付、已付、待付。押金、运费和其他款项均不并入原商品租金。</p>
+<h2>待确认事项</h2>
+<p>示例采用商家 92%、平台 8%，支付宝服务费按优惠前原租金计、由平台承担。需确认实际分成比例、计费基数及承担方、扣款时刻、部分月份的退费折算和售后全额退租的服务费冲回规则。正式数据以订单约定及渠道流水为准。</p>
+<h2>验收场景</h2>
+<p><b>扣款失败。</b>筛选「租用中」，打开 90 天的华为 Mate 50。第 1 期已结算，第 2 期余额不足，第 3 期待扣款。仅第 1 期贡献实收和到账。</p>
+<p><b>提前归还。</b>筛选「已完成」，打开 270 天的 Switch OLED。每期 ¥297，原 9 期合计 ¥2,673，确认收货扣 ¥26.73。用完 3 期归还，后 6 期关闭，退 ¥1,782 × 1% = ¥17.82，实际支出 ¥8.91。前三期商家合计到账 ¥819.72。</p>
+<p><b>未确认收货。</b>打开支付宝渠道待收货订单，服务费尚未扣取。登记签收后核对一次扣费，重复打开明细金额不变。</p>
+</div></div></div></dialog>
 <dialog id="drawer"></dialog><dialog id="edit"></dialog>
 <script src="../prototype-components/pagination/pagination.js"></script><script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
@@ -229,17 +331,23 @@ function sourceLabels(o){
   o.ch='抖音'
   for(const event of o.events)if(event.title==='提交订单')event.note=o.ch
  }
+ o.settledPeriods??=o.i===48?3:o.s===7?Math.ceil(o.days/30):o.s>=4&&o.s<=6&&o.i!==6?1:0
  o.adSource??=adSources[(Math.floor(o.i/4)+o.i)%2]
  o.dispatch??=o.events.some(e=>/重新派单|指定商家/.test(e.title))?'人工转单':dispatchTypes[(1+Math.floor(o.i/8)+Math.floor(o.i/16))%2]
  return o
 }
 function seed(){
  const t=now(),today=new Date().setHours(0,0,0,0)
- return Array.from({length:48},(_,i)=>{
- const s=[2,2,1,3,4,0,4,5,6,2,4,7,8,2,3,4][i%16],idx=i%5,days=[7,90,3,30,15][i%5],qty=1,shop=i<16?0:Math.floor(i/16),ca=![0,5,13].includes(i%16),af=({6:0,10:1,15:2,22:3,26:4,31:5,42:6})[i]??-1
- const due=s<3?t+([2,-3,19,12,10,26,10,9,10,6,8,10,20,30][i%16]||12)*H+i*30000:today-(s===3?1:s===4?Math.min(days,5):days+3)*D+10*H
+ return Array.from({length:50},(_,i)=>{
+ const s=i===48?7:i===49?4:[2,2,1,3,4,0,4,5,6,2,4,7,8,2,3,4][i%16],idx=i%5,days=i===48?270:i===49?90:[7,90,3,30,15][i%5],qty=1,shop=i>=48||i<16?0:Math.floor(i/16),ca=![0,5,13].includes(i%16),af=({6:0,10:1,15:2,22:3,26:4,31:5,42:6})[i]??-1
+ const due=i>=48?today-(i===48?92:33)*D+10*H:s<3?t+([2,-3,19,12,10,26,10,9,10,6,8,10,20,30][i%16]||12)*H+i*30000:today-(s===3?1:s===4?Math.min(days,5):days+3)*D+10*H
  const start=new Date(due).setHours(0,0,0,0)+2*D,created=due-48*H,amount=products[idx][3]*qty*days,tracking='SF'+(158076390011+i)
- const o={i,id:'O'+date(created).replaceAll('-','').slice(2)+(824110032100+i),s,shop,idx,who:people[i%11],tel:'1380000'+(5628+i),area:areas[(i*3)%5],ch:channels[i%4],days,qty,ca,photo:i%3===2,created,due,start,amount,off:230,deposit:8000*qty,urge:i%16===0||i%16===9,issue:({3:'物流停滞',9:'代扣失败',14:'签收异常',20:'租金逾期'})[i]||'',af,ret:0,notes:[],events:[],out:[],back:[],exchange:[],refund:af===5?amount-230:0}
+ const o={i,id:'O'+date(created).replaceAll('-','').slice(2)+(824110032100+i),s,shop,idx,who:people[i%11],tel:'1380000'+(5628+i),area:areas[(i*3)%5],ch:channels[i%4],days,qty,ca,photo:i%3===2,created,due,start,amount,off:0,deposit:8000*qty,urge:i%16===0||i%16===9,issue:({3:'物流停滞',9:'代扣失败',14:'签收异常',20:'租金逾期'})[i]||'',af,ret:0,notes:[],events:[],out:[],back:[],exchange:[],refund:0}
+ if(i===48)o.usedPeriods=3
+ if(i===49){o.issue='代扣失败';o.failedPeriod=2;o.failureReason='账户余额不足'}
+ o.vouchers=i===48?[]:i===49?demoCoupons({...o,i:0}):demoCoupons(o)
+ o.off=o.vouchers.reduce((t,x)=>t+x.amount,0)
+ if(af===5)o.refund=amount-o.off
  const log=(time,title,actor='系统',note='')=>o.events.push({time,title,actor,note})
  sourceLabels(o)
  log(created,'提交订单','用户',o.ch)
@@ -286,6 +394,7 @@ function seed(){
  })
 }
 let data=JSON.parse(localStorage.getItem(key)||'null')||seed(),ops=false,view=0,tab='全部',page=1,size=10,f={},current,detail=0,more=true
+if(!data.some(o=>o.i===48))data.push(...seed().slice(48))
 data.forEach(sourceLabels)
 function save(){localStorage.setItem(key,JSON.stringify(data))}
 save()
@@ -321,7 +430,7 @@ function controls(){
  $('#nav').innerHTML=views.map((v,i)=>btn('nav',v,i===view?'active':'',i)).join('')
  $('#roles').innerHTML=['商家端','运营端'].map((v,i)=>btn('role',v,i===+ops?'active':'',i)).join('')
  $('#title').textContent=views[view]
- $('#tools').innerHTML=btn('reset','重置演示','btn')
+ $('#tools').innerHTML='<button class="btn" id="readDoc">需求文档</button>'+btn('reset','重置演示','btn')
  $('#basic').innerHTML=input('q','search',f.q,'placeholder="订单号 / 用户编号 / 商品 / 收件人 / 手机号 / 运单号" aria-label="精确查询"')+'<button aria-label="搜索">'+icon('search',17)+'</button>'
  $('#more').innerHTML='<strong>搜索订单</strong>'+pick('ch','订单渠道',channels)+pick('adSource','广告来源',adSources)+pick('dispatch','派单方式',dispatchTypes)+(ops?pick('shop','所属店铺',shops):'')+pick('risk','订单标记',riskList)+pick('ca','CA 状态',['已验证','未验证'])+pick('group','订单分组',groups)+pick('docs','订单资料',['有待补充','资料齐全'])+(ops?pick('review','平台风控',reviewSteps):'')+(view===2?pick('state','订单状态',states):'')+`<div class="createdRange" role="group" aria-label="创建时间">创建时间${dateField('from','起始日期')}<span>−</span>${dateField('to','结束日期')}<button type="button" aria-label="选择创建日期" data-act="calendar">${icon('calendar')}</button></div>`
  $('#listTools').innerHTML='<label class="urged"><input type="checkbox" name="urged" '+(f.urged?'checked':'')+'>仅看催发货</label>'+pick('sort','排序',['默认排序','最近下单','发货截止优先','租金从高到低'])
@@ -405,34 +514,77 @@ function screening(o){
 function finance(o){
  const due=net(o),received=collected(o),returned=o.refund||0,retained=Math.max(0,received-returned)
  const hold=Math.min(retained,o.pendingRefund||0)
- const platformCoupon=Math.min(o.off,130),shopCoupon=o.off-platformCoupon
+ const vouchers=orderCoupons(o)
+ const totalBy=(key,value)=>vouchers.reduce((sum,x)=>sum+(x[key]===value?x.amount:0),0)
+ const platformCoupon=totalBy('type','平台券'),shopCoupon=totalBy('type','店铺券')
+ const platformCost=totalBy('payer','平台'),shopCost=totalBy('payer','商家')
  const alipay=['芝麻租赁','支付宝小程序'].includes(o.ch)
- const feePct=8,payPct=alipay?5:0
- function split(amount){
-  const subsidy=due?Math.round(platformCoupon*amount/due):0
-  const base=amount+subsidy
-  const fee=Math.round(base*feePct/100)
-  const payFee=Math.round(amount*payPct/100)
-  return {amount,subsidy,base,fee,payFee,merchant:base-fee}
- }
- const current=split(retained-hold)
- const forecast=split(o.s===8||o.af===5||hold?0:due)
- const closed=o.s===8||o.af===5||hold>0
+ const feePct=o.commissionPct??8
+ const closed=o.s===8||o.af===5||hold>0||!!o.usedPeriods
  const plan=installments(o,received,closed)
+ const signed=o.out.find(x=>x.label==='收件人已签收')?.at
  const progress=plan.filter(x=>x.paid).length+' / '+plan.length+' 期'
  const first=closed||plan[0].paid?0:plan[0].amount
  const remaining=closed?0:Math.max(0,due-received)
- return {closed,remaining,plan,progress,first,due,received,returned,retained,hold,shopCoupon,platformCoupon,alipay,feePct,payPct,current,forecast}
+ const current={amount:0,subsidy:0,base:0,fee:0,merchant:0,settled:0}
+ const firstSubsidy=vouchers.filter(x=>x.payer==='平台'&&(x.firstOnly||x.name==='芝麻租赁平台优惠')).reduce((n,x)=>n+x.amount,0)
+ let cumulative=0
+ for(const [i,x] of plan.entries()){
+  const last=cumulative
+  cumulative+=x.amount
+  x.original=Math.floor(o.amount*(i+1)/plan.length)-Math.floor(o.amount*i/plan.length)
+  const subsidyAt=n=>due?Math.round((platformCost-firstSubsidy)*n/due):0
+  x.subsidy=subsidyAt(cumulative)-subsidyAt(last)+(i===0?firstSubsidy:0)
+  x.base=x.amount+x.subsidy
+  x.fee=Math.round(x.base*feePct/100)
+  x.merchant=x.base-x.fee
+  x.chargeAt=x.start
+  const active=x.paid&&!o.refund&&!hold
+  x.settled=active&&!!signed&&i<o.settledPeriods
+  x.state=x.settled?'已结算':active?'待结算':x.status==='退款中'?'暂缓结算':x.status==='已退款'?'已冲回':x.status==='已关闭'?'已关闭':'未结算'
+  if(active){
+   for(const k of ['amount','subsidy','base','fee','merchant'])current[k]+=x[k]
+   if(x.settled)current.settled+=x.merchant
+  }
+ }
+ const unused=o.usedPeriods?plan.slice(o.usedPeriods).reduce((sum,x)=>sum+x.original,0):o.af===5?o.amount:0
+ const charged=alipay&&signed?Math.round(o.amount/100):0
+ const feeRefund=charged?Math.round(unused/100):0
+ const service={signed,unused,charged,refund:feeRefund,net:charged-feeRefund}
+ return {vouchers,platformCost,shopCost,closed,remaining,plan,progress,first,due,received,returned,retained,hold,shopCoupon,platformCoupon,alipay,feePct,current,service}
+}
+function serviceLabel(m){
+ const a=m.service
+ return !m.alipay?'不适用':!a.signed?m.closed?'未扣取':'确认收货后扣取':cash(a.net)+(a.refund?'（已退 '+cash(a.refund)+'）':'')
+}
+function moneyCells(items){
+ return '<div class="moneyCells">'+items.map(([label,value])=>'<div><small>'+label+'</small><b>'+value+'</b></div>').join('')+'</div>'
+}
+function servicePanel(o,m){
+ const a=m.service
+ if(!m.alipay)return section('支付宝服务费','<small>本单渠道为'+o.ch+'，不收取支付宝服务费。</small>')
+ const note=a.signed?stamp(a.signed)+' 确认收货，一次扣取 '+cash(o.amount)+' × 1% = '+cash(a.charged):m.closed?'订单未确认收货，未扣费。':'确认收货时一次扣取 '+cash(o.amount)+' × 1% = '+cash(Math.round(o.amount/100))
+ const back=a.refund?(o.usedPeriods?'原租期 '+m.plan.length+' 期，第 '+o.usedPeriods+' 期提前归还，剩余 '+(m.plan.length-o.usedPeriods)+' 期':'售后全额退租')+'，退回 '+cash(a.unused)+' × 1% = '+cash(a.refund):'提前归还后，按剩余未使用期数对应的商品租金 × 1% 退回。'
+ return section('支付宝服务费　'+pill('平台承担','blue'),moneyCells([['一次性扣费',cash(a.charged)],['已退服务费',cash(a.refund)],['实际支出',cash(a.net)]])+'<div class="calcNote">'+note+'<br>'+back+'<br>此费用由平台承担，商家分成不再扣减。</div>')
+}
+function splitPanel(o,m){
+ const v=m.current
+ return section('佣金与商家结算　'+pill('商家 '+(100-m.feePct)+'%　平台 '+m.feePct+'%'),moneyCells([['商家实收（分成前）',cash(v.base)],['平台佣金',cash(v.fee)],['商家分成',cash(v.merchant)],['已结算到账',cash(v.settled)]])+'<div class="calcNote">有效收款 '+cash(v.amount)+' ＋ 平台补贴 '+cash(v.subsidy)+' − 平台佣金 '+cash(v.fee)+' = 商家分成 '+cash(v.merchant)+'　·　待结算 '+cash(v.merchant-v.settled)+'<br>按每期实收计算佣金，四舍五入到分后汇总。退款中的金额暂缓结算。</div>')
+}
+function statement(o,m){
+ const rows=m.plan.map((x,i)=>{
+  const ok=x.paid&&!m.hold&&!m.returned
+  const failed=['代扣失败','租金逾期'].includes(x.status)
+  const label=x.status==='已支付'?'扣款成功':x.status==='待支付'?'待扣款':x.status
+  const result=pill(label,failed?'red':x.status==='已关闭'?'gray':ok?'':'amber')
+  const reason=failed?'<small class="attention">'+esc(o.failureReason||'未扣款，请跟进')+'</small>':''
+  return '<tr><td>第 '+(i+1)+' 期<small>'+date(x.start)+' 至<br>'+date(x.endDate)+'</small></td><td>'+date(x.chargeAt)+'<small>'+stamp(x.chargeAt).slice(-5)+'</small></td><td>'+cash(x.amount)+'</td><td>'+result+reason+'</td><td>'+(ok?cash(x.subsidy):'—')+'</td><td>'+(ok?cash(x.fee):'—')+'</td><td>'+(ok?cash(x.merchant):'—')+'</td><td>'+pill(x.state,x.settled?'':'gray')+'<small>'+(x.settled?cash(x.merchant):'—')+'</small></td></tr>'
+ }).join('')
+ return section('逐期扣款与结算　'+pill('已付 '+m.progress,'blue'),'<div class="ledger"><table><thead><tr><th>期次 / 账期</th><th>计划扣款时间</th><th>应扣租金</th><th>扣款结果</th><th>平台补贴</th><th>佣金 '+m.feePct+'%</th><th>商家 '+(100-m.feePct)+'%</th><th>实际结算</th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="calcNote">每期起租日 00:00 发起扣款。扣款失败的期次不计入实收和结算。已关闭的期次无需支付。</div>')
 }
 function settlement(o){
- const m=finance(o),c=m.current
- const splitRows=v=>kv('参与结算的租金',cash(v.amount))+kv('加 · 平台券补贴','+ '+cash(v.subsidy))+kv('结算基数',cash(v.base))+kv('减 · 平台服务费（'+m.feePct+'%）','− '+cash(v.fee))+kv('商家预计可得（'+(100-m.feePct)+'%）','<b class="earn">'+cash(v.merchant)+'</b>')
- return section('用户租金 · 原租期',kv('优惠前租金',cash(o.amount))+kv('店铺券 · 商家承担','− '+cash(m.shopCoupon))+kv('平台券 · 平台补贴','− '+cash(m.platformCoupon))+kv('优惠后应付',cash(m.due))+kv('累计扣款成功',cash(m.received))+kv('已退款','− '+cash(m.returned))+kv('用户净实付','<b>'+cash(m.retained)+'</b>')+(m.hold?kv('其中退款中，暂不结算',cash(m.hold)):'')+info('应付是原租期的约定金额。净实付只计算成功收款减去已到账退款。押金、运费、增值服务和续租另计。'))+
- section('商家结算试算 · 按当前收款',info('以下采用示例费率，实际打款以结算单为准。'+(m.hold?'退款中的款项暂时扣除。':!m.received?'本单尚未收款，当前可结算金额为零。':''))+splitRows(c)+
- '<div class="equation">'+cash(c.base)+' − '+cash(c.fee)+' = '+cash(c.merchant)+'</div>'+kv('支付宝服务费',m.alipay?cash(c.payFee)+' · 平台承担':'本渠道不适用')+
- info('平台券按参与结算的租金占应付租金的比例补贴，店铺券不补回。平台服务费按结算基数的 '+m.feePct+'% 计算。'+(m.alipay?'支付宝服务费按 '+cash(c.amount)+' × '+m.payPct+'% 计算，已由平台承担，商家无需再扣。':'')+'各项四舍五入到分。')+
- (m.forecast.base>c.base?'<details class="projection"><summary>若全期收齐且无退款，预计可得 '+cash(m.forecast.merchant)+'</summary>'+splitRows(m.forecast)+'</details>':''))+
- section('其他款项 · 单独列示',otherRows(o)+kv('押金 · 不参与分成',cash(o.deposit)))
+ const m=finance(o)
+ return splitPanel(o,m)+statement(o,m)+servicePanel(o,m)+couponDetail(o,m)+section('其他款项 · 单独列示',otherRows(o)+kv('押金 · 不参与分成',cash(o.deposit)))
 }
 function customerPanel(o){
  const u=tenant(o),h=historyOf(o),docs=materials(o)
@@ -447,14 +599,14 @@ function reviewPanel(o){
 }
 function summaryStrip(o,b,m){
  const u=tenant(o),h=historyOf(o),docs=materials(o),r=ops?screening(o):null,v=m.current
- const status=m.hold?'退款中，暂缓结算':o.s===8||o.af===5?(m.returned?'已退款，无可结算租金':'未收款，无可结算租金'):!m.received?'未收款':'按当前收款试算'
+ const status=m.hold?'退款中，暂缓结算':o.usedPeriods?'提前归还 · 已用 '+o.usedPeriods+' / '+m.plan.length+' 期':v.merchant>v.settled?'待结算 '+cash(v.merchant-v.settled):m.closed?'已关闭':'已付 '+m.progress
  return `<div class="insights ${ops?'platformView':''}">
  <div><div class="insightHead"><b>承租人　${u.name}　${u.tel}</b>${b('customer','用户资料 ›','text')}</div>
  <div>${u.uid}　·　${ops?'平台':'本店'}下单 ${h.total}　在途 ${h.active}　履约完成 ${h.completed}</div>
  <div><span class="${o.ca?'earn':'attention'}">CA ${o.ca?'已通过':'未完成'}</span>　${docs.missing.length?'选填待补 · ':''}${docs.label}</div></div>
- <div><div class="insightHead"><b>商家预计可得　<span class="earn">${cash(v.merchant)}</span></b>${b('settle','怎么算 ›','text')}</div>
- <div>${status}${m.forecast.base>v.base?'　·　全期收齐预计 '+cash(m.forecast.merchant):''}</div>
- <div>平台服务费 ${cash(v.fee)}（${m.feePct}%）　${m.alipay?'支付宝服务费 '+cash(v.payFee)+'（平台承担）':'支付宝服务费不适用'}</div></div>
+ <div><div class="insightHead"><b>商家已结算　<span class="earn">${cash(v.settled)}</span></b>${b('settle','逐期结算 ›','text')}</div>
+ <div>商家分成 ${100-m.feePct}% · ${cash(v.merchant)}　平台佣金 ${m.feePct}% · ${cash(v.fee)}　${status}</div>
+ <div>${m.alipay?'支付宝服务费 1%（平台承担）　'+serviceLabel(m):'支付宝服务费不适用'}</div></div>
  ${ops?`<div><div class="insightHead"><b>平台风控　<span class="${r.step===0||r.step===3?'attention':'earn'}">${r.result}</span></b>${b('riskReport','查看说明 ›','text')}</div><div>${r.stage}</div><div>${r.advice}</div></div>`:''}</div>`
 }
 
@@ -531,8 +683,8 @@ function overview(o){
  const heading='<div class="panel orderHero"><div class="statusRow"><strong>'+status+'</strong><span>下单 '+stamp(o.created)+'</span>'+shipAlert(o)+link('history','流转记录')+'</div>'+highlight+stepper+(flags.length?info(flags.join(' · ')+(o.s===2&&!o.ca?'。请联系用户完成验证后再发货。':''),true):'')+'<div class="sourceLine"><span>'+shops[o.shop]+'</span><span>'+o.ch+' · '+o.adSource+' · '+o.dispatch+'</span><span>最近处理　'+esc(last(o.events).title)+'</span></div></div>'
  const product=goods(o).replace('</small></div></div>','</small><small>SKU-'+(31240+o.idx)+'　'+cash(products[o.idx][3])+'/天</small></div></div>')
  const metric=(t,v,c='')=>'<div class="'+c+'"><small>'+t+'</small><b>'+cash(v)+'</b></div>'
- const rent='<div class="goodsPrice">'+product+'<div class="metrics">'+metric('商品租金',o.amount)+metric('优惠合计',o.off)+metric(m.closed?'原应付租金':'应付租金',m.due)+metric('累计已付',m.received)+metric('待支付',m.remaining,'attention')+'</div></div>'
- const breakdown=['店铺券','平台券'].map((t,i)=>[t,[m.shopCoupon,m.platformCoupon][i]]).filter(x=>x[1]).map(([t,v])=>t+' −'+cash(v)).join('　')
+ const rent='<div class="goodsPrice">'+product+'<div class="metrics">'+metric('商品租金',o.amount)+metric('优惠合计',o.off)+metric(m.closed?'原应付租金':'应付租金',m.due)+metric('商家实收',m.current.base)+metric('待支付',m.remaining,'attention')+'</div></div>'
+ const breakdown=m.vouchers.map(x=>x.type+' −'+cash(x.amount)).join('　')+(m.vouchers.length?'　'+link('bill','优惠券明细'):'')
  const payment='<div class="priceLine"><span>'+breakdown+'</span><span>'+(m.closed?'支付计划已关闭':'已付 '+m.progress)+(m.first?'　首期待付 '+cash(m.first):'')+'</span></div>'+feeStrip(o,m)
  const lease='<div class="leaseRow"><b>'+ (o.days+(o.extend||0))+' 天</b><span>起租 '+date(o.start)+'</span><span>到期 '+date(end(o))+'</span><span>归还 '+date(end(o)+D)+' 12:00 前</span><span>按'+(o.days>30?'月':'天')+'续租</span>'+editLink(o,'editTerm')+'</div>'
  const summary=section('商品与租金'+link('bill','款项明细与支付计划'),rent+payment+lease)
@@ -549,24 +701,38 @@ function shipping(o){
  return [o.out,o.back,o.exchange].map((a,i)=>section(['发货物流','归还 / 售后退回','换货补发'][i],a.length?kv('承运商',esc(a.findLast(x=>x.no).co))+kv('运单号',esc(a.findLast(x=>x.no).no)+' '+btn('trackCopy','复制','text',i))+(a.findLast(x=>x.no).sn?kv('设备编号',esc(a.findLast(x=>x.no).sn)):'')+'<br>'+track(a)+(!['商家已签收','收件人已签收'].includes(last(a).label)&&o.s!==7?btn('trace','更新物流节点','btn',i):''):'<small>暂无运单</small>')).join('')+section('归还记录',track(o.events.filter(e=>/归还|验收|商家签收/.test(e.title))))
 }
 const periods=days=>Math.ceil(days/30)
+function rentParts(o){
+ const n=periods(o.days)
+ if(!o.vouchers){
+  const base=Math.floor(net(o)/n)
+  return Array.from({length:n},(_,i)=>i===n-1?net(o)-base*i:base)
+ }
+ const firstCut=o.vouchers.filter(x=>x.firstOnly||x.type==='店铺券'||x.name==='芝麻租赁平台优惠').reduce((t,x)=>t+x.amount,0)
+ const rest=o.amount-firstCut
+ const cumulative=i=>i===0?0:Math.round((Math.floor(o.amount*i/n)-firstCut)*net(o)/rest)
+ return Array.from({length:n},(_,i)=>cumulative(i+1)-cumulative(i))
+}
 function collected(o){
  if(o.pendingRefund)return o.pendingRefund
  if(o.refund)return o.refund
  if(o.s===8)return 0
- if(o.recovered&&o.s<4)return Math.floor(net(o)/periods(o.days))
- if(o.s<4||['租金逾期','代扣失败'].includes(o.issue))return 0
+ if(o.recovered&&o.s<4)return rentParts(o)[0]
+ if(o.usedPeriods)return rentParts(o).slice(0,o.usedPeriods).reduce((a,b)=>a+b,0)
+ if(['租金逾期','代扣失败'].includes(o.issue))return rentParts(o).slice(0,(o.failedPeriod||1)-1).reduce((a,b)=>a+b,0)
+ if(o.s<4)return 0
  if(o.af===5)return o.refund
  if(o.s===7)return net(o)
  const n=periods(o.days),m=Math.max(0,Math.min(n,Math.floor((now()-o.start)/(30*D))+1))
- return m===n?net(o):Math.floor(net(o)/n)*m
+ return rentParts(o).slice(0,m).reduce((a,b)=>a+b,0)
 }
 function installments(o,received,closed){
- const n=periods(o.days),base=Math.floor(net(o)/n)
- return Array.from({length:n},(_,i)=>{
-  const amount=i===n-1?net(o)-base*i:base
+ const parts=rentParts(o),n=parts.length
+ let sum=0
+ return parts.map((amount,i)=>{
+  sum+=amount
   const start=o.start+i*30*D,endDate=i===n-1?o.start+(o.days-1)*D:start+29*D
-  const paid=received>=base*i+amount
-  const failed=!i&&['代扣失败','租金逾期'].includes(o.issue)
+  const paid=received>=sum
+  const failed=i===(o.failedPeriod||1)-1&&['代扣失败','租金逾期'].includes(o.issue)
   const status=paid?(o.refund?'已退款':o.pendingRefund?'退款中':'已支付'):closed?'已关闭':failed?o.issue:'待支付'
   return {start,endDate,amount,paid,status}
  })
@@ -592,17 +758,42 @@ function feeStrip(o,m){
  if(m.returned||m.hold)lines.unshift('<span class="refund"><strong>租金'+refundText(o)+'</strong>　退款原因 · '+esc(refundReason(o))+'　净实付 '+cash(m.retained)+'</span>')
  return lines.length?'<div class="feeStrip">'+lines.join('')+'</div>':''
 }
+function demoCoupons(o){
+ const store={type:'店铺券',name:'数码优惠券',payer:'商家',amount:190,rule:'满 2 元减 1.90 元，仅抵首期，超出首期租金的部分作废。'}
+ const platform={type:'平台券',payer:'平台'}
+ switch(o.i%8){
+ case 1:case 6:return [{...platform,name:'首期1元券',payer:'商家',amount:Math.floor(o.amount/Math.ceil(o.days/30))-100,firstOnly:true,rule:'原首期满 1 元可用，首期只付 1 元，后续各期不变。此券单独使用。'}]
+ case 2:return [store]
+ case 3:case 7:return [store,{...platform,name:'大额折扣券',amount:Math.round((o.amount-store.amount)*91/100),rule:'满 2 元享 0.9 折，先扣店铺券，再按剩余租金计算折扣。'}]
+ case 4:return [{...platform,name:'芝麻租赁平台优惠',amount:230,rule:'满 10 元减 2.30 元，抵扣首期剩余租金。'}]
+ case 5:return []
+ default:return [store,{...platform,name:'全期满减券',amount:300,rule:'满 15 元减 3 元，优惠按各期剩余租金比例分摊。'}]
+ }
+}
+function orderCoupons(o){
+ if(o.vouchers)return o.vouchers
+ // 旧演示订单只保存了优惠总额，保留原分摊和账期。
+ const platform=Math.min(o.off,130)
+ return [{type:'店铺券',name:'店铺租金抵扣券',payer:'商家',amount:o.off-platform,rule:'按订单记录抵扣租金。'},{type:'平台券',name:'平台租金抵扣券',payer:'平台',amount:platform,rule:'按订单记录抵扣租金。'}].filter(x=>x.amount)
+}
 function coupons(m){
- return (m.shopCoupon?kv('店铺券','−'+cash(m.shopCoupon)):'')+(m.platformCoupon?kv('平台券','−'+cash(m.platformCoupon)):'')
+ return m.vouchers.map(x=>kv(x.type,'−'+cash(x.amount))).join('')
+}
+function couponDetail(o,m){
+ if(!m.vouchers.length)return ''
+ const rows=m.vouchers.map(x=>'<div class="couponDetail"><div>'+pill(x.type,x.type==='店铺券'?'amber':'blue')+' <b>'+esc(x.name)+'</b><strong>−'+cash(x.amount)+'</strong></div><p>'+esc(x.rule)+'</p><p><b>'+x.payer+'承担</b>　'+(x.payer==='平台'?'平台补贴 '+cash(x.amount)+'，商家租金不减少。':'商家租金减少 '+cash(x.amount)+'，结算时不再重复扣减。')+'</p></div>').join('')
+ return section('优惠券明细',rows+info('原租期商家租金　'+cash(o.amount)+' − 商家承担 '+cash(m.shopCost)+' = '+cash(o.amount-m.shopCost)+'<br>用户应付 '+cash(m.due)+'，平台承担 '+cash(m.platformCost)+'。商家实收按已收租金加对应平台补贴计算，扣除已退款和退款中金额，服务费另计。'))
 }
 function rentSummary(o,m,b){
- return '<div class="rentBox"><div>'+kv('商品租金',cash(o.amount))+coupons(m)+'<div class="total">'+kv(m.closed?'原应付':'优惠后应付',cash(m.due))+'</div></div><div>'+kv('累计已付',cash(m.received))+kv('待支付','<strong class="attention">'+cash(m.remaining)+'</strong>')+(m.first?kv('其中首期待付',cash(m.first)):'')+b('bill','支付计划 · '+(m.closed?'已关闭':'已付 '+m.progress)+' ›','text')+'</div></div>'
+ const x=m.plan.find(x=>!x.paid&&x.status!=='已关闭')
+ const hint=x?'<small class="'+(x.status==='待支付'?'':'bad')+'">'+(x.status==='待支付'?'下次扣款':x.status)+' '+stamp(x.chargeAt)+' · '+cash(x.amount)+'</small>':''
+ return '<div class="rentBox"><div>'+kv('原商品租金',cash(o.amount))+m.vouchers.map(x=>kv(x.type+' · '+x.payer+'承担','−'+cash(x.amount))).join('')+'<div class="total">'+kv('商家实收（费前）',cash(m.current.base))+'</div></div><div>'+kv(m.closed?'原用户应付':'用户应付',cash(m.due))+kv('用户净实付',cash(m.retained))+kv('待支付',cash(m.remaining))+hint+b('bill','款项明细 · 已付 '+m.progress+' ›','text')+'</div></div>'
 }
 function bill(o){
  const m=finance(o)
- return section('商品租金 · 原租期',kv('商品租金',cash(products[o.idx][3])+'/天 × '+o.days+' 天 = '+cash(o.amount))+coupons(m)+kv(m.closed?'原应付租金':'优惠后应付租金','<b class="money">'+cash(m.due)+'</b>')+kv('累计已付租金',cash(m.received))+kv('待支付租金','<b>'+cash(m.remaining)+'</b>')+(m.closed?info('原租金支付计划已关闭，未支付部分无需再付。'):'')+btn('settle','商家结算明细 ›','text'))+
- (m.returned||m.hold?section('租金退款',kv(m.hold?'退款中':'已退款',cash(m.hold||m.returned))+kv('退款原因',esc(refundReason(o)))+kv('用户净实付',cash(m.retained))+info('累计已付包含已退款金额。退款到账后从净实付中扣减。')):'')+
- section('租金支付计划',kv('累计已付期数',m.progress)+'<progress class="payBar" aria-label="租金支付进度" value="'+m.received+'" max="'+m.due+'"></progress>'+(m.remaining?kv(m.first?'首期待付':'下一期待付',cash(m.first||m.plan.find(x=>!x.paid).amount)):'')+billRows(o,m))+
+ return section('原租期租金',moneyCells([['原商品租金',cash(o.amount)],['商家承担优惠',cash(m.shopCost)],['平台承担优惠',cash(m.platformCost)],['原用户应付',cash(m.due)]])+'<div class="calcNote">已支付 '+cash(m.received)+'　·　净实付 '+cash(m.retained)+'　·　待支付 '+cash(m.remaining)+(m.closed?'　·　剩余账单已关闭':'')+'</div>')+
+ splitPanel(o,m)+statement(o,m)+servicePanel(o,m)+couponDetail(o,m)+
+  (m.returned||m.hold?section('租金退款',kv(m.hold?'退款中':'已退款',cash(m.hold||m.returned))+kv('退款原因',esc(refundReason(o)))+kv('用户净实付',cash(m.retained))+info('累计已付包含已退款金额。退款到账后从净实付中扣减。')):'')+
  section('其他款项 · 不计入原租金',otherRows(o))+
  section('押金与配送',kv('押金',cash(o.deposit)+' · '+(o.s>=7?'已解冻':'已冻结'))+kv('寄出运费','¥0.00')+kv('到期残值',cash((400000*o.qty)-o.amount)))
 }
@@ -632,7 +823,7 @@ function available(o){
 function openOrder(o,n=0){
  current=o;detail=n
  const [action,t]=primary(o)
- drawer.innerHTML=head('订单详情',o.id+'　'+btn('copy','复制','text'))+'<div class="tabs subnav">'+[...detailTabs,'用户资料','结算试算',...(ops?['平台风控']:[])].map((t,i)=>btn('detail',t,i===n?'active':'',i)).join('')+'</div><div class="content">'+[overview,shipping,bill,after,x=>section('订单流转记录',track(x.events)),customerPanel,settlement,...(ops?[reviewPanel]:[])][n](o)+'</div><div class="foot actions">'+btn('all','更多操作','btn')+btn('note','备注','btn')+btn(action,t,'btn primary')+'</div>'
+ drawer.innerHTML=head('订单详情',o.id+'　'+btn('copy','复制','text'))+'<div class="tabs subnav">'+[...detailTabs,'用户资料','商家结算',...(ops?['平台风控']:[])].map((t,i)=>btn('detail',t,i===n?'active':'',i)).join('')+'</div><div class="content">'+[overview,shipping,bill,after,x=>section('订单流转记录',track(x.events)),customerPanel,settlement,...(ops?[reviewPanel]:[])][n](o)+'</div><div class="foot actions">'+btn('all','更多操作','btn')+btn('note','备注','btn')+btn(action,t,'btn primary')+'</div>'
  show(drawer)
  const bar=$('#drawer .subnav'),selected=bar.querySelector('.active')
  bar.scrollLeft=selected.offsetLeft-bar.clientWidth/2+selected.offsetWidth/2
@@ -783,7 +974,12 @@ if(k==='refundDone'&&ops&&o.pendingRefund)return ask('确认退款结果',info('
  if(x.result==='存在异常'){o.inspectionIssue=x.note;return done('验收异常',x.note)}
  if(last(o.back)?.label!=='商家已签收')push(o.back,{},'商家已签收');o.ret=1
  if(k==='inspectAf')o.af=4
- else o.s=7
+ else {
+  const posted=o.back[0]?.at||now()
+  const used=Math.max(1,Math.floor((posted-o.start)/(30*D))+1)
+  if(used<periods(o.days))o.usedPeriods=used
+  o.s=7
+ }
  done(k==='inspectAf'?'验收通过，待退款':'验收通过，订单完结',x.note)
  },'确认验收')}
  if(k==='resolve'&&['代扣失败','租金逾期'].includes(o.issue)&&!o.inspectionIssue)return ask('跟进租金账单',info('当前状态 · '+o.issue+'。登记联系记录不会清除异常，需收到代扣成功结果。',true)+field('跟进结果',select('result','',['已联系用户，等待扣款','模拟代扣成功']))+memo('处理备注'),x=>{if(x.result==='模拟代扣成功'){o.issue='';o.recovered=true}done(x.result,x.note)})
@@ -804,10 +1000,10 @@ function reset(){tab='全部';f={};page=1;more=true;controls();draw()}
 function csv(){
  const list=filtered()
  if(!list.length)return toast('没有可导出的结果')
- const extraColumns=['用户编号','承租人','用户下单数','在途','履约完成','订单资料待补（选填）','订单分组','商品租金','优惠合计','店铺券','平台券','待支付租金','首期待付','已付期数','退款原因','违约类型','违约金','违约金已付','续租金','续租金已付','购买金','购买金已付','累计支付租金','已退款','净实付','退款中','当前结算基数','平台服务费（试算）','支付宝服务费（平台承担）','商家预计可得',...(ops?['平台风控结果','审核环节']:[])]
+ const extraColumns=['用户编号','承租人','用户下单数','在途','履约完成','订单资料待补（选填）','订单分组','商品租金','优惠合计','店铺券','平台券','待支付租金','首期待付','已付期数','退款原因','违约类型','违约金','违约金已付','续租金','续租金已付','购买金','购买金已付','累计支付租金','已退款','净实付','退款中','商家实收（费前）','平台佣金','支付宝服务费（平台承担）','支付宝已退服务费','商家分成','商家已结算',...(ops?['平台风控结果','审核环节']:[])]
  const extraValues=o=>{
   const u=tenant(o),h=historyOf(o),m=finance(o),c=m.current
-  return [u.uid,u.name,h.total,h.active,h.completed,materials(o).label,groupOf(o),...[o.amount,o.off,m.shopCoupon,m.platformCoupon,m.remaining,m.first].map(cash),m.progress,refundReason(o),o.penaltyType||"",...otherFees(o).flatMap(x=>[cash(x.amount),cash(x.paid)]),...[m.received,m.returned,m.retained,m.hold,c.base,c.fee].map(cash),m.alipay?cash(c.payFee):'不适用',cash(c.merchant),...(ops?[screening(o).result,screening(o).stage]:[])]
+  return [u.uid,u.name,h.total,h.active,h.completed,materials(o).label,groupOf(o),...[o.amount,o.off,m.shopCoupon,m.platformCoupon,m.remaining,m.first].map(cash),m.progress,refundReason(o),o.penaltyType||"",...otherFees(o).flatMap(x=>[cash(x.amount),cash(x.paid)]),...[m.received,m.returned,m.retained,m.hold,c.base,c.fee].map(cash),m.alipay?cash(m.service.net):'不适用',cash(m.service.refund),cash(c.merchant),cash(c.settled),...(ops?[screening(o).result,screening(o).stage]:[])]
  }
  const rows=view===3?[['时间','订单号','处理人','处理内容','备注'],...list.map(e=>[eventTime(e.time),e.o.id,e.actor,e.title,e.note])]:[['订单号','下单时间','渠道','广告来源','派单方式','店铺','商品','规格','数量','应付租金','收件人','收货地址','状态','标记','CA','发货截止','起租','到期','发货单号','寄回单号','售后状态',...extraColumns],...list.map(o=>[o.id,stamp(o.created),o.ch,o.adSource,o.dispatch,shops[o.shop],...products[o.idx].slice(1,3),o.qty,cash(net(o)),o.who,addressOf(o),stage(o),marks(o).join(' / '),o.ca?'已验证':'未验证',stamp(o.due),date(o.start),date(end(o)),o.out[0]?.no,o.back.filter(x=>x.no).map(x=>x.no).join('/'),afStatus(o),...extraValues(o)])]
  const a=document.createElement('a');a.download=views[view]+date(now())+'.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
@@ -937,4 +1133,44 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&edit.open&&!$('#actionForm'))edit.close()})
 window.addEventListener('storage',e=>{if(e.key===key&&e.newValue){data=JSON.parse(e.newValue);edit.close();drawer.close();draw();toast('订单已更新，请核对最新状态')}})
 reset();setInterval(()=>{if(!drawer.open&&!edit.open&&!menuAnchor&&!groupEditor)draw()},60000)
+</script><script>
+{
+const docPanel=document.querySelector('#prd'),docMenu=docPanel.querySelector('.docmenu button'),docWrap=docPanel.querySelector('.docwrap')
+
+
+docPanel.querySelectorAll('.paper h2:not(:first-of-type)').forEach((h,i)=>{
+const number=String(i+1).padStart(2,'0'),link=document.createElement('a')
+h.id='chapter'+i;link.href='#'+h.id;link.textContent=number+' '+h.textContent
+h.insertAdjacentHTML('afterbegin','<span>'+number+'</span>')
+link.onclick=e=>{e.preventDefault();h.scrollIntoView({block:'start'});docPanel.querySelector('.active')?.classList.remove('active');link.classList.add('active')}
+docPanel.querySelector('.doclinks').append(link)
+})
+docMenu.onclick=()=>{const folded=docWrap.classList.toggle('folded');docMenu.textContent=folded?'›':'‹';docMenu.setAttribute('aria-expanded',String(!folded))}
+const grip=docPanel.querySelector('.grip')
+const reduceMotion=matchMedia('(prefers-reduced-motion: reduce)')
+function showDoc(standalone=false){
+docPanel.classList.toggle('standalone',standalone)
+docPanel.showModal()
+if(!standalone&&!reduceMotion.matches)docPanel.animate([{transform:'translateX(100%)'},{transform:'translateX(0)'}],{duration:260,easing:'cubic-bezier(.2,.8,.25,1)'})
+}
+function hideDoc(){
+if(docPanel.classList.contains('closing'))return
+if(reduceMotion.matches||docPanel.classList.contains('standalone'))return docPanel.close()
+docPanel.classList.add('closing')
+docPanel.animate([{transform:'translateX(0)'},{transform:'translateX(100%)'}],{duration:200,easing:'ease-in'}).onfinish=()=>docPanel.close()
+}
+document.addEventListener('click',e=>{if(e.target.closest('#readDoc'))showDoc()})
+docPanel.querySelector('.docbar button').onclick=hideDoc
+docPanel.oncancel=e=>{e.preventDefault();hideDoc()}
+docPanel.onclick=e=>{if(e.target===docPanel&&e.clientX<docPanel.getBoundingClientRect().left)hideDoc()}
+grip.onpointerdown=e=>{if(e.button===0){e.preventDefault();grip.setPointerCapture(e.pointerId)}}
+grip.onpointermove=e=>{
+if(grip.hasPointerCapture(e.pointerId))docPanel.style.setProperty('--drawer',Math.min(innerWidth-36,Math.max(440,innerWidth-e.clientX))+'px')
+}
+docPanel.onclose=()=>{
+docPanel.classList.remove('closing','standalone')
+if(location.hash==='#requirements')history.replaceState(null,'',location.href.split('#')[0])
+}
+if(location.hash==='#requirements')showDoc(true)
+}
 </script></body></html>
