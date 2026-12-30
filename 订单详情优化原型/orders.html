@@ -213,7 +213,7 @@ body{background:#fff}
 </style>
 <body><div class="top"><div class="wrap nav"><a class="brand" href="orders.html"><svg width="32" height="32" viewBox="0 0 36 36"><rect width="36" height="36" rx="10" fill="#007958"/><path fill="white" d="M7 25l6-11-2-7 8 4 7-4-1 7 5 10-6 2-4-8-4 9H9l6-8-5 7z"/></svg>雕马闪租</a><div class="links" id="nav"></div><div class="switch" id="roles"></div><a class="back" href="index.html">用户端 ↗</a></div></div>
 <main class="wrap"><div class="between heading"><h1 id="title"></h1><div class="actions" id="tools"></div></div>
-<div class="box"><form id="filters"><strong>精确查询</strong><div id="basic"></div><div id="more"></div><div class="filterActions"><button class="btn primary">搜索订单</button><button type="button" class="btn" data-act="export">批量导出</button><button type="button" class="plain" data-act="more" aria-controls="more"></button><button type="button" class="plain" data-act="clear"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 14 14 3l8 8-10 10H9zM8 9l8 8m-5 4h11"/></svg>清除条件</button></div></form><div id="tags" class="tags"></div><section id="quickFilters" aria-label="快速筛选"><div class="quickRow"><strong id="statusTitle">订单状态</strong><div id="tabs" class="tabs"></div></div><div class="quickRow"><strong>其他状态</strong><div id="otherTabs"></div></div><div class="quickRow"><strong>订单标签</strong><div id="quickTags"></div></div></section><div id="listTools"></div><div id="list"></div><div id="pager"></div></div></main>
+<div class="box"><form id="filters"><strong>精确查询</strong><div id="basic"></div><div id="more"></div><div class="filterActions"><button class="btn primary">搜索订单</button><button type="button" class="btn" data-act="export">批量导出</button><button type="button" class="plain" data-act="more" aria-controls="more"></button><button type="button" class="plain" data-act="clear"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 14 14 3l8 8-10 10H9zM8 9l8 8m-5 4h11"/></svg>清除条件</button></div></form><div id="tags" class="tags"></div><section id="quickFilters" aria-label="快速筛选"><div class="quickRow"><strong id="statusTitle">订单状态</strong><div id="tabs" class="tabs"></div></div><div class="quickRow"><strong>其他状态</strong><div id="otherTabs"></div></div></section><div id="listTools"></div><div id="list"></div><div id="pager"></div></div></main>
 <dialog id="drawer"></dialog><dialog id="edit"></dialog>
 <script src="../prototype-components/pagination/pagination.js"></script><script>
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#39;')
@@ -323,7 +323,7 @@ function controls(){
  $('#title').textContent=views[view]
  $('#tools').innerHTML=btn('reset','重置演示','btn')
  $('#basic').innerHTML=input('q','search',f.q,'placeholder="订单号 / 用户编号 / 商品 / 收件人 / 手机号 / 运单号" aria-label="精确查询"')+'<button aria-label="搜索">'+icon('search',17)+'</button>'
- $('#more').innerHTML='<strong>搜索订单</strong>'+(ops?pick('shop','所属店铺',shops):'')+pick('risk','订单标记',riskList)+pick('ca','CA 状态',['已验证','未验证'])+pick('group','订单分组',groups)+pick('docs','订单资料',['有待补充','资料齐全'])+(ops?pick('review','平台风控',reviewSteps):'')+(view===2?pick('state','订单状态',states):'')+`<div class="createdRange" role="group" aria-label="创建时间">创建时间${dateField('from','起始日期')}<span>−</span>${dateField('to','结束日期')}<button type="button" aria-label="选择创建日期" data-act="calendar">${icon('calendar')}</button></div>`
+ $('#more').innerHTML='<strong>搜索订单</strong>'+pick('ch','订单渠道',channels)+pick('adSource','广告来源',adSources)+pick('dispatch','派单方式',dispatchTypes)+(ops?pick('shop','所属店铺',shops):'')+pick('risk','订单标记',riskList)+pick('ca','CA 状态',['已验证','未验证'])+pick('group','订单分组',groups)+pick('docs','订单资料',['有待补充','资料齐全'])+(ops?pick('review','平台风控',reviewSteps):'')+(view===2?pick('state','订单状态',states):'')+`<div class="createdRange" role="group" aria-label="创建时间">创建时间${dateField('from','起始日期')}<span>−</span>${dateField('to','结束日期')}<button type="button" aria-label="选择创建日期" data-act="calendar">${icon('calendar')}</button></div>`
  $('#listTools').innerHTML='<label class="urged"><input type="checkbox" name="urged" '+(f.urged?'checked':'')+'>仅看催发货</label>'+pick('sort','排序',['默认排序','最近下单','发货截止优先','租金从高到低'])
  toggleFilters()
 }
@@ -471,7 +471,7 @@ function card(o){
 function otherStates(){
  if(view===2)return {'已驳回':o=>afStatus(o)==='已驳回','已结清':o=>afStatus(o)==='已结清'}
  return {
-  '已取消':o=>o.s===8,
+  '待认证':o=>o.s===2&&!o.ca,
   '申请取消':o=>!!o.cancel,
   '即将超时':urgent,
   '发货超时':late,
@@ -490,9 +490,7 @@ function filtered(rows=matchingRows()){
 const quickGroups={ch:channels,adSource:adSources,dispatch:dispatchTypes}
 function renderQuickFilters(){
  $('#statusTitle').textContent=view===2?'售后状态':'订单状态'
- const selected=Object.keys(quickGroups).some(k=>f[k])
- const option=(k,v,active)=>'<button type="button" data-act="quickTag" data-id="'+k+'" aria-pressed="'+active+'" value="'+v+'">'+v+'</button>'
- $('#quickTags').innerHTML=option('','全部',!selected)+Object.entries(quickGroups).map(([k,values],i)=>'<div role="group" aria-label="'+['订单渠道','广告来源','派单方式'][i]+'">'+values.map(v=>option(k,v,f[k]===v)).join('')+'</div>').join('')
+
 }
 function draw(){
  endGroup()
@@ -511,7 +509,7 @@ function draw(){
  $('#tabs').innerHTML=statusButton('全部',matches.length)+(view===2?flows:states).filter(t=>!(t in other)).map(t=>statusButton(t,counts.get(t)||0)).join('')
  $('#otherTabs').innerHTML=Object.entries(other).map(([t,test])=>statusButton(t,matches.filter(item=>test(view===3?item.o:item)).length)).join('')
  $('#quickFilters').querySelectorAll('[data-act=tab]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.id===tab))
- $('#tags').innerHTML=Object.entries(f).filter(([k,v])=>v&&k!=='sort'&&k!=='urged'&&!(k in quickGroups)).map(([k,v])=>btn('tag',esc((k==='from'||k==='to'?'创建时间'+(k==='from'?'从 ':'至 '):'')+v)+' ×','',k)).join('')
+ $('#tags').innerHTML=Object.entries(f).filter(([k,v])=>v&&k!=='sort'&&k!=='urged').map(([k,v])=>btn('tag',esc((k==='from'||k==='to'?'创建时间'+(k==='from'?'从 ':'至 '):'')+v)+' ×','',k)).join('')
  const result=filtered(matches);pager.setState({page,pageSize:size,total:result.length});page=pager.page
  const rows=result.slice((page-1)*size,page*size)
  $('#list').innerHTML=!rows.length?'<div class="empty">'+icon('search',32)+'<p>未找到符合条件的订单</p>'+btn('clear','清空筛选','btn')+'</div>':view===3?'<div class="logRow muted"><span>时间</span><span>处理人</span><span>关联订单</span><span>处理内容</span></div>'+rows.map(e=>'<div class="logRow"><span>'+eventTime(e.time)+'</span><span>'+e.actor+'</span>'+btn('history',e.o.id,'text',e.o.i)+'<span>'+esc(e.title+'　'+e.note)+'</span></div>').join(''):'<div class="grid columns"><span>商品信息</span><span>收件人</span><span>租金明细</span><span class="payColumn">付款进度</span><span>租期 / 物流</span><span>订单状态</span><span>操作</span></div>'+rows.map(card).join('')
@@ -814,7 +812,7 @@ function csv(){
  const rows=view===3?[['时间','订单号','处理人','处理内容','备注'],...list.map(e=>[eventTime(e.time),e.o.id,e.actor,e.title,e.note])]:[['订单号','下单时间','渠道','广告来源','派单方式','店铺','商品','规格','数量','应付租金','收件人','收货地址','状态','标记','CA','发货截止','起租','到期','发货单号','寄回单号','售后状态',...extraColumns],...list.map(o=>[o.id,stamp(o.created),o.ch,o.adSource,o.dispatch,shops[o.shop],...products[o.idx].slice(1,3),o.qty,cash(net(o)),o.who,addressOf(o),stage(o),marks(o).join(' / '),o.ca?'已验证':'未验证',stamp(o.due),date(o.start),date(end(o)),o.out[0]?.no,o.back.filter(x=>x.no).map(x=>x.no).join('/'),afStatus(o),...extraValues(o)])]
  const a=document.createElement('a');a.download=views[view]+date(now())+'.csv';a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),3000)
 }
-$('#filters').onsubmit=e=>{e.preventDefault();const x=Object.fromEntries(new FormData(e.target));if(x.from&&x.to&&x.from>x.to)return toast('起始日期不能晚于结束日期');f={...x,ch:f.ch,adSource:f.adSource,dispatch:f.dispatch,sort:f.sort,urged:f.urged};page=1;draw()}
+$('#filters').onsubmit=e=>{e.preventDefault();const x=Object.fromEntries(new FormData(e.target));if(x.from&&x.to&&x.from>x.to)return toast('起始日期不能晚于结束日期');f={...x,sort:f.sort,urged:f.urged};page=1;draw()}
 let groupEditor=null
 function endGroup(restore=false){
  if(!groupEditor)return
